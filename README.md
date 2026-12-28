@@ -1,35 +1,77 @@
 # Computer Course
 
-Premium black-and-gold, offline-first Android learning app for Basic Computer Course, DCA and ADCA.
+Premium black-and-gold, 100% offline-first bilingual (Hindi + English) Flutter learning app for **Basic Computer Course**, **DCA**, and **ADCA**.
 
-## Product goals
-- Three independent courses with separate syllabi and chapter lists.
-- Hindi and English learning experience.
-- Student and Teacher modes.
-- All chapters are accessible from the start.
-- Offline notes, practical lessons, practice questions, exams and progress tracking.
+## Completed Phases
 
-## Current starter implementation
-- Flutter Material 3 app shell and black + gold theme.
-- Home dashboard with three course cards.
-- Hindi/English UI toggle.
-- Teacher/Student mode toggle (UI prototype).
-- Separate chapter lists for Basic Computer, DCA and ADCA.
-- Course chapter list screens; chapters are open from the start.
-- Bottom navigation placeholders for courses, tests and profile.
+### Phase 1 – App Shell & Theme
+- Flutter Material 3 dark black-and-gold UI (`#090909`, `#171717`, `#D6AE55`, `#F2D58A`).
+- Hindi / English instant toggle across the entire app.
+- Student / Teacher mode switcher.
+- All 3 courses and all 36 chapters open from the start.
+
+### Phase 2 – Basic Computer Course (`lib/data/basic_course_data.dart`)
+- Complete 12-chapter beginner syllabus.
+- Bilingual detailed notes, key points, and keyboard shortcuts.
+- 48 exam questions (MCQ + Fill-in-the-blank) with explanations, 24 Short Q&A, and 12 Long Q&A.
+
+### Phase 3 – DCA Course (`lib/data/dca_course_data.dart`)
+- Separate 12-chapter intermediate syllabus (Architecture & Number Systems, OS Admin/CMD, Advanced Word, Excel Formulas, PowerPoint, MS Access, Cloud/Networking, Security/Backup, Office Automation, Integrated Labs, Viva, Final Exam).
+- 12 step-by-step **Practical Labs** with objective, tool, duration, steps, expected output, and completion tracking.
+- 48 exam questions, 24 Short Q&A, and 12 Long Q&A.
+
+### Phase 4 – ADCA Course (`lib/data/adca_course_data.dart`)
+- Advanced 12-chapter syllabus (Advanced OS, Advanced Excel & Dashboards, Tally Prime & GST, HTML5, CSS3/Flexbox/Grid, Programming Logic, SQL DBMS, Photoshop, Hardware Assembly, OSI/TCP-IP Networking, Capstone, Career Prep).
+- Real code/formula/SQL snippets inside notes.
+- 12 guided **Projects** with difficulty, estimated hours, tech stack, deliverables, steps, and progress tracking.
+- 48 exam questions, 24 Short Q&A, and 12 Long Q&A.
+
+### Phase 5 – Offline Exam Engine (`lib/services/exam_engine.dart`, `lib/screens/exams_screen.dart`)
+- Custom Exam Builder (course scope, combined grand mock, question count, timer).
+- Chapter quizzes & one-tap Course Final Mock Tests.
+- Timed interactive runner supporting MCQ + Fill-in-the-blank, question palette, and Mark for Review.
+- Marks calculation, percentage, Grade scale (`A+`, `A`, `B+`, `B`, `C`, `D`, `F`), Pass/Fail status, and bilingual remarks.
+- Detailed answer review with explanations + copyable Result Card summary.
+- Persisted exam history.
+
+### Phase 6 – Final App (`lib/services/app_controller.dart`, `lib/screens/profile_screen.dart`)
+- Persistent offline local storage via `shared_preferences`.
+- **Backup & Restore**: full JSON export (copied to clipboard + viewable dialog) and validated JSON import/restore.
+- **Offline Testing & Diagnostics**: built-in self-test verifying courses, chapters, notes, practicals, projects, question integrity, unique IDs, and backup serialization.
+- **Performance Metrics**: startup load latency and local storage footprint tracking.
+- **Teacher Tools**: student roster, attendance marking, custom chapter notes, and custom MCQ bank additions.
+- Automated unit test suite in `test/app_logic_test.dart`.
 
 ## Run locally
-1. Install Flutter SDK and Android Studio.
-2. Clone this repository.
-3. Run `flutter pub get`.
-4. Run `flutter run`.
+```bash
+flutter pub get
+flutter test
+flutter run
+```
 
-## Next development phases
-1. SQLite local database and persistent preferences.
-2. Full bilingual lesson content for every chapter.
-3. Teacher tools to manage students, attendance, notes and question banks.
-4. Offline MCQ, fill-in-the-blanks and written examination engine.
-5. Results, grade calculation, progress history and certificate templates.
-6. Local backup and restore.
-
-> This repository currently contains the first UI starter. Teacher/student authentication, persistent storage and the complete offline course content are not implemented yet.
+## Project structure
+```
+lib/
+├── main.dart
+├── theme/app_theme.dart
+├── models/course_models.dart
+├── services/
+│   ├── app_controller.dart
+│   └── exam_engine.dart
+├── data/
+│   ├── course_catalog.dart
+│   ├── basic_course_data.dart
+│   ├── dca_course_data.dart
+│   └── adca_course_data.dart
+└── screens/
+    ├── home_screen.dart
+    ├── courses_screen.dart
+    ├── course_detail_screen.dart
+    ├── chapter_detail_screen.dart
+    ├── exams_screen.dart
+    ├── exam_session_screen.dart
+    ├── exam_result_screen.dart
+    └── profile_screen.dart
+test/
+└── app_logic_test.dart
+```
