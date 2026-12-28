@@ -1,5 +1,9 @@
 # Computer Course
 
+<p align="center">
+  <img src="assets/icon/app_icon.jpg" width="140" alt="Computer Course App Icon" />
+</p>
+
 Premium **iOS Liquid Glass** obsidian black-and-gold, 100% offline-first bilingual (Hindi + English) Flutter learning app for **Basic Computer Course**, **DCA**, and **ADCA**.
 
 ## Design & Motion (Liquid Glass UI — v2.1)
