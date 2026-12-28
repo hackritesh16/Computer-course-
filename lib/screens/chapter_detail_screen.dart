@@ -1,9 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../models/course_models.dart';
 import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_glass.dart';
 import 'exam_session_screen.dart';
 
 class ChapterDetailScreen extends StatefulWidget {
@@ -69,114 +72,149 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
 
         return DefaultTabController(
           length: tabs.length,
-          child: Scaffold(
-            appBar: AppBar(
-              title: Text(
-                '${widget.course.name} • Ch ${chapter.number}',
-                style:
-                    const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-              ),
-              actions: [
-                IconButton(
-                  tooltip: c.tr('बुकमार्क', 'Bookmark'),
-                  icon: Icon(
-                    saved ? Icons.bookmark : Icons.bookmark_border,
-                    color: saved ? AppColors.goldLight : AppColors.muted,
+          child: LiquidAmbientBackground(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              extendBody: true,
+              appBar: liquidAppBar(
+                title: '${widget.course.name} • Ch ${chapter.number}',
+                actions: [
+                  LiquidIconButton(
+                    tooltip: c.tr('बुकमार्क', 'Bookmark'),
+                    icon: saved
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_border_rounded,
+                    active: saved,
+                    onTap: () => c.toggleBookmark(chapter.id),
                   ),
-                  onPressed: () => c.toggleBookmark(chapter.id),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.language, color: AppColors.gold),
-                  onPressed: c.toggleLanguage,
-                ),
-              ],
-              bottom: TabBar(
-                indicatorColor: accent,
-                labelColor: accent,
-                unselectedLabelColor: AppColors.muted,
-                labelStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
-                tabs: tabs,
-              ),
-            ),
-            body: TabBarView(children: views),
-            bottomNavigationBar: SafeArea(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-                decoration: const BoxDecoration(
-                  color: AppColors.navBar,
-                  border: Border(top: BorderSide(color: Colors.white12)),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor:
-                              done ? AppColors.success : AppColors.goldLight,
-                          side: BorderSide(
-                            color: done ? AppColors.success : AppColors.gold,
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                        ),
-                        onPressed: () => c.toggleChapterCompleted(chapter.id),
-                        icon: Icon(
-                          done ? Icons.check_circle : Icons.check_circle_outline,
-                          size: 18,
-                        ),
-                        label: Text(
-                          done
-                              ? c.tr('पूर्ण ✓', 'Completed ✓')
-                              : c.tr('पूर्ण चिह्नित करें', 'Mark Complete'),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
+                  const SizedBox(width: 6),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: LiquidIconButton(
+                      tooltip: c.tr('भाषा बदलें', 'Switch language'),
+                      icon: Icons.language_rounded,
+                      onTap: c.toggleLanguage,
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: accent,
-                          foregroundColor: Colors.black,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ],
+                bottom: TabBar(
+                  indicatorColor: accent,
+                  indicatorWeight: 2.6,
+                  labelColor: accent,
+                  unselectedLabelColor: AppColors.muted,
+                  labelStyle: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5,
+                    fontFamilyFallback: AppText.fallback,
+                  ),
+                  tabs: tabs,
+                ),
+              ),
+              body: TabBarView(children: views),
+              bottomNavigationBar: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(26),
+                          color: const Color(0xFF14110D).withOpacity(.76),
+                          border: Border.all(
+                            color: AppColors.goldLight.withOpacity(.28),
+                          ),
                         ),
-                        onPressed: () {
-                          final pool = c.questionsForChapter(chapter);
-                          final selected = ExamEngine.selectQuestions(
-                            pool: pool,
-                            maxCount: pool.length,
-                          );
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ExamSessionScreen(
-                                controller: c,
-                                courseId: widget.course.id,
-                                chapterId: chapter.id,
-                                title:
-                                    'Ch ${chapter.number}: ${chapter.title.resolve(hindi)}',
-                                questions: selected,
-                                timeLimitMinutes: 8,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: SpringPressable(
+                                onTap: () =>
+                                    c.toggleChapterCompleted(chapter.id),
+                                child: Container(
+                                  height: 48,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18),
+                                    color: done
+                                        ? AppColors.success.withOpacity(.20)
+                                        : Colors.white.withOpacity(.08),
+                                    border: Border.all(
+                                      color: done
+                                          ? AppColors.success.withOpacity(.6)
+                                          : AppColors.goldLight.withOpacity(.32),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        done
+                                            ? Icons.check_circle_rounded
+                                            : Icons.check_circle_outline_rounded,
+                                        size: 18,
+                                        color: done
+                                            ? AppColors.success
+                                            : AppColors.goldLight,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Flexible(
+                                        child: Text(
+                                          done
+                                              ? c.tr('पूर्ण', 'Done')
+                                              : c.tr('पूर्ण करें', 'Complete'),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: done
+                                                ? AppColors.success
+                                                : AppColors.goldLight,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                          );
-                        },
-                        icon: const Icon(Icons.quiz, size: 18),
-                        label: Text(
-                          c.tr('चैप्टर टेस्ट दें', 'Take Chapter Quiz'),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: LiquidGoldButton(
+                                height: 48,
+                                accentColor: accent,
+                                icon: Icons.quiz_rounded,
+                                label: c.tr('चैप्टर टेस्ट', 'Chapter Quiz'),
+                                onPressed: () {
+                                  final pool = c.questionsForChapter(chapter);
+                                  final selected = ExamEngine.selectQuestions(
+                                    pool: pool,
+                                    maxCount: pool.length,
+                                  );
+                                  Navigator.push(
+                                    context,
+                                    liquidRoute(
+                                      ExamSessionScreen(
+                                        controller: c,
+                                        courseId: widget.course.id,
+                                        chapterId: chapter.id,
+                                        title:
+                                            'Ch ${chapter.number}: ${chapter.title.resolve(hindi)}',
+                                        questions: selected,
+                                        timeLimitMinutes: 8,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -192,48 +230,44 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final customNotes = c.notesForChapter(chapter.id);
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: goldCardDecoration(radius: 18, borderOpacity: 0.35),
+        LiquidGlassCard(
+          radius: 22,
+          goldHighlight: true,
+          borderColor: accent.withOpacity(.36),
+          padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 chapter.title.resolve(hindi),
-                style: const TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: AppText.displayMedium.copyWith(fontSize: 20),
               ),
               const SizedBox(height: 6),
               Text(
                 chapter.summary.resolve(hindi),
-                style: const TextStyle(
-                  color: AppColors.muted,
-                  fontSize: 12.5,
-                  height: 1.4,
+                style: AppText.bodyMuted.copyWith(
+                  color: AppColors.textSecondary,
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
                 children: [
-                  Icon(Icons.schedule, color: accent, size: 14),
-                  const SizedBox(width: 5),
-                  Text(
-                    '${chapter.durationMinutes} min',
-                    style: TextStyle(color: accent, fontSize: 11),
+                  LiquidPillBadge(
+                    label: '${chapter.durationMinutes} min',
+                    icon: Icons.schedule_rounded,
+                    color: accent,
                   ),
-                  const SizedBox(width: 14),
-                  const Icon(Icons.wifi_off, color: AppColors.goldLight, size: 14),
-                  const SizedBox(width: 5),
-                  Text(
-                    c.tr('ऑफलाइन उपलब्ध', 'Available Offline'),
-                    style: const TextStyle(
-                      color: AppColors.goldLight,
-                      fontSize: 11,
-                    ),
+                  LiquidPillBadge(
+                    label: c.tr('ऑफलाइन', 'Offline'),
+                    icon: Icons.offline_pin_rounded,
+                    color: AppColors.goldLight,
                   ),
                 ],
               ),
@@ -242,73 +276,66 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
         ),
         const SizedBox(height: 14),
         ...chapter.notes.map(
-          (note) => Container(
+          (note) => LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(16),
-            decoration: goldCardDecoration(radius: 16, borderOpacity: 0.2),
+            radius: 20,
+            blur: 14,
+            padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   note.heading.resolve(hindi),
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: AppText.titleMedium.copyWith(color: accent),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   note.content.resolve(hindi),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    height: 1.55,
-                    color: AppColors.textPrimary,
-                  ),
+                  style: AppText.body.copyWith(height: 1.58),
                 ),
                 if (note.codeSnippet != null) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(13),
                     decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white12),
+                      color: Colors.black.withOpacity(.68),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: AppColors.goldLight.withOpacity(.22),
+                      ),
                     ),
                     child: SelectableText(
                       note.codeSnippet!,
                       style: const TextStyle(
                         fontFamily: 'monospace',
-                        fontSize: 11.5,
-                        color: AppColors.goldLight,
-                        height: 1.45,
+                        fontSize: 12,
+                        color: AppColors.goldShimmer,
+                        height: 1.5,
                       ),
                     ),
                   ),
                 ],
                 if (note.keyPoints.isNotEmpty) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   ...note.keyPoints.map(
                     (kp) => Padding(
-                      padding: const EdgeInsets.only(bottom: 5),
+                      padding: const EdgeInsets.only(bottom: 6),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            '•  ',
-                            style: TextStyle(
-                              color: accent,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Icon(
+                            Icons.arrow_right_rounded,
+                            size: 18,
+                            color: accent,
                           ),
                           Expanded(
                             child: Text(
                               kp.resolve(hindi),
                               style: const TextStyle(
-                                color: AppColors.muted,
-                                fontSize: 12,
-                                height: 1.4,
+                                color: AppColors.textSecondary,
+                                fontSize: 12.5,
+                                height: 1.45,
                               ),
                             ),
                           ),
@@ -322,21 +349,21 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           ),
         ),
         if (chapter.shortcuts.isNotEmpty) ...[
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: goldCardDecoration(radius: 16, borderOpacity: 0.25),
+          LiquidGlassCard(
+            radius: 18,
+            borderColor: AppColors.goldLight.withOpacity(.28),
+            padding: const EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   c.tr('महत्वपूर्ण शॉर्टकट्स / तथ्य', 'Key Shortcuts & Facts'),
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13.5,
+                  style: AppText.titleMedium.copyWith(
                     color: AppColors.goldLight,
+                    fontSize: 14,
                   ),
                 ),
-                const SizedBox(height: 9),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 7,
                   runSpacing: 7,
@@ -345,19 +372,19 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         (s) => Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
-                            vertical: 5,
+                            vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.gold.withOpacity(.13),
-                            borderRadius: BorderRadius.circular(10),
+                            color: AppColors.gold.withOpacity(.14),
+                            borderRadius: BorderRadius.circular(11),
                             border: Border.all(
-                              color: AppColors.gold.withOpacity(.28),
+                              color: AppColors.goldLight.withOpacity(.30),
                             ),
                           ),
                           child: Text(
                             s,
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 11.5,
                               color: AppColors.textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
@@ -377,27 +404,22 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             children: [
               Text(
                 c.tr('शिक्षक / व्यक्तिगत नोट्स', 'Teacher & Custom Notes'),
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: AppText.titleMedium,
               ),
               if (c.teacherMode)
                 TextButton.icon(
                   onPressed: () => _showAddNoteDialog(context),
-                  icon: const Icon(Icons.add, size: 16, color: AppColors.gold),
-                  label: Text(
-                    c.tr('जोड़ें', 'Add'),
-                    style: const TextStyle(color: AppColors.gold),
-                  ),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(c.tr('जोड़ें', 'Add')),
                 ),
             ],
           ),
           ...customNotes.map(
-            (n) => Container(
+            (n) => LiquidGlassCard(
               margin: const EdgeInsets.only(bottom: 10),
+              radius: 16,
+              borderColor: AppColors.goldLight.withOpacity(.3),
               padding: const EdgeInsets.all(14),
-              decoration: goldCardDecoration(radius: 14, borderOpacity: 0.3),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -407,7 +429,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         child: Text(
                           n.title,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.goldLight,
                           ),
                         ),
@@ -415,7 +437,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       if (c.teacherMode)
                         IconButton(
                           icon: const Icon(
-                            Icons.delete_outline,
+                            Icons.delete_outline_rounded,
                             size: 18,
                             color: AppColors.danger,
                           ),
@@ -423,14 +445,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         ),
                     ],
                   ),
-                  Text(
-                    n.body,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.textPrimary,
-                      height: 1.45,
-                    ),
-                  ),
+                  Text(n.body, style: AppText.body),
                 ],
               ),
             ),
@@ -445,43 +460,49 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final chapter = widget.chapter;
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
       children: [
         ...chapter.practicals.map((p) {
           final done = c.isPracticalCompleted(p.id);
-          return Container(
+          return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 14),
-            padding: const EdgeInsets.all(16),
-            decoration: goldCardDecoration(radius: 18, borderOpacity: 0.28),
+            radius: 22,
+            borderColor: accent.withOpacity(.32),
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Icon(Icons.build_circle, color: accent, size: 22),
-                    const SizedBox(width: 8),
+                    Icon(Icons.build_circle_rounded, color: accent, size: 22),
+                    const SizedBox(width: 9),
                     Expanded(
                       child: Text(
                         p.title.resolve(hindi),
-                        style: const TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: AppText.titleMedium,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  '${p.toolName} • ${p.duration}',
-                  style: TextStyle(color: accent, fontSize: 11),
-                ),
                 const SizedBox(height: 8),
+                Wrap(
+                  spacing: 7,
+                  children: [
+                    LiquidPillBadge(label: p.toolName, color: accent),
+                    LiquidPillBadge(
+                      label: p.duration,
+                      color: AppColors.goldLight,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
                 Text(
                   p.objective.resolve(hindi),
-                  style: const TextStyle(
-                    color: AppColors.muted,
-                    fontSize: 12.5,
+                  style: AppText.bodyMuted.copyWith(
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -493,26 +514,26 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     color: AppColors.goldLight,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 ...p.steps.asMap().entries.map(
                       (e) => Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
+                        padding: const EdgeInsets.only(bottom: 7),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               '${e.key + 1}.  ',
-                              style: TextStyle(
+                              style: AppText.numeric.copyWith(
                                 color: accent,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                             Expanded(
                               child: Text(
                                 e.value.resolve(hindi),
                                 style: const TextStyle(
-                                  fontSize: 12.5,
-                                  height: 1.4,
+                                  fontSize: 13,
+                                  height: 1.45,
                                 ),
                               ),
                             ),
@@ -523,16 +544,19 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 const SizedBox(height: 8),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.success.withOpacity(.10),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.success.withOpacity(.12),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: AppColors.success.withOpacity(.3),
+                    ),
                   ),
                   child: Text(
                     '${c.tr('अपेक्षित परिणाम', 'Expected Output')}: ${p.expectedOutput.resolve(hindi)}',
                     style: const TextStyle(
                       color: AppColors.success,
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -547,13 +571,18 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ),
                     onPressed: () => c.togglePracticalCompleted(p.id),
                     icon: Icon(
-                      done ? Icons.check_circle : Icons.radio_button_unchecked,
+                      done
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
                       size: 18,
                     ),
                     label: Text(
                       done
-                          ? c.tr('प्रैक्टिकल पूर्ण ✓', 'Practical Completed ✓')
-                          : c.tr('प्रैक्टिकल पूर्ण चिह्नित करें', 'Mark Practical Done'),
+                          ? c.tr('प्रैक्टिकल पूर्ण', 'Practical Completed')
+                          : c.tr(
+                              'प्रैक्टिकल पूर्ण चिह्नित करें',
+                              'Mark Practical Done',
+                            ),
                     ),
                   ),
                 ),
@@ -563,64 +592,47 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
         }),
         ...chapter.projects.map((pr) {
           final done = c.isProjectCompleted(pr.id);
-          return Container(
+          return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 14),
-            padding: const EdgeInsets.all(16),
-            decoration: goldCardDecoration(radius: 18, borderOpacity: 0.30),
+            radius: 22,
+            borderColor: accent.withOpacity(.32),
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Icon(Icons.rocket_launch, color: accent, size: 22),
-                    const SizedBox(width: 8),
+                    Icon(Icons.rocket_launch_rounded, color: accent, size: 22),
+                    const SizedBox(width: 9),
                     Expanded(
                       child: Text(
                         pr.title.resolve(hindi),
-                        style: const TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: AppText.titleMedium,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  '${pr.difficulty} • ${pr.estimatedHours}',
-                  style: TextStyle(color: accent, fontSize: 11),
-                ),
                 const SizedBox(height: 8),
-                Text(
-                  pr.summary.resolve(hindi),
-                  style: const TextStyle(color: AppColors.muted, fontSize: 12.5),
+                Wrap(
+                  spacing: 7,
+                  runSpacing: 6,
+                  children: [
+                    LiquidPillBadge(label: pr.difficulty, color: accent),
+                    LiquidPillBadge(
+                      label: pr.estimatedHours,
+                      color: AppColors.goldLight,
+                    ),
+                    ...pr.technologies.map(
+                      (t) => LiquidPillBadge(label: t, color: AppColors.info),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: pr.technologies
-                      .map(
-                        (t) => Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: accent.withOpacity(.14),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            t,
-                            style: TextStyle(
-                              color: accent,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      )
-                      .toList(),
+                Text(
+                  pr.summary.resolve(hindi),
+                  style: AppText.bodyMuted.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -637,7 +649,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
                       '• ${d.resolve(hindi)}',
-                      style: const TextStyle(fontSize: 12),
+                      style: const TextStyle(fontSize: 12.5, height: 1.4),
                     ),
                   ),
                 ),
@@ -657,8 +669,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         child: Text(
                           '${e.key + 1}. ${e.value.resolve(hindi)}',
                           style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.muted,
+                            fontSize: 12.5,
+                            color: AppColors.textSecondary,
+                            height: 1.4,
                           ),
                         ),
                       ),
@@ -673,13 +686,18 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ),
                     onPressed: () => c.toggleProjectCompleted(pr.id),
                     icon: Icon(
-                      done ? Icons.check_circle : Icons.radio_button_unchecked,
+                      done
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
                       size: 18,
                     ),
                     label: Text(
                       done
-                          ? c.tr('प्रोजेक्ट पूर्ण ✓', 'Project Completed ✓')
-                          : c.tr('प्रोजेक्ट पूर्ण चिह्नित करें', 'Mark Project Done'),
+                          ? c.tr('प्रोजेक्ट पूर्ण', 'Project Completed')
+                          : c.tr(
+                              'प्रोजेक्ट पूर्ण चिह्नित करें',
+                              'Mark Project Done',
+                            ),
                     ),
                   ),
                 ),
@@ -696,87 +714,101 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final chapter = widget.chapter;
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
       children: [
         Text(
           c.tr('लघु उत्तरीय प्रश्न (Short Q&A)', 'Short Questions'),
-          style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
+          style: AppText.titleMedium,
         ),
         const SizedBox(height: 10),
         ...chapter.shortQuestions.asMap().entries.map(
-              (entry) => Container(
+              (entry) => LiquidGlassCard(
                 margin: const EdgeInsets.only(bottom: 10),
-                decoration: goldCardDecoration(radius: 14, borderOpacity: 0.2),
-                child: ExpansionTile(
-                  tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                  title: Text(
-                    'Q${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    '${entry.value.marks} ${c.tr('अंक', 'Marks')}',
-                    style: TextStyle(color: accent, fontSize: 10),
-                  ),
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        entry.value.answer.resolve(hindi),
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 12.5,
-                          height: 1.5,
-                        ),
+                radius: 17,
+                blur: 12,
+                child: Theme(
+                  data: Theme.of(context)
+                      .copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 15),
+                    childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
+                    title: Text(
+                      'Q${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ],
+                    subtitle: Text(
+                      '${entry.value.marks} ${c.tr('अंक', 'Marks')}',
+                      style: TextStyle(color: accent, fontSize: 11),
+                    ),
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          entry.value.answer.resolve(hindi),
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         Text(
           c.tr('दीर्घ उत्तरीय प्रश्न (Long Q&A)', 'Long Questions'),
-          style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
+          style: AppText.titleMedium,
         ),
         const SizedBox(height: 10),
         ...chapter.longQuestions.asMap().entries.map(
-              (entry) => Container(
+              (entry) => LiquidGlassCard(
                 margin: const EdgeInsets.only(bottom: 10),
-                decoration: goldCardDecoration(radius: 14, borderOpacity: 0.25),
-                child: ExpansionTile(
-                  tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                  title: Text(
-                    'L${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    '${entry.value.marks} ${c.tr('अंक', 'Marks')}',
-                    style: const TextStyle(
-                      color: AppColors.goldLight,
-                      fontSize: 10,
-                    ),
-                  ),
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        entry.value.outlineAnswer.resolve(hindi),
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 12.5,
-                          height: 1.5,
-                        ),
+                radius: 17,
+                blur: 12,
+                borderColor: AppColors.goldLight.withOpacity(.28),
+                child: Theme(
+                  data: Theme.of(context)
+                      .copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 15),
+                    childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
+                    title: Text(
+                      'L${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ],
+                    subtitle: Text(
+                      '${entry.value.marks} ${c.tr('अंक', 'Marks')}',
+                      style: const TextStyle(
+                        color: AppColors.goldLight,
+                        fontSize: 11,
+                      ),
+                    ),
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          entry.value.outlineAnswer.resolve(hindi),
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -789,20 +821,24 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final questions = c.questionsForChapter(widget.chapter);
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
       children: [
-        Container(
+        LiquidGlassCard(
+          radius: 16,
+          goldHighlight: true,
           padding: const EdgeInsets.all(14),
-          decoration: goldCardDecoration(radius: 14, borderOpacity: 0.28),
           child: Text(
             c.tr(
-              'त्वरित अभ्यास: उत्तर पर टैप करके तुरंत सही उत्तर और व्याख्या देखें। ग्रेड और टाइमर वाले परीक्षा के लिए नीचे "चैप्टर टेस्ट दें" दबाएँ।',
-              'Instant Practice: tap an option to check immediately with explanation. Tap "Take Chapter Quiz" below for a timed graded exam.',
+              'त्वरित अभ्यास: उत्तर पर टैप करके तुरंत व्याख्या देखें। टाइमर व ग्रेड वाले टेस्ट के लिए नीचे "चैप्टर टेस्ट" दबाएँ।',
+              'Instant Practice: tap an option to check immediately with explanation. Tap "Chapter Quiz" below for a timed graded exam.',
             ),
             style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 11.5,
-              height: 1.4,
+              color: AppColors.textSecondary,
+              fontSize: 12,
+              height: 1.45,
             ),
           ),
         ),
@@ -810,18 +846,20 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
         ...questions.asMap().entries.map((entry) {
           final q = entry.value;
           final picked = _practiceSelected[q.id];
-          return Container(
+          return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(14),
-            decoration: goldCardDecoration(radius: 16, borderOpacity: 0.2),
+            radius: 19,
+            blur: 14,
+            padding: const EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Q${entry.key + 1}. ${q.prompt.resolve(hindi)}',
                   style: const TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
+                    height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -829,49 +867,61 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ...q.options.asMap().entries.map((opt) {
                     final isSelected = picked == opt.key;
                     final isAnswer = opt.key == q.correctOptionIndex;
-                    Color borderColor = Colors.white12;
-                    Color bg = AppColors.surfaceElevated;
+                    Color borderColor = Colors.white.withOpacity(.12);
+                    Color bg = Colors.white.withOpacity(.04);
                     if (picked != null) {
                       if (isAnswer) {
                         borderColor = AppColors.success;
-                        bg = AppColors.success.withOpacity(.14);
+                        bg = AppColors.success.withOpacity(.16);
                       } else if (isSelected) {
                         borderColor = AppColors.danger;
-                        bg = AppColors.danger.withOpacity(.14);
+                        bg = AppColors.danger.withOpacity(.16);
                       }
                     }
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 7),
-                      decoration: BoxDecoration(
-                        color: bg,
-                        borderRadius: BorderRadius.circular(11),
-                        border: Border.all(color: borderColor),
-                      ),
-                      child: ListTile(
-                        dense: true,
-                        title: Text(
-                          opt.value.resolve(hindi),
-                          style: const TextStyle(fontSize: 12.5),
-                        ),
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 7),
+                      child: SpringPressable(
+                        pressedScale: 0.985,
                         onTap: () =>
                             setState(() => _practiceSelected[q.id] = opt.key),
+                        child: AnimatedContainer(
+                          duration: AppMotion.fast,
+                          width: double.infinity,
+                          constraints: const BoxConstraints(minHeight: 46),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: bg,
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(color: borderColor),
+                          ),
+                          child: Text(
+                            opt.value.resolve(hindi),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
                       ),
                     );
                   })
                 else
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(11),
                     decoration: BoxDecoration(
-                      color: AppColors.gold.withOpacity(.10),
-                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.gold.withOpacity(.12),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       '${c.tr('उत्तर', 'Answer')}: ${q.formattedCorrectAnswer(hindi)}',
                       style: const TextStyle(
-                        color: AppColors.goldLight,
+                        color: AppColors.goldShimmer,
                         fontWeight: FontWeight.w700,
-                        fontSize: 12,
+                        fontSize: 12.5,
                       ),
                     ),
                   ),
@@ -880,9 +930,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   Text(
                     q.explanation.resolve(hindi),
                     style: const TextStyle(
-                      color: AppColors.muted,
-                      fontSize: 11.5,
-                      height: 1.4,
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                      height: 1.45,
                     ),
                   ),
                 ],
@@ -902,16 +952,18 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('नया नोट जोड़ें', 'Add Teacher Note')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: titleCtrl,
-              decoration: InputDecoration(
-                labelText: c.tr('शीर्षक', 'Title'),
-              ),
+              decoration: InputDecoration(labelText: c.tr('शीर्षक', 'Title')),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -929,10 +981,6 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             child: Text(c.tr('रद्द करें', 'Cancel')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.gold,
-              foregroundColor: Colors.black,
-            ),
             onPressed: () {
               if (titleCtrl.text.trim().isNotEmpty &&
                   bodyCtrl.text.trim().isNotEmpty) {

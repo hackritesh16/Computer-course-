@@ -5,6 +5,7 @@ import '../data/course_catalog.dart';
 import '../models/course_models.dart';
 import '../services/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_glass.dart';
 
 class ProfileScreen extends StatefulWidget {
   final AppController controller;
@@ -26,84 +27,100 @@ class _ProfileScreenState extends State<ProfileScreen> {
         : c.lastBackupAt!.toLocal().toString().split('.').first;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 30),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 114),
       children: [
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: goldCardDecoration(
-            radius: 22,
-            borderOpacity: 0.4,
-            gradient: true,
-          ),
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: AppColors.gold.withOpacity(.2),
-                child: Icon(
-                  c.teacherMode ? Icons.school : Icons.person,
-                  color: AppColors.goldLight,
-                  size: 30,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      c.teacherMode
-                          ? c.tr('शिक्षक पैनल (Teacher)', 'Teacher Mode')
-                          : c.studentName,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                      ),
+        GlassEntrance(
+          child: LiquidGlassCard(
+            radius: AppRadii.xl,
+            goldHighlight: true,
+            blur: 22,
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      colors: [AppColors.goldShimmer, AppColors.gold],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${c.rollNumber} • ${c.activeCourseId.toUpperCase()}',
-                      style: const TextStyle(
-                        color: AppColors.goldLight,
-                        fontSize: 11.5,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.gold.withOpacity(.28),
+                        blurRadius: 16,
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+                  child: Icon(
+                    c.teacherMode
+                        ? Icons.school_rounded
+                        : Icons.person_rounded,
+                    color: Colors.black,
+                    size: 29,
+                  ),
                 ),
-              ),
-              IconButton(
-                tooltip: c.tr('प्रोफाइल संपादित करें', 'Edit profile'),
-                onPressed: _showEditProfileDialog,
-                icon: const Icon(Icons.edit, color: AppColors.gold),
-              ),
-            ],
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        c.teacherMode
+                            ? c.tr('शिक्षक पैनल (Teacher)', 'Teacher Mode')
+                            : c.studentName,
+                        style: AppText.titleLarge,
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        '${c.rollNumber} • ${c.activeCourseId.toUpperCase()}',
+                        style: const TextStyle(
+                          color: AppColors.goldLight,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                LiquidIconButton(
+                  tooltip: c.tr('प्रोफाइल संपादित करें', 'Edit profile'),
+                  icon: Icons.edit_rounded,
+                  onTap: _showEditProfileDialog,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 14),
-        Container(
-          decoration: goldCardDecoration(radius: 16, borderOpacity: 0.2),
+        LiquidGlassCard(
+          radius: 20,
+          blur: 16,
           child: Column(
             children: [
               SwitchListTile(
-                activeColor: AppColors.gold,
+                activeColor: AppColors.goldLight,
                 title: Text(c.tr('हिंदी भाषा', 'Hindi Language')),
                 subtitle: Text(
                   c.tr('हिंदी / English बदलें', 'Switch between Hindi & English'),
-                  style: const TextStyle(color: AppColors.muted, fontSize: 11),
+                  style: const TextStyle(color: AppColors.muted, fontSize: 11.5),
                 ),
                 value: c.hindi,
                 onChanged: (_) => c.toggleLanguage(),
               ),
-              const Divider(height: 1),
+              Divider(height: 1, color: Colors.white.withOpacity(.08)),
               SwitchListTile(
-                activeColor: AppColors.gold,
+                activeColor: AppColors.goldLight,
                 title: Text(c.tr('टीचर मोड', 'Teacher Mode')),
                 subtitle: Text(
                   c.tr(
                     'छात्र सूची, उपस्थिति, कस्टम नोट्स और प्रश्न',
                     'Students, attendance, custom notes & questions',
                   ),
-                  style: const TextStyle(color: AppColors.muted, fontSize: 11),
+                  style: const TextStyle(color: AppColors.muted, fontSize: 11.5),
                 ),
                 value: c.teacherMode,
                 onChanged: (_) => c.toggleRole(),
@@ -111,10 +128,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
         Text(
           c.tr('सीखने की प्रगति', 'Progress Overview'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          style: AppText.titleLarge,
         ),
         const SizedBox(height: 10),
         Row(
@@ -122,7 +139,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _statCard(
               '${c.completedChapterIds.length}/${c.totalChaptersCount}',
               c.tr('अध्याय पूर्ण', 'Chapters'),
-              AppColors.goldLight,
+              AppColors.goldShimmer,
             ),
             const SizedBox(width: 8),
             _statCard(
@@ -144,28 +161,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                c.tr('शिक्षक टूल्स — छात्र व उपस्थिति', 'Teacher Tools — Roster'),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                ),
+                c.tr('शिक्षक टूल्स — छात्र व उपस्थिति', 'Teacher Roster'),
+                style: AppText.titleLarge,
               ),
               TextButton.icon(
                 onPressed: _showAddStudentDialog,
-                icon: const Icon(Icons.person_add, size: 16, color: AppColors.gold),
-                label: Text(
-                  c.tr('छात्र जोड़ें', 'Add'),
-                  style: const TextStyle(color: AppColors.gold),
-                ),
+                icon: const Icon(Icons.person_add_rounded, size: 17),
+                label: Text(c.tr('छात्र जोड़ें', 'Add')),
               ),
             ],
           ),
           ...c.students.map((s) {
             final pct = s.attendancePercent.toStringAsFixed(0);
-            return Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: goldCardDecoration(radius: 14, borderOpacity: 0.2),
+            return LiquidGlassCard(
+              margin: const EdgeInsets.only(bottom: 9),
+              radius: 17,
+              blur: 12,
+              padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
               child: Row(
                 children: [
                   Expanded(
@@ -175,15 +187,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Text(
                           s.name,
                           style: const TextStyle(
-                            fontSize: 13.5,
+                            fontSize: 13.8,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           '${s.rollNumber} • ${s.courseId.toUpperCase()} • ${s.presentDays}/${s.totalDays} ($pct%)',
-                          style: const TextStyle(
+                          style: AppText.numeric.copyWith(
                             color: AppColors.muted,
-                            fontSize: 10.5,
+                            fontSize: 11,
                           ),
                         ),
                       ],
@@ -191,12 +204,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   IconButton(
                     tooltip: 'Present',
-                    icon: const Icon(Icons.check_circle, color: AppColors.success),
+                    icon: const Icon(
+                      Icons.check_circle_rounded,
+                      color: AppColors.success,
+                    ),
                     onPressed: () => c.markAttendance(s.id, present: true),
                   ),
                   IconButton(
                     tooltip: 'Absent',
-                    icon: const Icon(Icons.cancel, color: AppColors.danger),
+                    icon: const Icon(
+                      Icons.cancel_rounded,
+                      color: AppColors.danger,
+                    ),
                     onPressed: () => c.markAttendance(s.id, present: false),
                   ),
                 ],
@@ -207,12 +226,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.goldLight,
-                side: const BorderSide(color: AppColors.gold),
-              ),
               onPressed: _showAddQuestionDialog,
-              icon: const Icon(Icons.add_circle_outline, size: 18),
+              icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
               label: Text(
                 c.tr(
                   'Question Bank में नया MCQ जोड़ें',
@@ -224,47 +239,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
         const SizedBox(height: 22),
         Text(
-          c.tr('बैकअप और रीस्टोर (Phase 6)', 'Backup & Restore'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          c.tr('बैकअप और रीस्टोर', 'Backup & Restore'),
+          style: AppText.titleLarge,
         ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(15),
-          decoration: goldCardDecoration(radius: 16, borderOpacity: 0.25),
+        const SizedBox(height: 10),
+        LiquidGlassCard(
+          radius: 20,
+          blur: 16,
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 '${c.tr('अंतिम बैकअप', 'Last backup')}: $backupLabel',
-                style: const TextStyle(color: AppColors.muted, fontSize: 11.5),
+                style: const TextStyle(color: AppColors.muted, fontSize: 12),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Row(
                 children: [
                   Expanded(
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.gold,
-                        foregroundColor: Colors.black,
-                      ),
+                    child: LiquidGoldButton(
+                      height: 48,
+                      icon: Icons.backup_rounded,
+                      label: c.tr('बैकअप कॉपी', 'Export JSON'),
                       onPressed: _exportBackup,
-                      icon: const Icon(Icons.backup, size: 18),
-                      label: Text(
-                        c.tr('बैकअप कॉपी करें', 'Export JSON'),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.goldLight,
-                        side: const BorderSide(color: AppColors.gold),
-                      ),
                       onPressed: _showRestoreDialog,
-                      icon: const Icon(Icons.restore, size: 18),
-                      label: Text(c.tr('रीस्टोर करें', 'Restore')),
+                      icon: const Icon(Icons.restore_rounded, size: 18),
+                      label: Text(c.tr('रीस्टोर', 'Restore')),
                     ),
                   ),
                 ],
@@ -274,16 +280,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 22),
         Text(
-          c.tr(
-            'ऑफलाइन टेस्टिंग व परफॉरमेंस (Phase 6)',
-            'Offline Testing & Performance',
-          ),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          c.tr('ऑफलाइन टेस्टिंग व परफॉरमेंस', 'Diagnostics & Performance'),
+          style: AppText.titleLarge,
         ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(15),
-          decoration: goldCardDecoration(radius: 16, borderOpacity: 0.25),
+        const SizedBox(height: 10),
+        LiquidGlassCard(
+          radius: 20,
+          blur: 16,
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -302,49 +306,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.goldLight,
-                    side: const BorderSide(color: AppColors.gold),
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _diagnostics = c.runOfflineDiagnostics();
-                    });
-                  },
-                  icon: const Icon(Icons.verified_user_outlined, size: 18),
+                  onPressed: () =>
+                      setState(() => _diagnostics = c.runOfflineDiagnostics()),
+                  icon: const Icon(Icons.verified_user_rounded, size: 18),
                   label: Text(
                     c.tr('ऑफलाइन सेल्फ-टेस्ट चलाएँ', 'Run Offline Diagnostics'),
                   ),
                 ),
               ),
               if (_diagnostics != null) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 ..._diagnostics!.map(
                   (d) => Padding(
-                    padding: const EdgeInsets.only(bottom: 7),
+                    padding: const EdgeInsets.only(bottom: 8),
                     child: Row(
                       children: [
                         Icon(
-                          d.passed ? Icons.check_circle : Icons.error,
+                          d.passed
+                              ? Icons.check_circle_rounded
+                              : Icons.error_rounded,
                           color: d.passed ? AppColors.success : AppColors.danger,
-                          size: 17,
+                          size: 18,
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 9),
                         Expanded(
                           child: Text(
                             d.label,
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(fontSize: 12.5),
                           ),
                         ),
                         Text(
                           d.detail,
-                          style: const TextStyle(
+                          style: AppText.numeric.copyWith(
                             color: AppColors.muted,
-                            fontSize: 10.5,
+                            fontSize: 11,
                           ),
                         ),
                       ],
@@ -358,7 +357,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 18),
         TextButton.icon(
           onPressed: _confirmReset,
-          icon: const Icon(Icons.delete_forever, color: AppColors.danger),
+          icon: const Icon(
+            Icons.delete_forever_rounded,
+            color: AppColors.danger,
+          ),
           label: Text(
             c.tr('सभी प्रगति रीसेट करें', 'Reset All Local Data'),
             style: const TextStyle(color: AppColors.danger),
@@ -372,23 +374,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           decoration: BoxDecoration(
-            color: AppColors.surfaceElevated,
-            borderRadius: BorderRadius.circular(13),
+            color: Colors.white.withOpacity(.05),
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(
+              color: Colors.white.withOpacity(.10),
+              width: 0.8,
+            ),
           ),
           child: Column(
             children: [
               Text(
                 value,
-                style: TextStyle(
+                style: AppText.numeric.copyWith(
                   color: color,
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w900,
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 label,
-                style: const TextStyle(color: AppColors.muted, fontSize: 10),
+                style: const TextStyle(color: AppColors.muted, fontSize: 10.5),
               ),
             ],
           ),
@@ -402,7 +408,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('बैकअप तैयार व कॉपी हुआ', 'Backup Exported & Copied')),
         content: SizedBox(
           width: double.maxFinite,
@@ -410,14 +420,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: SingleChildScrollView(
             child: SelectableText(
               jsonText,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 10.5),
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
             ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('OK', style: TextStyle(color: AppColors.gold)),
+            child: const Text('OK'),
           ),
         ],
       ),
@@ -430,12 +440,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('बैकअप JSON पेस्ट करें', 'Paste Backup JSON')),
         content: TextField(
           controller: textCtrl,
           maxLines: 7,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             hintText: '{"schemaVersion": 2, ...}',
           ),
         ),
@@ -450,10 +464,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Text(c.tr('पेस्ट', 'Paste')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.gold,
-              foregroundColor: Colors.black,
-            ),
             onPressed: () {
               final err = c.restoreFromBackupJson(textCtrl.text);
               Navigator.pop(ctx);
@@ -486,7 +496,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: AppColors.surface,
+          backgroundColor: const Color(0xF0151310),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          ),
           title: Text(c.tr('प्रोफाइल अपडेट करें', 'Edit Profile')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -529,10 +543,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Text(c.tr('रद्द', 'Cancel')),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: Colors.black,
-              ),
               onPressed: () {
                 c.updateProfile(
                   name: nameCtrl.text,
@@ -559,7 +569,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: AppColors.surface,
+          backgroundColor: const Color(0xF0151310),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          ),
           title: Text(c.tr('नया छात्र जोड़ें', 'Add Student')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -594,10 +608,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Text(c.tr('रद्द', 'Cancel')),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: Colors.black,
-              ),
               onPressed: () {
                 if (nameCtrl.text.trim().isNotEmpty &&
                     rollCtrl.text.trim().isNotEmpty) {
@@ -630,7 +640,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: AppColors.surface,
+          backgroundColor: const Color(0xF0151310),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          ),
           title: Text(c.tr('नया MCQ जोड़ें', 'Add Custom MCQ')),
           content: SingleChildScrollView(
             child: Column(
@@ -656,12 +670,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 8),
                 TextField(
                   controller: aCtrl,
-                  decoration: InputDecoration(labelText: 'Option A'),
+                  decoration: const InputDecoration(labelText: 'Option A'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: bCtrl,
-                  decoration: InputDecoration(labelText: 'Option B'),
+                  decoration: const InputDecoration(labelText: 'Option B'),
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<int>(
@@ -691,10 +705,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Text(c.tr('रद्द', 'Cancel')),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: Colors.black,
-              ),
               onPressed: () {
                 if (qCtrl.text.trim().isNotEmpty &&
                     aCtrl.text.trim().isNotEmpty &&
@@ -709,8 +719,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         en: qCtrl.text.trim(),
                       ),
                       options: [
-                        BilingualText(hi: aCtrl.text.trim(), en: aCtrl.text.trim()),
-                        BilingualText(hi: bCtrl.text.trim(), en: bCtrl.text.trim()),
+                        BilingualText(
+                          hi: aCtrl.text.trim(),
+                          en: aCtrl.text.trim(),
+                        ),
+                        BilingualText(
+                          hi: bCtrl.text.trim(),
+                          en: bCtrl.text.trim(),
+                        ),
                       ],
                       correctOptionIndex: correctIdx,
                       explanation: BilingualText(
@@ -740,7 +756,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('सभी डेटा रीसेट करें?', 'Reset All Data?')),
         content: Text(
           c.tr(

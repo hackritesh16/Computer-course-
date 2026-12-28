@@ -1,19 +1,135 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const gold = Color(0xFFD6AE55);
-  static const goldLight = Color(0xFFF2D58A);
-  static const goldDark = Color(0xFF9E7B2F);
-  static const background = Color(0xFF090909);
-  static const surface = Color(0xFF171717);
-  static const surfaceElevated = Color(0xFF202020);
-  static const navBar = Color(0xFF111111);
-  static const muted = Color(0xFFAAA6A0);
-  static const textPrimary = Color(0xFFF7F4EE);
-  static const success = Color(0xFF4CC38A);
-  static const warning = Color(0xFFF0B44C);
-  static const danger = Color(0xFFE06C75);
-  static const info = Color(0xFF6BB5F5);
+  // Deep obsidian base (richer than flat dark gray for optical glass contrast)
+  static const background = Color(0xFF050507);
+  static const backgroundElevated = Color(0xFF0B0B0F);
+  static const surface = Color(0xFF121216);
+  static const surfaceElevated = Color(0xFF1A1A20);
+  static const navBar = Color(0xFF0E0E12);
+
+  // Liquid Champagne Gold palette
+  static const gold = Color(0xFFDDB65C);
+  static const goldLight = Color(0xFFF6E2A6);
+  static const goldDark = Color(0xFFA67F28);
+  static const goldShimmer = Color(0xFFFFF0C4);
+  static const goldGlow = Color(0xFF4A3410);
+
+  // Accessible high-contrast dark-mode text (>= 4.5:1 on obsidian glass)
+  static const textPrimary = Color(0xFFF8F5EE);
+  static const textSecondary = Color(0xFFC5BFB5);
+  static const muted = Color(0xFFACA59B);
+
+  // Optical glass borders & fills
+  static const glassFill = Color(0x14FFFFFF);
+  static const glassFillStrong = Color(0x1FFFFFFF);
+  static const glassGoldFill = Color(0x1EDDB65C);
+  static const glassBorderBright = Color(0x52F6E2A6);
+  static const glassBorderSubtle = Color(0x20FFFFFF);
+
+  // Semantic accents
+  static const success = Color(0xFF52D196);
+  static const warning = Color(0xFFF5BC57);
+  static const danger = Color(0xFFFF7A85);
+  static const info = Color(0xFF72BEFF);
+}
+
+class AppMotion {
+  static const Duration fast = Duration(milliseconds: 140);
+  static const Duration standard = Duration(milliseconds: 280);
+  static const Duration slow = Duration(milliseconds: 420);
+  static const Duration nav = Duration(milliseconds: 340);
+
+  // iOS-style fluid deceleration spring curve
+  static const Curve iosCurve = Cubic(0.22, 1.0, 0.36, 1.0);
+  static const Curve iosSpring = Cubic(0.34, 1.28, 0.64, 1.0);
+  static const Curve exitCurve = Curves.easeInCubic;
+}
+
+class AppRadii {
+  static const double sm = 12;
+  static const double md = 18;
+  static const double lg = 24;
+  static const double xl = 28;
+  static const double pill = 999;
+}
+
+class AppText {
+  static const List<String> fallback = [
+    'SF Pro Display',
+    'Plus Jakarta Sans',
+    'Inter',
+    'Noto Sans Devanagari',
+    'Roboto',
+    'sans-serif',
+  ];
+
+  static const TextStyle displayLarge = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.7,
+    height: 1.15,
+    color: AppColors.textPrimary,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle displayMedium = TextStyle(
+    fontSize: 22,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.45,
+    height: 1.2,
+    color: AppColors.textPrimary,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle titleLarge = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.25,
+    height: 1.25,
+    color: AppColors.textPrimary,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle titleMedium = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.15,
+    height: 1.3,
+    color: AppColors.textPrimary,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle body = TextStyle(
+    fontSize: 13.5,
+    fontWeight: FontWeight.w400,
+    height: 1.5,
+    color: AppColors.textPrimary,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle bodyMuted = TextStyle(
+    fontSize: 12.5,
+    fontWeight: FontWeight.w400,
+    height: 1.45,
+    color: AppColors.muted,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle labelCaps = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.35,
+    color: AppColors.goldLight,
+    fontFamilyFallback: fallback,
+  );
+
+  static const TextStyle numeric = TextStyle(
+    fontFeatures: [FontFeature.tabularFigures()],
+    fontFamilyFallback: fallback,
+  );
 }
 
 ThemeData buildAppTheme() {
@@ -21,6 +137,8 @@ ThemeData buildAppTheme() {
     brightness: Brightness.dark,
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.background,
+    splashColor: AppColors.gold.withOpacity(.10),
+    highlightColor: Colors.transparent,
     colorScheme: const ColorScheme.dark(
       primary: AppColors.gold,
       secondary: AppColors.goldLight,
@@ -30,70 +148,160 @@ ThemeData buildAppTheme() {
       onSecondary: Colors.black,
       onSurface: AppColors.textPrimary,
     ),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+      },
+    ),
+    textTheme: const TextTheme(
+      displayLarge: AppText.displayLarge,
+      headlineSmall: AppText.displayMedium,
+      titleLarge: AppText.titleLarge,
+      titleMedium: AppText.titleMedium,
+      bodyLarge: AppText.body,
+      bodyMedium: AppText.body,
+      bodySmall: AppText.bodyMuted,
+      labelSmall: AppText.labelCaps,
+    ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
       foregroundColor: AppColors.textPrimary,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: false,
+      titleTextStyle: TextStyle(
+        fontSize: 16.5,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+        color: AppColors.textPrimary,
+        fontFamilyFallback: AppText.fallback,
+      ),
     ),
     dividerColor: Colors.white12,
-    snackBarTheme: const SnackBarThemeData(
-      backgroundColor: AppColors.surfaceElevated,
-      contentTextStyle: TextStyle(color: AppColors.textPrimary),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: const Color(0xE81C1914),
+      contentTextStyle: const TextStyle(
+        color: AppColors.textPrimary,
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        fontFamilyFallback: AppText.fallback,
+      ),
       behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: AppColors.gold.withOpacity(.35)),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.surfaceElevated,
+      fillColor: Colors.white.withOpacity(.055),
       hintStyle: const TextStyle(color: AppColors.muted, fontSize: 13),
       labelStyle: const TextStyle(color: AppColors.goldLight, fontSize: 13),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: AppColors.gold.withOpacity(.25)),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.white.withOpacity(.14)),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: AppColors.gold.withOpacity(.22)),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.white.withOpacity(.14)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.gold, width: 1.4),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: AppColors.gold, width: 1.5),
+      ),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: AppColors.gold,
+      inactiveTrackColor: Colors.white12,
+      thumbColor: AppColors.goldLight,
+      overlayColor: AppColors.gold.withOpacity(.18),
+      trackHeight: 4,
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.goldLight,
+        minimumSize: const Size(48, 44),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.goldLight,
+        minimumSize: const Size(48, 48),
+        side: BorderSide(color: AppColors.gold.withOpacity(.42)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.gold,
+        foregroundColor: Colors.black,
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.1,
+          fontFamilyFallback: AppText.fallback,
+        ),
       ),
     ),
   );
 }
 
 BoxDecoration goldCardDecoration({
-  double radius = 18,
-  double borderOpacity = 0.22,
+  double radius = 20,
+  double borderOpacity = 0.24,
   bool gradient = false,
 }) {
   return BoxDecoration(
-    color: gradient ? null : AppColors.surface,
+    color: gradient ? null : Colors.white.withOpacity(.055),
     gradient: gradient
-        ? const LinearGradient(
+        ? LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF292117),
-              Color(0xFF15120D),
-              Color(0xFF101010),
+              const Color(0xFF352815).withOpacity(.82),
+              const Color(0xFF17130C).withOpacity(.78),
+              const Color(0xFF0E0E12).withOpacity(.88),
             ],
           )
-        : null,
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white.withOpacity(.085),
+              Colors.white.withOpacity(.032),
+            ],
+          ),
     borderRadius: BorderRadius.circular(radius),
-    border: Border.all(color: AppColors.gold.withOpacity(borderOpacity)),
+    border: Border.all(
+      color: AppColors.goldLight.withOpacity(borderOpacity),
+      width: 0.9,
+    ),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(.34),
+        blurRadius: 18,
+        offset: const Offset(0, 8),
+      ),
+    ],
   );
 }
 
 Color courseAccentColor(String courseId) {
   switch (courseId) {
     case 'basic':
-      return const Color(0xFFD6AE55);
+      return const Color(0xFFE5C168);
     case 'dca':
-      return const Color(0xFF6BB5F5);
+      return const Color(0xFF72BEFF);
     case 'adca':
-      return const Color(0xFF4CC38A);
+      return const Color(0xFF52D196);
     default:
       return AppColors.gold;
   }

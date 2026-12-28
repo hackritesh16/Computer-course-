@@ -5,6 +5,7 @@ import '../models/course_models.dart';
 import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_glass.dart';
 import 'exam_result_screen.dart';
 import 'exam_session_screen.dart';
 
@@ -25,23 +26,25 @@ class _ExamsScreenState extends State<ExamsScreen> {
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
-    final hindi = c.hindi;
     final results = c.examResults;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 112),
       children: [
         Text(
           c.tr('ऑफलाइन परीक्षा इंजन', 'Offline Exam Engine'),
-          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+          style: AppText.displayMedium,
         ),
         const SizedBox(height: 4),
         Text(
           c.tr(
-            'टेस्ट, अंक, ग्रेड, परिणाम और विस्तृत उत्तर समीक्षा — 100% ऑफलाइन',
+            'टेस्ट, अंक, ग्रेड, परिणाम और उत्तर समीक्षा — 100% ऑफलाइन',
             'Tests, marks, grades, results, and answer review — 100% offline',
           ),
-          style: const TextStyle(color: AppColors.muted, fontSize: 12),
+          style: AppText.bodyMuted,
         ),
         const SizedBox(height: 16),
         Row(
@@ -49,7 +52,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
             _metricTile(
               '${results.length}',
               c.tr('दिए गए टेस्ट', 'Attempts'),
-              AppColors.goldLight,
+              AppColors.goldShimmer,
             ),
             const SizedBox(width: 8),
             _metricTile(
@@ -66,176 +69,181 @@ class _ExamsScreenState extends State<ExamsScreen> {
           ],
         ),
         const SizedBox(height: 18),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: goldCardDecoration(
-            radius: 20,
-            borderOpacity: 0.35,
-            gradient: true,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                c.tr('नया टेस्ट सेटअप करें', 'Configure Custom Exam'),
-                style: const TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.goldLight,
+        GlassEntrance(
+          child: LiquidGlassCard(
+            radius: AppRadii.xl,
+            goldHighlight: true,
+            blur: 22,
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  c.tr('नया टेस्ट सेटअप करें', 'Configure Custom Exam'),
+                  style: AppText.titleMedium.copyWith(
+                    color: AppColors.goldShimmer,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                c.tr('कोर्स / विषय चुनें:', 'Select Course / Pool:'),
-                style: const TextStyle(color: AppColors.muted, fontSize: 11.5),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _scopeChip('basic', 'Basic'),
-                  _scopeChip('dca', 'DCA'),
-                  _scopeChip('adca', 'ADCA'),
-                  _scopeChip('all', c.tr('सभी (Combined)', 'All Combined')),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          c.tr('प्रश्नों की संख्या: $_questionCount', 'Questions: $_questionCount'),
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
+                const SizedBox(height: 12),
+                Text(
+                  c.tr('कोर्स / विषय चुनें:', 'Select Course Pool:'),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+                const SizedBox(height: 9),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _scopePill('basic', 'Basic'),
+                    _scopePill('dca', 'DCA'),
+                    _scopePill('adca', 'ADCA'),
+                    _scopePill('all', c.tr('सभी (Combined)', 'All Combined')),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            c.tr('प्रश्न: $_questionCount', 'Questions: $_questionCount'),
+                            style: AppText.numeric.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        Slider(
-                          value: _questionCount.toDouble(),
-                          min: 5,
-                          max: 40,
-                          divisions: 7,
-                          activeColor: AppColors.gold,
-                          onChanged: (v) =>
-                              setState(() => _questionCount = v.round()),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          c.tr('समय: $_durationMinutes मि.', 'Timer: $_durationMinutes min'),
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
+                          Slider(
+                            value: _questionCount.toDouble(),
+                            min: 5,
+                            max: 40,
+                            divisions: 7,
+                            onChanged: (v) =>
+                                setState(() => _questionCount = v.round()),
                           ),
-                        ),
-                        Slider(
-                          value: _durationMinutes.toDouble(),
-                          min: 5,
-                          max: 45,
-                          divisions: 8,
-                          activeColor: AppColors.goldLight,
-                          onChanged: (v) =>
-                              setState(() => _durationMinutes = v.round()),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                  ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            c.tr('समय: $_durationMinutes मि.', 'Timer: $_durationMinutes min'),
+                            style: AppText.numeric.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Slider(
+                            value: _durationMinutes.toDouble(),
+                            min: 5,
+                            max: 45,
+                            divisions: 8,
+                            onChanged: (v) =>
+                                setState(() => _durationMinutes = v.round()),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                LiquidGoldButton(
+                  icon: Icons.play_arrow_rounded,
+                  label: c.tr('ऑफलाइन परीक्षा शुरू करें', 'Start Offline Exam'),
                   onPressed: () => _startSelectedExam(context),
-                  icon: const Icon(Icons.play_arrow_rounded, size: 22),
-                  label: Text(
-                    c.tr('ऑफलाइन परीक्षा शुरू करें', 'Start Offline Exam'),
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
         Text(
           c.tr('त्वरित मॉक टेस्ट', 'Quick Mock Presets'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          style: AppText.titleLarge,
         ),
         const SizedBox(height: 10),
         ...CourseCatalog.courses.map((course) {
           final accent = courseAccentColor(course.id);
-          return Container(
-            margin: const EdgeInsets.only(bottom: 9),
-            decoration: goldCardDecoration(radius: 15, borderOpacity: 0.2),
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: accent.withOpacity(.16),
-                child: Icon(course.icon, color: accent, size: 20),
-              ),
-              title: Text(
-                '${course.name} — ${c.tr('फाइनल मॉक', 'Final Mock')}',
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
+          return LiquidGlassCard(
+            margin: const EdgeInsets.only(bottom: 10),
+            radius: 19,
+            blur: 14,
+            borderColor: accent.withOpacity(.24),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            onTap: () {
+              final selected = ExamEngine.selectQuestions(
+                pool: c.questionsForCourse(course),
+                maxCount: 20,
+              );
+              Navigator.push(
+                context,
+                liquidRoute(
+                  ExamSessionScreen(
+                    controller: c,
+                    courseId: course.id,
+                    title: '${course.name} Final Mock',
+                    questions: selected,
+                    timeLimitMinutes: 20,
+                  ),
                 ),
-              ),
-              subtitle: Text(
-                '${c.questionsForCourse(course).length} ${c.tr('उपलब्ध प्रश्न • 20 प्रश्न / 20 मि.', 'available • 20 Qs / 20 min')}',
-                style: const TextStyle(color: AppColors.muted, fontSize: 10.5),
-              ),
-              trailing: TextButton(
-                onPressed: () {
-                  final selected = ExamEngine.selectQuestions(
-                    pool: c.questionsForCourse(course),
-                    maxCount: 20,
-                  );
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ExamSessionScreen(
-                        controller: c,
-                        courseId: course.id,
-                        title: '${course.name} Final Mock',
-                        questions: selected,
-                        timeLimitMinutes: 20,
+              );
+            },
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 21,
+                  backgroundColor: accent.withOpacity(.18),
+                  child: Icon(course.icon, color: accent, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${course.name} — ${c.tr('फाइनल मॉक', 'Final Mock')}',
+                        style: const TextStyle(
+                          fontSize: 13.8,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  );
-                },
-                child: Text(
-                  c.tr('शुरू', 'Start'),
-                  style: TextStyle(color: accent, fontWeight: FontWeight.w800),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${c.questionsForCourse(course).length} ${c.tr('उपलब्ध प्रश्न • 20 प्रश्न / 20 मि.', 'available • 20 Qs / 20 min')}',
+                        style: AppText.numeric.copyWith(
+                          color: AppColors.muted,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+                LiquidPillBadge(
+                  label: c.tr('शुरू', 'Start'),
+                  color: accent,
+                ),
+              ],
             ),
           );
         }),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         Text(
           c.tr('ग्रेड नियम', 'Grading Scale'),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          style: AppText.titleLarge,
         ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: goldCardDecoration(radius: 15, borderOpacity: 0.2),
-          child: const Wrap(
+        const SizedBox(height: 10),
+        const LiquidGlassCard(
+          radius: 18,
+          blur: 14,
+          padding: EdgeInsets.all(14),
+          child: Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
@@ -255,20 +263,20 @@ class _ExamsScreenState extends State<ExamsScreen> {
             'पिछले परिणाम (${results.length})',
             'Past Results (${results.length})',
           ),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          style: AppText.titleLarge,
         ),
         const SizedBox(height: 10),
         if (results.isEmpty)
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: goldCardDecoration(radius: 15, borderOpacity: 0.16),
+          LiquidGlassCard(
+            radius: 18,
+            padding: const EdgeInsets.all(24),
             child: Text(
               c.tr(
                 'अभी कोई परीक्षा परिणाम नहीं है। पहला टेस्ट शुरू करें!',
                 'No exam results yet. Start your first test above!',
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.muted, fontSize: 12),
+              style: AppText.bodyMuted,
             ),
           )
         else
@@ -276,58 +284,76 @@ class _ExamsScreenState extends State<ExamsScreen> {
             final gColor = gradeColor(r.grade);
             final dateText =
                 '${r.completedAt.day.toString().padLeft(2, '0')}/${r.completedAt.month.toString().padLeft(2, '0')}/${r.completedAt.year}';
-            return Container(
+            return LiquidGlassCard(
               margin: const EdgeInsets.only(bottom: 9),
-              decoration: goldCardDecoration(radius: 15, borderOpacity: 0.2),
-              child: ListTile(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ExamResultScreen(
-                      controller: c,
-                      result: r,
+              radius: 18,
+              blur: 12,
+              borderColor: gColor.withOpacity(.28),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+              onTap: () => Navigator.push(
+                context,
+                liquidRoute(
+                  ExamResultScreen(controller: c, result: r),
+                ),
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 21,
+                    backgroundColor: gColor.withOpacity(.18),
+                    child: Text(
+                      r.grade,
+                      style: TextStyle(
+                        color: gColor,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
-                ),
-                leading: CircleAvatar(
-                  backgroundColor: gColor.withOpacity(.18),
-                  child: Text(
-                    r.grade,
-                    style: TextStyle(
-                      color: gColor,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 13,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          r.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${r.marksObtained}/${r.totalMarks} (${r.percentage}%) • ${r.passed ? c.tr('उत्तीर्ण', 'PASS') : c.tr('अनुत्तीर्ण', 'FAIL')} • $dateText',
+                          style: AppText.numeric.copyWith(
+                            color: r.passed
+                                ? AppColors.success
+                                : AppColors.danger,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                title: Text(
-                  r.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                  IconButton(
+                    tooltip: c.tr('हटाएँ', 'Delete'),
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
+                    icon: const Icon(
+                      Icons.delete_outline_rounded,
+                      color: AppColors.muted,
+                      size: 19,
+                    ),
+                    onPressed: () => c.deleteExamResult(r.id),
                   ),
-                ),
-                subtitle: Text(
-                  '${r.marksObtained}/${r.totalMarks} (${r.percentage}%) • ${r.passed ? c.tr('उत्तीर्ण', 'PASS') : c.tr('अनुत्तीर्ण', 'FAIL')} • $dateText',
-                  style: TextStyle(
-                    color: r.passed ? AppColors.success : AppColors.danger,
-                    fontSize: 10.5,
-                  ),
-                ),
-                trailing: IconButton(
-                  icon: const Icon(
-                    Icons.delete_outline,
-                    color: AppColors.muted,
-                    size: 18,
-                  ),
-                  onPressed: () => c.deleteExamResult(r.id),
-                ),
+                ],
               ),
             );
           }),
-        if (hindi) const SizedBox(height: 6),
       ],
     );
   }
@@ -352,8 +378,8 @@ class _ExamsScreenState extends State<ExamsScreen> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ExamSessionScreen(
+      liquidRoute(
+        ExamSessionScreen(
           controller: c,
           courseId: _selectedScope,
           title: title,
@@ -364,41 +390,60 @@ class _ExamsScreenState extends State<ExamsScreen> {
     );
   }
 
-  Widget _scopeChip(String id, String label) {
+  Widget _scopePill(String id, String label) {
     final active = _selectedScope == id;
-    return ChoiceChip(
-      label: Text(label),
-      selected: active,
-      onSelected: (_) => setState(() => _selectedScope = id),
-      selectedColor: AppColors.gold.withOpacity(.26),
-      backgroundColor: AppColors.surfaceElevated,
-      labelStyle: TextStyle(
-        color: active ? AppColors.goldLight : AppColors.muted,
-        fontSize: 11.5,
-        fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+    return SpringPressable(
+      pressedScale: 0.94,
+      onTap: () => setState(() => _selectedScope = id),
+      child: AnimatedContainer(
+        duration: AppMotion.fast,
+        curve: AppMotion.iosCurve,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+          gradient: active
+              ? const LinearGradient(
+                  colors: [AppColors.goldShimmer, AppColors.gold],
+                )
+              : null,
+          color: active ? null : Colors.white.withOpacity(.06),
+          border: Border.all(
+            color: active
+                ? AppColors.goldShimmer
+                : Colors.white.withOpacity(.14),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: active ? Colors.black : AppColors.textSecondary,
+            fontSize: 12,
+            fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+          ),
+        ),
       ),
-      side: BorderSide(color: active ? AppColors.gold : Colors.white12),
     );
   }
 
   Widget _metricTile(String value, String label, Color color) => Expanded(
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: goldCardDecoration(radius: 14, borderOpacity: 0.2),
+        child: LiquidGlassCard(
+          radius: 18,
+          blur: 14,
+          padding: const EdgeInsets.symmetric(vertical: 13),
           child: Column(
             children: [
               Text(
                 value,
-                style: TextStyle(
+                style: AppText.numeric.copyWith(
                   color: color,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 3),
               Text(
                 label,
-                style: const TextStyle(color: AppColors.muted, fontSize: 10),
+                style: const TextStyle(color: AppColors.muted, fontSize: 10.5),
               ),
             ],
           ),
@@ -416,17 +461,17 @@ class _GradeBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = gradeColor(grade);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withOpacity(.14),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withOpacity(.4)),
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+        border: Border.all(color: color.withOpacity(.42), width: 0.8),
       ),
       child: Text(
         '$grade: $range',
-        style: TextStyle(
+        style: AppText.numeric.copyWith(
           color: color,
-          fontSize: 10.5,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
         ),
       ),

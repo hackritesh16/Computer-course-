@@ -4,6 +4,7 @@ import '../data/course_catalog.dart';
 import '../models/course_models.dart';
 import '../services/app_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_glass.dart';
 import 'chapter_detail_screen.dart';
 import 'course_detail_screen.dart';
 
@@ -50,11 +51,14 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 112),
       children: [
         Text(
-          c.tr('मेरे कोर्स और सिलेबस', 'Courses & Full Syllabus'),
-          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+          c.tr('मेरे कोर्स और सिलेबस', 'Courses & Syllabus'),
+          style: AppText.displayMedium,
         ),
         const SizedBox(height: 4),
         Text(
@@ -62,123 +66,154 @@ class _CoursesScreenState extends State<CoursesScreen> {
             '3 कोर्स • 36 अध्याय • सभी ऑफलाइन खुले हैं',
             '3 courses • 36 chapters • all unlocked offline',
           ),
-          style: const TextStyle(color: AppColors.muted, fontSize: 12),
+          style: AppText.bodyMuted,
         ),
-        const SizedBox(height: 14),
-        TextField(
-          onChanged: (v) => setState(() => _query = v),
-          decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.search, color: AppColors.gold),
-            hintText: c.tr(
-              'अध्याय या विषय खोजें (जैसे Excel, Tally, HTML)...',
-              'Search chapter or topic (Excel, Tally, HTML)...',
+        const SizedBox(height: 16),
+        LiquidGlassCard(
+          radius: 18,
+          blur: 18,
+          padding: EdgeInsets.zero,
+          child: TextField(
+            onChanged: (v) => setState(() => _query = v),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 13.5),
+            decoration: InputDecoration(
+              filled: false,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              prefixIcon: const Icon(
+                Icons.search_rounded,
+                color: AppColors.goldLight,
+              ),
+              hintText: c.tr(
+                'अध्याय या विषय खोजें (Excel, Tally, HTML)...',
+                'Search chapter or topic (Excel, Tally, HTML)...',
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 14,
+              ),
             ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 12),
           ),
         ),
         const SizedBox(height: 12),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
           child: Row(
             children: [
-              _filterChip('all', c.tr('सभी', 'All')),
-              _filterChip('basic', 'Basic'),
-              _filterChip('dca', 'DCA'),
-              _filterChip('adca', 'ADCA'),
-              _filterChip(
+              _filterPill('all', c.tr('सभी', 'All')),
+              _filterPill('basic', 'Basic'),
+              _filterPill('dca', 'DCA'),
+              _filterPill('adca', 'ADCA'),
+              _filterPill(
                 'bookmarks',
-                '${c.tr('बुकमार्क', 'Saved')} (${c.bookmarkedChapterIds.length})',
+                '${c.tr('सेव्ड', 'Saved')} (${c.bookmarkedChapterIds.length})',
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         if (_selectedFilter == 'all' && _query.trim().isEmpty) ...[
           ...CourseCatalog.courses.map((course) {
             final accent = courseAccentColor(course.id);
-            return Container(
+            return LiquidGlassCard(
               margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(14),
-              decoration: goldCardDecoration(radius: 18, borderOpacity: 0.25),
+              radius: 22,
+              blur: 18,
+              borderColor: accent.withOpacity(.28),
+              padding: const EdgeInsets.all(16),
+              onTap: () => Navigator.push(
+                context,
+                liquidRoute(
+                  CourseDetailScreen(course: course, controller: c),
+                ),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Icon(course.icon, color: accent, size: 22),
-                      const SizedBox(width: 9),
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(13),
+                          color: accent.withOpacity(.18),
+                        ),
+                        child: Icon(course.icon, color: accent, size: 21),
+                      ),
+                      const SizedBox(width: 11),
                       Expanded(
                         child: Text(
                           course.name,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                          ),
+                          style: AppText.titleMedium.copyWith(fontSize: 15.5),
                         ),
                       ),
-                      TextButton(
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => CourseDetailScreen(
-                              course: course,
-                              controller: c,
-                            ),
-                          ),
-                        ),
-                        child: Text(
-                          c.tr('खोलें →', 'Open →'),
-                          style: TextStyle(color: accent, fontSize: 12),
-                        ),
-                      ),
+                      Icon(Icons.chevron_right_rounded, color: accent),
                     ],
                   ),
+                  const SizedBox(height: 10),
                   Text(
                     course.description.resolve(hindi),
-                    style: const TextStyle(
-                      color: AppColors.muted,
-                      fontSize: 11.5,
-                      height: 1.4,
+                    style: AppText.bodyMuted.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Wrap(
-                    spacing: 8,
+                    spacing: 7,
                     runSpacing: 6,
                     children: [
-                      _statPill('${course.chapters.length} ${c.tr('अध्याय', 'Ch')}', accent),
-                      _statPill('${course.totalQuestions} Qs', AppColors.goldLight),
+                      LiquidPillBadge(
+                        label: '${course.chapters.length} ${c.tr('अध्याय', 'Ch')}',
+                        color: accent,
+                      ),
+                      LiquidPillBadge(
+                        label: '${course.totalQuestions} Qs',
+                        color: AppColors.goldLight,
+                      ),
                       if (course.totalPracticals > 0)
-                        _statPill('${course.totalPracticals} Practicals', AppColors.info),
+                        LiquidPillBadge(
+                          label: '${course.totalPracticals} Practicals',
+                          color: AppColors.info,
+                        ),
                       if (course.totalProjects > 0)
-                        _statPill('${course.totalProjects} Projects', AppColors.success),
+                        LiquidPillBadge(
+                          label: '${course.totalProjects} Projects',
+                          color: AppColors.success,
+                        ),
                     ],
                   ),
                 ],
               ),
             );
           }),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
         ],
         Text(
           c.tr(
             'अध्याय सूची (${allEntries.length})',
             'Chapters (${allEntries.length})',
           ),
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          style: AppText.titleLarge,
         ),
         const SizedBox(height: 10),
         if (allEntries.isEmpty)
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: goldCardDecoration(),
+          LiquidGlassCard(
+            radius: 20,
+            padding: const EdgeInsets.all(28),
             child: Column(
               children: [
-                const Icon(Icons.search_off, color: AppColors.muted, size: 36),
-                const SizedBox(height: 8),
+                const Icon(
+                  Icons.search_off_rounded,
+                  color: AppColors.muted,
+                  size: 38,
+                ),
+                const SizedBox(height: 10),
                 Text(
                   c.tr('कोई अध्याय नहीं मिला।', 'No matching chapters found.'),
-                  style: const TextStyle(color: AppColors.muted),
+                  style: AppText.bodyMuted,
                 ),
               ],
             ),
@@ -189,62 +224,88 @@ class _CoursesScreenState extends State<CoursesScreen> {
             final saved = c.isBookmarked(entry.chapter.id);
             final accent = courseAccentColor(entry.course.id);
 
-            return Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: done
-                      ? AppColors.success.withOpacity(.4)
-                      : accent.withOpacity(.18),
+            return LiquidGlassCard(
+              margin: const EdgeInsets.only(bottom: 9),
+              radius: 17,
+              blur: 12,
+              borderColor: done
+                  ? AppColors.success.withOpacity(.42)
+                  : accent.withOpacity(.18),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              onTap: () => Navigator.push(
+                context,
+                liquidRoute(
+                  ChapterDetailScreen(
+                    course: entry.course,
+                    chapter: entry.chapter,
+                    controller: c,
+                  ),
                 ),
               ),
-              child: ListTile(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ChapterDetailScreen(
-                      course: entry.course,
-                      chapter: entry.chapter,
-                      controller: c,
-                    ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 19,
+                    backgroundColor: done
+                        ? AppColors.success.withOpacity(.18)
+                        : accent.withOpacity(.16),
+                    child: done
+                        ? const Icon(
+                            Icons.check_rounded,
+                            color: AppColors.success,
+                            size: 18,
+                          )
+                        : Text(
+                            '${entry.chapter.number}',
+                            style: AppText.numeric.copyWith(
+                              color: accent,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
+                            ),
+                          ),
                   ),
-                ),
-                leading: CircleAvatar(
-                  backgroundColor: done
-                      ? AppColors.success.withOpacity(.18)
-                      : accent.withOpacity(.14),
-                  child: done
-                      ? const Icon(Icons.check, color: AppColors.success, size: 18)
-                      : Text(
-                          '${entry.chapter.number}',
-                          style: TextStyle(
-                            color: accent,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          entry.chapter.title.resolve(hindi),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                ),
-                title: Text(
-                  entry.chapter.title.resolve(hindi),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                        const SizedBox(height: 2),
+                        Text(
+                          '${entry.course.name} • ${entry.chapter.durationMinutes} min',
+                          style: AppText.numeric.copyWith(
+                            color: AppColors.muted,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                subtitle: Text(
-                  '${entry.course.name} • ${entry.chapter.durationMinutes} min',
-                  style: const TextStyle(color: AppColors.muted, fontSize: 10.5),
-                ),
-                trailing: IconButton(
-                  icon: Icon(
-                    saved ? Icons.bookmark : Icons.bookmark_border,
-                    color: saved ? AppColors.goldLight : AppColors.muted,
-                    size: 20,
+                  IconButton(
+                    tooltip: c.tr('बुकमार्क', 'Bookmark'),
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
+                    icon: Icon(
+                      saved
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      color: saved ? AppColors.goldShimmer : AppColors.muted,
+                      size: 21,
+                    ),
+                    onPressed: () => c.toggleBookmark(entry.chapter.id),
                   ),
-                  onPressed: () => c.toggleBookmark(entry.chapter.id),
-                ),
+                ],
               ),
             );
           }),
@@ -252,43 +313,44 @@ class _CoursesScreenState extends State<CoursesScreen> {
     );
   }
 
-  Widget _filterChip(String id, String label) {
+  Widget _filterPill(String id, String label) {
     final active = _selectedFilter == id;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: active,
-        onSelected: (_) => setState(() => _selectedFilter = id),
-        selectedColor: AppColors.gold.withOpacity(.24),
-        backgroundColor: AppColors.surface,
-        labelStyle: TextStyle(
-          color: active ? AppColors.goldLight : AppColors.muted,
-          fontSize: 11.5,
-          fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-        ),
-        side: BorderSide(
-          color: active ? AppColors.gold : Colors.white12,
+      child: SpringPressable(
+        pressedScale: 0.94,
+        onTap: () => setState(() => _selectedFilter = id),
+        child: AnimatedContainer(
+          duration: AppMotion.fast,
+          curve: AppMotion.iosCurve,
+          constraints: const BoxConstraints(minHeight: 40),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.pill),
+            gradient: active
+                ? const LinearGradient(
+                    colors: [AppColors.goldShimmer, AppColors.gold],
+                  )
+                : null,
+            color: active ? null : Colors.white.withOpacity(.06),
+            border: Border.all(
+              color: active
+                  ? AppColors.goldShimmer
+                  : Colors.white.withOpacity(.14),
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: active ? Colors.black : AppColors.textSecondary,
+              fontSize: 12,
+              fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );
   }
-
-  Widget _statPill(String text, Color color) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(
-          color: color.withOpacity(.14),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: color,
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      );
 }
 
 class _CourseChapterEntry {

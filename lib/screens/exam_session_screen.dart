@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -6,6 +7,7 @@ import '../models/course_models.dart';
 import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
+import '../widgets/liquid_glass.dart';
 import 'exam_result_screen.dart';
 
 class ExamSessionScreen extends StatefulWidget {
@@ -98,11 +100,17 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     final hindi = c.hindi;
 
     if (widget.questions.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
-        body: Center(
-          child: Text(
-            c.tr('इस परीक्षा में कोई प्रश्न उपलब्ध नहीं है।', 'No questions available for this exam.'),
+      return LiquidAmbientBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: liquidAppBar(title: widget.title),
+          body: Center(
+            child: Text(
+              c.tr(
+                'इस परीक्षा में कोई प्रश्न उपलब्ध नहीं है।',
+                'No questions available for this exam.',
+              ),
+            ),
           ),
         ),
       );
@@ -111,285 +119,336 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     final q = widget.questions[_currentIndex];
     final isFlagged = _flagged.contains(q.id);
     final urgent = _remainingSeconds <= 60;
+    final reduced = isReducedMotion(context);
 
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
         if (!didPop) _confirmExit();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: _confirmExit,
-          ),
-          title: Text(
-            widget.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
-          ),
-          actions: [
-            Container(
-              margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: urgent
-                    ? AppColors.danger.withOpacity(.2)
-                    : AppColors.gold.withOpacity(.16),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: urgent ? AppColors.danger : AppColors.gold,
+      child: LiquidAmbientBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: liquidAppBar(
+            leading: IconButton(
+              icon: const Icon(Icons.close_rounded),
+              onPressed: _confirmExit,
+            ),
+            title: widget.title,
+            actions: [
+              Container(
+                margin: const EdgeInsets.only(right: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                decoration: BoxDecoration(
+                  color: urgent
+                      ? AppColors.danger.withOpacity(.22)
+                      : AppColors.gold.withOpacity(.16),
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  border: Border.all(
+                    color: urgent ? AppColors.danger : AppColors.goldLight,
+                    width: 0.9,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.timer_outlined,
+                      size: 15,
+                      color: urgent ? AppColors.danger : AppColors.goldShimmer,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      _formatClock(_remainingSeconds),
+                      style: AppText.numeric.copyWith(
+                        color:
+                            urgent ? AppColors.danger : AppColors.goldShimmer,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.timer_outlined,
-                    size: 14,
-                    color: urgent ? AppColors.danger : AppColors.goldLight,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    _formatClock(_remainingSeconds),
-                    style: TextStyle(
-                      color: urgent ? AppColors.danger : AppColors.goldLight,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
+            ],
+          ),
+          body: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: LiquidProgressBar(
+                  value: _answeredCount / widget.questions.length,
+                  height: 5,
+                ),
               ),
-            ),
-          ],
-        ),
-        body: Column(
-          children: [
-            LinearProgressIndicator(
-              value: _answeredCount / widget.questions.length,
-              minHeight: 4,
-              backgroundColor: Colors.white10,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.gold),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '${c.tr('प्रश्न', 'Question')} ${_currentIndex + 1} / ${widget.questions.length}',
-                    style: const TextStyle(
-                      color: AppColors.goldLight,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '${c.tr('प्रश्न', 'Question')} ${_currentIndex + 1} / ${widget.questions.length}',
+                      style: AppText.numeric.copyWith(
+                        color: AppColors.goldLight,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13.5,
+                      ),
                     ),
-                  ),
-                  Row(
-                    children: [
-                      TextButton.icon(
-                        onPressed: () => setState(() {
-                          if (!_flagged.add(q.id)) _flagged.remove(q.id);
-                        }),
-                        icon: Icon(
-                          isFlagged ? Icons.flag : Icons.outlined_flag,
-                          size: 16,
-                          color: isFlagged ? AppColors.warning : AppColors.muted,
-                        ),
-                        label: Text(
-                          c.tr('चिह्नित', 'Review'),
-                          style: TextStyle(
+                    Row(
+                      children: [
+                        TextButton.icon(
+                          onPressed: () => setState(() {
+                            if (!_flagged.add(q.id)) _flagged.remove(q.id);
+                          }),
+                          icon: Icon(
+                            isFlagged
+                                ? Icons.flag_rounded
+                                : Icons.outlined_flag_rounded,
+                            size: 17,
                             color: isFlagged
                                 ? AppColors.warning
                                 : AppColors.muted,
-                            fontSize: 11.5,
+                          ),
+                          label: Text(
+                            c.tr('चिह्नित', 'Review'),
+                            style: TextStyle(
+                              color: isFlagged
+                                  ? AppColors.warning
+                                  : AppColors.muted,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
-                      IconButton(
-                        tooltip: c.tr('प्रश्न सूची', 'Palette'),
-                        onPressed: _showPaletteSheet,
-                        icon: const Icon(
-                          Icons.grid_view_rounded,
-                          color: AppColors.gold,
-                          size: 20,
+                        LiquidIconButton(
+                          tooltip: c.tr('प्रश्न सूची', 'Palette'),
+                          icon: Icons.grid_view_rounded,
+                          onTap: _showPaletteSheet,
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: goldCardDecoration(
-                      radius: 18,
-                      borderOpacity: 0.30,
+                      ],
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  ],
+                ),
+              ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: reduced ? Duration.zero : AppMotion.standard,
+                  switchInCurve: AppMotion.iosCurve,
+                  switchOutCurve: AppMotion.exitCurve,
+                  transitionBuilder: (child, anim) => FadeTransition(
+                    opacity: anim,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0.04, 0),
+                        end: Offset.zero,
+                      ).animate(anim),
+                      child: child,
+                    ),
+                  ),
+                  child: ListView(
+                    key: ValueKey('q_${q.id}_$_currentIndex'),
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
+                    children: [
+                      LiquidGlassCard(
+                        radius: 22,
+                        goldHighlight: true,
+                        blur: 20,
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.gold.withOpacity(.14),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(
-                                q.type == QuestionType.mcq
-                                    ? 'MCQ'
-                                    : c.tr('रिक्त स्थान', 'Fill Blank'),
-                                style: const TextStyle(
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                LiquidPillBadge(
+                                  label: q.type == QuestionType.mcq
+                                      ? 'MCQ'
+                                      : c.tr('रिक्त स्थान', 'Fill Blank'),
                                   color: AppColors.goldLight,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
                                 ),
-                              ),
+                                Text(
+                                  '${q.marks} ${c.tr('अंक', 'Mark')}',
+                                  style: AppText.numeric.copyWith(
+                                    color: AppColors.muted,
+                                    fontSize: 11.5,
+                                  ),
+                                ),
+                              ],
                             ),
+                            const SizedBox(height: 14),
                             Text(
-                              '${q.marks} ${c.tr('अंक', 'Mark')}',
+                              q.prompt.resolve(hindi),
                               style: const TextStyle(
-                                color: AppColors.muted,
-                                fontSize: 11,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                height: 1.45,
+                                color: AppColors.textPrimary,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          q.prompt.resolve(hindi),
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            height: 1.45,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  if (q.type == QuestionType.mcq)
-                    ...q.options.asMap().entries.map((opt) {
-                      final selected = _answers[q.id] == opt.key;
-                      final letter =
-                          String.fromCharCode(65 + opt.key); // A, B, C, D
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? AppColors.gold.withOpacity(.18)
-                              : AppColors.surface,
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(
-                            color: selected ? AppColors.gold : Colors.white12,
-                            width: selected ? 1.5 : 1,
-                          ),
-                        ),
-                        child: ListTile(
-                          onTap: () =>
-                              setState(() => _answers[q.id] = opt.key),
-                          leading: CircleAvatar(
-                            radius: 15,
-                            backgroundColor: selected
-                                ? AppColors.gold
-                                : AppColors.surfaceElevated,
-                            child: Text(
-                              letter,
-                              style: TextStyle(
-                                color: selected
-                                    ? Colors.black
-                                    : AppColors.goldLight,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 12,
+                      ),
+                      const SizedBox(height: 14),
+                      if (q.type == QuestionType.mcq)
+                        ...q.options.asMap().entries.map((opt) {
+                          final selected = _answers[q.id] == opt.key;
+                          final letter = String.fromCharCode(65 + opt.key);
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: SpringPressable(
+                              pressedScale: 0.985,
+                              onTap: () =>
+                                  setState(() => _answers[q.id] = opt.key),
+                              child: AnimatedContainer(
+                                duration: reduced
+                                    ? Duration.zero
+                                    : AppMotion.fast,
+                                curve: AppMotion.iosCurve,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 14,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(18),
+                                  gradient: selected
+                                      ? LinearGradient(
+                                          colors: [
+                                            AppColors.goldLight.withOpacity(.28),
+                                            AppColors.gold.withOpacity(.14),
+                                          ],
+                                        )
+                                      : null,
+                                  color: selected
+                                      ? null
+                                      : Colors.white.withOpacity(.055),
+                                  border: Border.all(
+                                    color: selected
+                                        ? AppColors.goldLight
+                                        : Colors.white.withOpacity(.14),
+                                    width: selected ? 1.4 : 0.9,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 16,
+                                      backgroundColor: selected
+                                          ? AppColors.goldLight
+                                          : Colors.white.withOpacity(.10),
+                                      child: Text(
+                                        letter,
+                                        style: TextStyle(
+                                          color: selected
+                                              ? Colors.black
+                                              : AppColors.goldLight,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 12.5,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        opt.value.resolve(hindi),
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    if (selected)
+                                      const Icon(
+                                        Icons.check_circle_rounded,
+                                        color: AppColors.goldShimmer,
+                                        size: 20,
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        })
+                      else
+                        LiquidGlassCard(
+                          radius: 18,
+                          padding: const EdgeInsets.all(14),
+                          child: TextField(
+                            controller: _textControllers[q.id],
+                            onChanged: (v) =>
+                                setState(() => _answers[q.id] = v),
+                            decoration: InputDecoration(
+                              labelText:
+                                  c.tr('अपना उत्तर लिखें', 'Type your answer'),
+                              hintText: c.tr(
+                                'छोटा सटीक उत्तर लिखें...',
+                                'Enter short exact answer...',
                               ),
                             ),
                           ),
-                          title: Text(
-                            opt.value.resolve(hindi),
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
                         ),
-                      );
-                    })
-                  else
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: goldCardDecoration(radius: 15),
-                      child: TextField(
-                        controller: _textControllers[q.id],
-                        onChanged: (v) => setState(() => _answers[q.id] = v),
-                        decoration: InputDecoration(
-                          labelText: c.tr('अपना उत्तर लिखें', 'Type your answer'),
-                          hintText: c.tr(
-                            'छोटा सटीक उत्तर लिखें...',
-                            'Enter short exact answer...',
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            SafeArea(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-                decoration: const BoxDecoration(
-                  color: AppColors.navBar,
-                  border: Border(top: BorderSide(color: Colors.white12)),
-                ),
-                child: Row(
-                  children: [
-                    OutlinedButton(
-                      onPressed: _currentIndex > 0
-                          ? () => setState(() => _currentIndex--)
-                          : null,
-                      child: Text(c.tr('पिछला', 'Prev')),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.gold,
-                          foregroundColor: Colors.black,
-                        ),
-                        onPressed: _currentIndex < widget.questions.length - 1
-                            ? () => setState(() => _currentIndex++)
-                            : _confirmSubmit,
-                        child: Text(
-                          _currentIndex < widget.questions.length - 1
-                              ? c.tr('अगला →', 'Next →')
-                              : c.tr('जमा करें', 'Submit Exam'),
-                          style: const TextStyle(fontWeight: FontWeight.w800),
-                        ),
-                      ),
-                    ),
-                    if (_currentIndex < widget.questions.length - 1) ...[
-                      const SizedBox(width: 8),
-                      TextButton(
-                        onPressed: _confirmSubmit,
-                        child: Text(
-                          c.tr('Finish', 'Finish'),
-                          style: const TextStyle(color: AppColors.goldLight),
-                        ),
-                      ),
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ],
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(26),
+                          color: const Color(0xFF14110D).withOpacity(.76),
+                          border: Border.all(
+                            color: AppColors.goldLight.withOpacity(.28),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            OutlinedButton(
+                              onPressed: _currentIndex > 0
+                                  ? () => setState(() => _currentIndex--)
+                                  : null,
+                              child: Text(c.tr('पिछला', 'Prev')),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: LiquidGoldButton(
+                                height: 48,
+                                label: _currentIndex <
+                                        widget.questions.length - 1
+                                    ? c.tr('अगला', 'Next')
+                                    : c.tr('जमा करें', 'Submit Exam'),
+                                icon: _currentIndex <
+                                        widget.questions.length - 1
+                                    ? Icons.arrow_forward_rounded
+                                    : Icons.check_rounded,
+                                onPressed: _currentIndex <
+                                        widget.questions.length - 1
+                                    ? () => setState(() => _currentIndex++)
+                                    : _confirmSubmit,
+                              ),
+                            ),
+                            if (_currentIndex <
+                                widget.questions.length - 1) ...[
+                              const SizedBox(width: 4),
+                              TextButton(
+                                onPressed: _confirmSubmit,
+                                child: Text(c.tr('Finish', 'Finish')),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -399,71 +458,97 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     final c = widget.controller;
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              c.tr(
-                'प्रश्न पैलेट ($_answeredCount/${widget.questions.length} हल)',
-                'Question Palette ($_answeredCount/${widget.questions.length} answered)',
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: const Color(0xE8141210),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(28)),
+              border: Border(
+                top: BorderSide(color: AppColors.goldLight.withOpacity(.3)),
               ),
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: widget.questions.asMap().entries.map((entry) {
-                final q = entry.value;
-                final ans = _answers[q.id];
-                final answered =
-                    ans != null && (ans is! String || ans.trim().isNotEmpty);
-                final flagged = _flagged.contains(q.id);
-                Color bg = AppColors.surfaceElevated;
-                Color fg = AppColors.muted;
-                if (flagged) {
-                  bg = AppColors.warning.withOpacity(.24);
-                  fg = AppColors.warning;
-                } else if (answered) {
-                  bg = AppColors.success.withOpacity(.24);
-                  fg = AppColors.success;
-                }
-                return InkWell(
-                  onTap: () {
-                    setState(() => _currentIndex = entry.key);
-                    Navigator.pop(ctx);
-                  },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
                   child: Container(
                     width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: 14),
                     decoration: BoxDecoration(
-                      color: bg,
+                      color: Colors.white24,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: entry.key == _currentIndex
-                            ? AppColors.gold
-                            : Colors.white12,
-                        width: entry.key == _currentIndex ? 1.8 : 1,
-                      ),
-                    ),
-                    child: Text(
-                      '${entry.key + 1}',
-                      style: TextStyle(color: fg, fontWeight: FontWeight.w800),
                     ),
                   ),
-                );
-              }).toList(),
+                ),
+                Text(
+                  c.tr(
+                    'प्रश्न पैलेट ($_answeredCount/${widget.questions.length} हल)',
+                    'Question Palette ($_answeredCount/${widget.questions.length} answered)',
+                  ),
+                  style: AppText.titleMedium,
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: widget.questions.asMap().entries.map((entry) {
+                    final q = entry.value;
+                    final ans = _answers[q.id];
+                    final answered = ans != null &&
+                        (ans is! String || ans.trim().isNotEmpty);
+                    final flagged = _flagged.contains(q.id);
+                    Color bg = Colors.white.withOpacity(.08);
+                    Color fg = AppColors.muted;
+                    if (flagged) {
+                      bg = AppColors.warning.withOpacity(.24);
+                      fg = AppColors.warning;
+                    } else if (answered) {
+                      bg = AppColors.success.withOpacity(.24);
+                      fg = AppColors.success;
+                    }
+                    return SpringPressable(
+                      pressedScale: 0.9,
+                      onTap: () {
+                        setState(() => _currentIndex = entry.key);
+                        Navigator.pop(ctx);
+                      },
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: bg,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: entry.key == _currentIndex
+                                ? AppColors.goldLight
+                                : Colors.white12,
+                            width: entry.key == _currentIndex ? 1.8 : 0.9,
+                          ),
+                        ),
+                        child: Text(
+                          '${entry.key + 1}',
+                          style: AppText.numeric.copyWith(
+                            color: fg,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 18),
+              ],
             ),
-            const SizedBox(height: 16),
-          ],
+          ),
         ),
       ),
     );
@@ -474,7 +559,11 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('परीक्षा छोड़ें?', 'Exit Exam?')),
         content: Text(
           c.tr(
@@ -506,7 +595,11 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xF0151310),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+        ),
         title: Text(c.tr('परीक्षा जमा करें?', 'Submit Exam?')),
         content: Text(
           c.tr(
@@ -520,10 +613,6 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
             child: Text(c.tr('रुकें', 'Cancel')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.gold,
-              foregroundColor: Colors.black,
-            ),
             onPressed: () {
               Navigator.pop(ctx);
               _submitExam();
@@ -568,11 +657,8 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (_) => ExamResultScreen(
-          controller: c,
-          result: result,
-        ),
+      liquidRoute(
+        ExamResultScreen(controller: c, result: result),
       ),
     );
   }

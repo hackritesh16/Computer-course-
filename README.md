@@ -1,6 +1,12 @@
 # Computer Course
 
-Premium black-and-gold, 100% offline-first bilingual (Hindi + English) Flutter learning app for **Basic Computer Course**, **DCA**, and **ADCA**.
+Premium **iOS Liquid Glass** obsidian black-and-gold, 100% offline-first bilingual (Hindi + English) Flutter learning app for **Basic Computer Course**, **DCA**, and **ADCA**.
+
+## Design & Motion (Liquid Glass UI — v2.1)
+- **Obsidian Black & Champagne Gold** palette (`#050507`, `#DDB65C`, `#F6E2A6`, `#FFF0C4`) with animated radial ambient lighting behind translucent frosted cards (`BackdropFilter` + specular rim borders).
+- **Floating iOS Liquid Glass Pill Bottom Bar** with a fluid spring-animated sliding active gold capsule (`LiquidGlassBottomBar`).
+- **iOS-Style Navigation & Animations**: native horizontal swipe-back transitions (`CupertinoPageTransitionsBuilder` / `CupertinoPageRoute`), tactile `SpringPressable` press feedback, staggered `GlassEntrance` reveals, `Hero` course badges, animated tab switcher, smooth animated gold progress bars, haptic taps, and full OS **reduced-motion** support.
+- **Offline Precision Typography**: tight display tracking, high-contrast secondary text (`>= 4.5:1`), tabular figures for timers/marks/percentages, and bilingual Devanagari + Latin fallback stack (optional bundled TTFs supported in `assets/fonts/`).
 
 ## Completed Phases
 
