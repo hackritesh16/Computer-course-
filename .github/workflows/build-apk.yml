@@ -30,16 +30,21 @@ jobs:
           if [ ! -d "android" ]; then
             echo "Generating Android platform files..."
             mkdir -p /tmp/app_backup
-            cp -r lib test pubspec.yaml README.md /tmp/app_backup/
+            cp -r lib test assets scripts pubspec.yaml README.md /tmp/app_backup/
             flutter create --platforms=android --org com.hackritesh.computercourse --project-name computer_course .
-            rm -rf lib test
-            cp -r /tmp/app_backup/lib /tmp/app_backup/test ./
+            rm -rf lib test assets scripts
+            cp -r /tmp/app_backup/lib /tmp/app_backup/test /tmp/app_backup/assets /tmp/app_backup/scripts ./
             cp /tmp/app_backup/pubspec.yaml /tmp/app_backup/README.md ./
             rm -rf /tmp/app_backup
             if [ -f "android/app/src/main/AndroidManifest.xml" ]; then
               sed -i 's/android:label="[^"]*"/android:label="Computer Course"/' android/app/src/main/AndroidManifest.xml
             fi
           fi
+
+      - name: Generate all Android launcher icons (Legacy, Round, Adaptive, Monochrome, Play Store)
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/generate_android_icons.py
 
       - name: Install dependencies
         run: flutter pub get
@@ -58,5 +63,19 @@ jobs:
         with:
           name: computer-course-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Play Store & Adaptive Icon pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: computer-course-app-icons
+          path: |
+            playstore-icon-512.png
+            assets/icon/app_icon.jpg
+            android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
+            android/app/src/main/res/drawable-xxxhdpi/ic_launcher_monochrome.png
           if-no-files-found: error
           retention-days: 30
