@@ -27,6 +27,8 @@ class ChapterDetailScreen extends StatefulWidget {
 
 class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
   final Map<String, int> _practiceSelected = {};
+  final Map<String, bool> _blankRevealed = {};
+  String _quizFilter = 'all';
 
   @override
   void initState() {
@@ -41,7 +43,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
   Widget build(BuildContext context) {
     final c = widget.controller;
     final chapter = widget.chapter;
-    final hasLab = chapter.practicals.isNotEmpty || chapter.projects.isNotEmpty;
+    final hasLab = chapter.practicals.isNotEmpty ||
+        chapter.projects.isNotEmpty ||
+        chapter.practicalQuestions.isNotEmpty;
 
     return AnimatedBuilder(
       animation: c,
@@ -56,11 +60,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           if (hasLab)
             Tab(
               text: chapter.projects.isNotEmpty
-                  ? c.tr('प्रोजेक्ट', 'Projects')
+                  ? c.tr('प्रोजेक्ट/लैब', 'Projects')
                   : c.tr('प्रैक्टिकल', 'Practical'),
             ),
           Tab(text: c.tr('प्रश्न-उत्तर', 'Q&A')),
-          Tab(text: c.tr('टेस्ट', 'Quiz')),
+          Tab(text: c.tr('टेस्ट (${c.questionsForChapter(chapter).length})', 'Quiz (${c.questionsForChapter(chapter).length})')),
         ];
 
         final views = <Widget>[
@@ -104,7 +108,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   unselectedLabelColor: AppColors.muted,
                   labelStyle: const TextStyle(
                     fontWeight: FontWeight.w700,
-                    fontSize: 12.5,
+                    fontSize: 12,
                     fontFamilyFallback: AppText.fallback,
                   ),
                   tabs: tabs,
@@ -186,12 +190,12 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                                 height: 48,
                                 accentColor: accent,
                                 icon: Icons.quiz_rounded,
-                                label: c.tr('चैप्टर टेस्ट', 'Chapter Quiz'),
+                                label: c.tr('चैप्टर टेस्ट', 'Chapter Test'),
                                 onPressed: () {
                                   final pool = c.questionsForChapter(chapter);
                                   final selected = ExamEngine.selectQuestions(
                                     pool: pool,
-                                    maxCount: pool.length,
+                                    maxCount: pool.length > 25 ? 25 : pool.length,
                                   );
                                   Navigator.push(
                                     context,
@@ -203,7 +207,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                                         title:
                                             'Ch ${chapter.number}: ${chapter.title.resolve(hindi)}',
                                         questions: selected,
-                                        timeLimitMinutes: 8,
+                                        timeLimitMinutes: 20,
                                       ),
                                     ),
                                   );
@@ -229,12 +233,24 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final chapter = widget.chapter;
     final customNotes = c.notesForChapter(chapter.id);
 
+    final sequenceLabels = [
+      c.tr('परिचय', 'Intro'),
+      c.tr('सिद्धांत', 'Concepts'),
+      c.tr('विषय', 'Topics'),
+      c.tr('उदाहरण', 'Examples'),
+      c.tr('प्रैक्टिकल', 'Practical'),
+      c.tr('सारांश', 'Summary'),
+      c.tr('प्रश्न', 'Q&A'),
+      c.tr('टेस्ट', 'Test'),
+    ];
+
     return ListView(
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
       children: [
+        // Chapter Header Card
         LiquidGlassCard(
           radius: 22,
           goldHighlight: true,
@@ -245,7 +261,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             children: [
               Text(
                 chapter.title.resolve(hindi),
-                style: AppText.displayMedium.copyWith(fontSize: 20),
+                style: AppText.displayMedium.copyWith(fontSize: 20.5),
               ),
               const SizedBox(height: 6),
               Text(
@@ -256,7 +272,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               ),
               const SizedBox(height: 12),
               Wrap(
-                spacing: 8,
+                spacing: 7,
                 runSpacing: 6,
                 children: [
                   LiquidPillBadge(
@@ -265,33 +281,196 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     color: accent,
                   ),
                   LiquidPillBadge(
+                    label: '${chapter.notes.length} ${c.tr('सबटॉपिक', 'Topics')}',
+                    icon: Icons.menu_book_rounded,
+                    color: AppColors.goldLight,
+                  ),
+                  LiquidPillBadge(
+                    label: '${chapter.questions.length} Qs',
+                    icon: Icons.quiz_rounded,
+                    color: AppColors.info,
+                  ),
+                  LiquidPillBadge(
                     label: c.tr('ऑफलाइन', 'Offline'),
                     icon: Icons.offline_pin_rounded,
-                    color: AppColors.goldLight,
+                    color: AppColors.success,
                   ),
                 ],
               ),
             ],
           ),
         ),
+        const SizedBox(height: 12),
+
+        // Learning Sequence Strip
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          child: Row(
+            children: sequenceLabels.asMap().entries.map((entry) {
+              return Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(.06),
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                      border: Border.all(
+                        color: accent.withOpacity(.28),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      '${entry.key + 1}. ${entry.value}',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (entry.key < sequenceLabels.length - 1)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: Icon(
+                        Icons.chevron_right_rounded,
+                        size: 14,
+                        color: AppColors.muted.withOpacity(.6),
+                      ),
+                    ),
+                ],
+              );
+            }).toList(),
+          ),
+        ),
         const SizedBox(height: 14),
-        ...chapter.notes.map(
-          (note) => LiquidGlassCard(
-            margin: const EdgeInsets.only(bottom: 12),
+
+        // Detailed Introduction Card
+        if (chapter.introduction != null) ...[
+          LiquidGlassCard(
             radius: 20,
-            blur: 14,
+            borderColor: accent.withOpacity(.30),
             padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  note.heading.resolve(hindi),
-                  style: AppText.titleMedium.copyWith(color: accent),
+                Row(
+                  children: [
+                    Icon(Icons.auto_stories_rounded, color: accent, size: 19),
+                    const SizedBox(width: 8),
+                    Text(
+                      c.tr('अध्याय परिचय', 'Chapter Introduction'),
+                      style: AppText.titleMedium.copyWith(color: accent),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 9),
+                Text(
+                  chapter.introduction!.resolve(hindi),
+                  style: AppText.body.copyWith(height: 1.62),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // All Structured Subtopics (12-20 per chapter)
+        Text(
+          c.tr(
+            'विस्तृत विषय (${chapter.notes.length})',
+            'Detailed Topics (${chapter.notes.length})',
+          ),
+          style: AppText.titleLarge,
+        ),
+        const SizedBox(height: 10),
+        ...chapter.notes.asMap().entries.map((entry) {
+          final idx = entry.key;
+          final note = entry.value;
+          final topicKey = note.id ?? '${chapter.id}_t${idx + 1}';
+          final topicSaved = c.isTopicBookmarked(topicKey);
+
+          return LiquidGlassCard(
+            margin: const EdgeInsets.only(bottom: 13),
+            radius: 20,
+            blur: 14,
+            borderColor: topicSaved
+                ? AppColors.goldShimmer.withOpacity(.42)
+                : Colors.white.withOpacity(.13),
+            padding: const EdgeInsets.all(17),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent.withOpacity(.18),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '${chapter.number}.${idx + 1}',
+                        style: AppText.numeric.copyWith(
+                          color: accent,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            note.heading.resolve(hindi),
+                            style: AppText.titleMedium.copyWith(
+                              color: AppColors.textPrimary,
+                              fontSize: 15,
+                            ),
+                          ),
+                          if (note.tag != null) ...[
+                            const SizedBox(height: 4),
+                            LiquidPillBadge(
+                              label: note.tag!.resolve(hindi),
+                              color: accent,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      constraints: const BoxConstraints(
+                        minWidth: 38,
+                        minHeight: 38,
+                      ),
+                      padding: EdgeInsets.zero,
+                      tooltip: c.tr('टॉपिक बुकमार्क करें', 'Bookmark topic'),
+                      icon: Icon(
+                        topicSaved
+                            ? Icons.bookmark_rounded
+                            : Icons.bookmark_border_rounded,
+                        color: topicSaved
+                            ? AppColors.goldShimmer
+                            : AppColors.muted,
+                        size: 20,
+                      ),
+                      onPressed: () => c.toggleTopicBookmark(topicKey),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
                 Text(
                   note.content.resolve(hindi),
-                  style: AppText.body.copyWith(height: 1.58),
+                  style: AppText.body.copyWith(height: 1.62),
                 ),
                 if (note.codeSnippet != null) ...[
                   const SizedBox(height: 12),
@@ -299,28 +478,68 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(13),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(.68),
+                      color: Colors.black.withOpacity(.70),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: AppColors.goldLight.withOpacity(.22),
+                        color: AppColors.goldLight.withOpacity(.24),
                       ),
                     ),
                     child: SelectableText(
                       note.codeSnippet!,
                       style: const TextStyle(
                         fontFamily: 'monospace',
-                        fontSize: 12,
+                        fontSize: 11.8,
                         color: AppColors.goldShimmer,
                         height: 1.5,
                       ),
                     ),
                   ),
                 ],
-                if (note.keyPoints.isNotEmpty) ...[
+                if (note.steps.isNotEmpty) ...[
                   const SizedBox(height: 12),
+                  Text(
+                    c.tr('चरण-दर-चरण प्रक्रिया:', 'Step-by-Step:'),
+                    style: const TextStyle(
+                      color: AppColors.goldLight,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  ...note.steps.asMap().entries.map(
+                        (se) => Padding(
+                          padding: const EdgeInsets.only(bottom: 5),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${se.key + 1}.  ',
+                                style: AppText.numeric.copyWith(
+                                  color: accent,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  se.value.resolve(hindi),
+                                  style: const TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontSize: 12.8,
+                                    height: 1.48,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                ],
+                if (note.keyPoints.isNotEmpty) ...[
+                  const SizedBox(height: 11),
                   ...note.keyPoints.map(
                     (kp) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 5),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -334,8 +553,8 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               kp.resolve(hindi),
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12.5,
-                                height: 1.45,
+                                fontSize: 12.6,
+                                height: 1.48,
                               ),
                             ),
                           ),
@@ -344,10 +563,221 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ),
                   ),
                 ],
+                if (note.example != null) ...[
+                  const SizedBox(height: 11),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.info.withOpacity(.10),
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(
+                        color: AppColors.info.withOpacity(.28),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          c.tr('व्यावहारिक उदाहरण', 'Real-World Example'),
+                          style: const TextStyle(
+                            color: AppColors.info,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          note.example!.resolve(hindi),
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 12.4,
+                            height: 1.48,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (note.advantages.isNotEmpty ||
+                    note.disadvantages.isNotEmpty) ...[
+                  const SizedBox(height: 11),
+                  if (note.advantages.isNotEmpty)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        color: AppColors.success.withOpacity(.10),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.success.withOpacity(.26),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            c.tr('लाभ (Advantages)', 'Advantages'),
+                            style: const TextStyle(
+                              color: AppColors.success,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          ...note.advantages.map(
+                            (a) => Padding(
+                              padding: const EdgeInsets.only(bottom: 3),
+                              child: Text(
+                                '• ${a.resolve(hindi)}',
+                                style: const TextStyle(
+                                  fontSize: 12.2,
+                                  height: 1.42,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (note.disadvantages.isNotEmpty)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        color: AppColors.danger.withOpacity(.10),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.danger.withOpacity(.26),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            c.tr('हानियाँ / सीमाएँ (Limitations)', 'Limitations'),
+                            style: const TextStyle(
+                              color: AppColors.danger,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          ...note.disadvantages.map(
+                            (d) => Padding(
+                              padding: const EdgeInsets.only(bottom: 3),
+                              child: Text(
+                                '• ${d.resolve(hindi)}',
+                                style: const TextStyle(
+                                  fontSize: 12.2,
+                                  height: 1.42,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+                if (note.table != null) ...[
+                  const SizedBox(height: 12),
+                  _buildTableCard(note.table!, hindi, accent),
+                ],
+                if (note.diagram != null) ...[
+                  const SizedBox(height: 12),
+                  _buildDiagramCard(note.diagram!, hindi, accent),
+                ],
               ],
             ),
+          );
+        }),
+
+        // Chapter-level Comparison Tables
+        if (chapter.comparisonTables.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+            c.tr('तुलनात्मक तालिकाएँ', 'Comparison Tables'),
+            style: AppText.titleLarge,
           ),
-        ),
+          const SizedBox(height: 10),
+          ...chapter.comparisonTables.map(
+            (t) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _buildTableCard(t, hindi, accent),
+            ),
+          ),
+        ],
+
+        // Chapter-level Visual Diagrams
+        if (chapter.diagrams.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+            c.tr('दृश्य आरेख (Diagrams)', 'Visual Diagrams'),
+            style: AppText.titleLarge,
+          ),
+          const SizedBox(height: 10),
+          ...chapter.diagrams.map(
+            (d) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _buildDiagramCard(d, hindi, accent),
+            ),
+          ),
+        ],
+
+        // Key Terminology & Definitions
+        if (chapter.terminology.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+            c.tr('मुख्य परिभाषाएँ व शब्दावली', 'Key Definitions & Glossary'),
+            style: AppText.titleLarge,
+          ),
+          const SizedBox(height: 10),
+          LiquidGlassCard(
+            radius: 20,
+            borderColor: accent.withOpacity(.24),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              children: chapter.terminology.asMap().entries.map((entry) {
+                final item = entry.value;
+                return Padding(
+                  padding: EdgeInsets.only(
+                    bottom: entry.key < chapter.terminology.length - 1 ? 10 : 0,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.term.resolve(hindi),
+                        style: TextStyle(
+                          color: accent,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        item.definition.resolve(hindi),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12.5,
+                          height: 1.45,
+                        ),
+                      ),
+                      if (entry.key < chapter.terminology.length - 1) ...[
+                        const SizedBox(height: 9),
+                        Divider(height: 1, color: Colors.white.withOpacity(.08)),
+                      ],
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // Keyboard Shortcuts
         if (chapter.shortcuts.isNotEmpty) ...[
           LiquidGlassCard(
             radius: 18,
@@ -357,7 +787,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  c.tr('महत्वपूर्ण शॉर्टकट्स / तथ्य', 'Key Shortcuts & Facts'),
+                  c.tr('महत्वपूर्ण शॉर्टकट्स / त्वरित तथ्य', 'Key Shortcuts & Quick Facts'),
                   style: AppText.titleMedium.copyWith(
                     color: AppColors.goldLight,
                     fontSize: 14,
@@ -396,8 +826,69 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
         ],
+
+        // Chapter Summary & Important Points
+        if (chapter.summaryPoints.isNotEmpty) ...[
+          LiquidGlassCard(
+            radius: 20,
+            goldHighlight: true,
+            borderColor: AppColors.goldShimmer.withOpacity(.36),
+            padding: const EdgeInsets.all(17),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.stars_rounded,
+                      color: AppColors.goldShimmer,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      c.tr('अध्याय सारांश व मुख्य बिंदु', 'Chapter Summary & Key Takeaways'),
+                      style: AppText.titleMedium.copyWith(
+                        color: AppColors.goldShimmer,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ...chapter.summaryPoints.asMap().entries.map(
+                      (se) => Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${se.key + 1}.  ',
+                              style: AppText.numeric.copyWith(
+                                color: AppColors.goldLight,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                se.value.resolve(hindi),
+                                style: const TextStyle(
+                                  fontSize: 12.8,
+                                  height: 1.48,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // Teacher / Custom Notes
         if (customNotes.isNotEmpty || c.teacherMode) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -455,6 +946,153 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     );
   }
 
+  Widget _buildTableCard(NoteTable table, bool hindi, Color accent) {
+    return LiquidGlassCard(
+      radius: 16,
+      blur: 10,
+      borderColor: accent.withOpacity(.28),
+      padding: const EdgeInsets.all(13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.table_chart_rounded, color: accent, size: 16),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  table.title.resolve(hindi),
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 9),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            child: DataTable(
+              headingRowHeight: 38,
+              dataRowMinHeight: 36,
+              dataRowMaxHeight: 72,
+              horizontalMargin: 10,
+              columnSpacing: 16,
+              headingRowColor: MaterialStateProperty.all(
+                accent.withOpacity(.14),
+              ),
+              border: TableBorder.all(
+                color: Colors.white.withOpacity(.10),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              columns: table.headers
+                  .map(
+                    (h) => DataColumn(
+                      label: Text(
+                        h.resolve(hindi),
+                        style: const TextStyle(
+                          color: AppColors.goldShimmer,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+              rows: table.rows
+                  .map(
+                    (row) => DataRow(
+                      cells: row
+                          .map(
+                            (cell) => DataCell(
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 180),
+                                child: Text(
+                                  cell.resolve(hindi),
+                                  style: const TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontSize: 11.5,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDiagramCard(NoteDiagram diagram, bool hindi, Color accent) {
+    return LiquidGlassCard(
+      radius: 16,
+      blur: 10,
+      borderColor: AppColors.goldLight.withOpacity(.28),
+      padding: const EdgeInsets.all(13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.account_tree_rounded, color: accent, size: 16),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  diagram.title.resolve(hindi),
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 9),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(.72),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.white.withOpacity(.12)),
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SelectableText(
+                diagram.ascii,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 11.2,
+                  color: AppColors.goldShimmer,
+                  height: 1.35,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            diagram.caption.resolve(hindi),
+            style: const TextStyle(
+              color: AppColors.muted,
+              fontSize: 11.2,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _labTab(bool hindi, Color accent) {
     final c = widget.controller;
     final chapter = widget.chapter;
@@ -463,7 +1101,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
       children: [
         ...chapter.practicals.map((p) {
           final done = c.isPracticalCompleted(p.id);
@@ -490,6 +1128,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 7,
+                  runSpacing: 6,
                   children: [
                     LiquidPillBadge(label: p.toolName, color: accent),
                     LiquidPillBadge(
@@ -705,6 +1344,60 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             ),
           );
         }),
+        if (chapter.practicalQuestions.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(
+            c.tr(
+              'प्रैक्टिकल आधारित प्रश्न (${chapter.practicalQuestions.length})',
+              'Practical-Based Questions (${chapter.practicalQuestions.length})',
+            ),
+            style: AppText.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          ...chapter.practicalQuestions.asMap().entries.map(
+                (entry) => LiquidGlassCard(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  radius: 17,
+                  blur: 12,
+                  borderColor: AppColors.info.withOpacity(.28),
+                  child: Theme(
+                    data: Theme.of(context)
+                        .copyWith(dividerColor: Colors.transparent),
+                    child: ExpansionTile(
+                      tilePadding: const EdgeInsets.symmetric(horizontal: 15),
+                      childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
+                      title: Text(
+                        'P${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${entry.value.marks} ${c.tr('अंक', 'Marks')}',
+                        style: const TextStyle(
+                          color: AppColors.info,
+                          fontSize: 11,
+                        ),
+                      ),
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            entry.value.answer.resolve(hindi),
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 12.8,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+        ],
       ],
     );
   }
@@ -717,10 +1410,13 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
       children: [
         Text(
-          c.tr('लघु उत्तरीय प्रश्न (Short Q&A)', 'Short Questions'),
+          c.tr(
+            'लघु उत्तरीय प्रश्न (${chapter.shortQuestions.length})',
+            'Short Answer Questions (${chapter.shortQuestions.length})',
+          ),
           style: AppText.titleMedium,
         ),
         const SizedBox(height: 10),
@@ -754,7 +1450,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,
-                            height: 1.5,
+                            height: 1.52,
                           ),
                         ),
                       ),
@@ -765,7 +1461,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             ),
         const SizedBox(height: 14),
         Text(
-          c.tr('दीर्घ उत्तरीय प्रश्न (Long Q&A)', 'Long Questions'),
+          c.tr(
+            'दीर्घ उत्तरीय प्रश्न (${chapter.longQuestions.length})',
+            'Long Answer Questions (${chapter.longQuestions.length})',
+          ),
           style: AppText.titleMedium,
         ),
         const SizedBox(height: 10),
@@ -803,7 +1502,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,
-                            height: 1.5,
+                            height: 1.55,
                           ),
                         ),
                       ),
@@ -818,129 +1517,234 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
 
   Widget _quizTab(bool hindi, Color accent) {
     final c = widget.controller;
-    final questions = c.questionsForChapter(widget.chapter);
+    final allQuestions = c.questionsForChapter(widget.chapter);
+    final mcqCount =
+        allQuestions.where((q) => q.type == QuestionType.mcq).length;
+    final blankCount =
+        allQuestions.where((q) => q.type == QuestionType.fillBlank).length;
+    final tfCount =
+        allQuestions.where((q) => q.type == QuestionType.trueFalse).length;
+    final wrongCount =
+        allQuestions.where((q) => c.isWrongQuestion(q.id)).length;
+
+    final filtered = allQuestions.where((q) {
+      if (_quizFilter == 'mcq') return q.type == QuestionType.mcq;
+      if (_quizFilter == 'blank') return q.type == QuestionType.fillBlank;
+      if (_quizFilter == 'tf') return q.type == QuestionType.trueFalse;
+      if (_quizFilter == 'wrong') return c.isWrongQuestion(q.id);
+      return true;
+    }).toList();
 
     return ListView(
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
       children: [
-        LiquidGlassCard(
-          radius: 16,
-          goldHighlight: true,
-          padding: const EdgeInsets.all(14),
-          child: Text(
-            c.tr(
-              'त्वरित अभ्यास: उत्तर पर टैप करके तुरंत व्याख्या देखें। टाइमर व ग्रेड वाले टेस्ट के लिए नीचे "चैप्टर टेस्ट" दबाएँ।',
-              'Instant Practice: tap an option to check immediately with explanation. Tap "Chapter Quiz" below for a timed graded exam.',
-            ),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-              height: 1.45,
-            ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          child: Row(
+            children: [
+              _quizFilterPill('all', '${c.tr('सभी', 'All')} (${allQuestions.length})'),
+              _quizFilterPill('mcq', 'MCQ ($mcqCount)'),
+              _quizFilterPill('blank', '${c.tr('रिक्त स्थान', 'Blanks')} ($blankCount)'),
+              _quizFilterPill('tf', '${c.tr('सही/गलत', 'T/F')} ($tfCount)'),
+              if (wrongCount > 0)
+                _quizFilterPill('wrong', '${c.tr('दोहराएँ', 'Revise')} ($wrongCount)'),
+            ],
           ),
         ),
         const SizedBox(height: 12),
-        ...questions.asMap().entries.map((entry) {
-          final q = entry.value;
-          final picked = _practiceSelected[q.id];
-          return LiquidGlassCard(
-            margin: const EdgeInsets.only(bottom: 12),
-            radius: 19,
-            blur: 14,
-            padding: const EdgeInsets.all(15),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Q${entry.key + 1}. ${q.prompt.resolve(hindi)}',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    height: 1.4,
+        if (filtered.isEmpty)
+          LiquidGlassCard(
+            radius: 18,
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              c.tr('इस श्रेणी में अभी कोई प्रश्न नहीं है।', 'No questions in this filter yet.'),
+              textAlign: TextAlign.center,
+              style: AppText.bodyMuted,
+            ),
+          )
+        else
+          ...filtered.asMap().entries.map((entry) {
+            final q = entry.value;
+            final picked = _practiceSelected[q.id];
+            final blankShown = _blankRevealed[q.id] ?? false;
+            final typeLabel = q.type == QuestionType.mcq
+                ? 'MCQ'
+                : q.type == QuestionType.trueFalse
+                    ? c.tr('सही / गलत', 'True / False')
+                    : c.tr('रिक्त स्थान', 'Fill Blank');
+
+            return LiquidGlassCard(
+              margin: const EdgeInsets.only(bottom: 12),
+              radius: 19,
+              blur: 14,
+              borderColor: c.isWrongQuestion(q.id)
+                  ? AppColors.danger.withOpacity(.36)
+                  : Colors.white.withOpacity(.14),
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      LiquidPillBadge(label: typeLabel, color: accent),
+                      if (c.isWrongQuestion(q.id))
+                        LiquidPillBadge(
+                          label: c.tr('रिवीज़न', 'Review'),
+                          color: AppColors.danger,
+                        ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 10),
-                if (q.type == QuestionType.mcq)
-                  ...q.options.asMap().entries.map((opt) {
-                    final isSelected = picked == opt.key;
-                    final isAnswer = opt.key == q.correctOptionIndex;
-                    Color borderColor = Colors.white.withOpacity(.12);
-                    Color bg = Colors.white.withOpacity(.04);
-                    if (picked != null) {
-                      if (isAnswer) {
-                        borderColor = AppColors.success;
-                        bg = AppColors.success.withOpacity(.16);
-                      } else if (isSelected) {
-                        borderColor = AppColors.danger;
-                        bg = AppColors.danger.withOpacity(.16);
+                  const SizedBox(height: 9),
+                  Text(
+                    'Q${entry.key + 1}. ${q.prompt.resolve(hindi)}',
+                    style: const TextStyle(
+                      fontSize: 13.8,
+                      fontWeight: FontWeight.w700,
+                      height: 1.42,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  if (q.isChoiceQuestion)
+                    ...q.options.asMap().entries.map((opt) {
+                      final isSelected = picked == opt.key;
+                      final isAnswer = opt.key == q.correctOptionIndex;
+                      Color borderColor = Colors.white.withOpacity(.12);
+                      Color bg = Colors.white.withOpacity(.04);
+                      if (picked != null) {
+                        if (isAnswer) {
+                          borderColor = AppColors.success;
+                          bg = AppColors.success.withOpacity(.16);
+                        } else if (isSelected) {
+                          borderColor = AppColors.danger;
+                          bg = AppColors.danger.withOpacity(.16);
+                        }
                       }
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 7),
-                      child: SpringPressable(
-                        pressedScale: 0.985,
-                        onTap: () =>
-                            setState(() => _practiceSelected[q.id] = opt.key),
-                        child: AnimatedContainer(
-                          duration: AppMotion.fast,
-                          width: double.infinity,
-                          constraints: const BoxConstraints(minHeight: 46),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color: bg,
-                            borderRadius: BorderRadius.circular(13),
-                            border: Border.all(color: borderColor),
-                          ),
-                          child: Text(
-                            opt.value.resolve(hindi),
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 7),
+                        child: SpringPressable(
+                          pressedScale: 0.985,
+                          onTap: () =>
+                              setState(() => _practiceSelected[q.id] = opt.key),
+                          child: AnimatedContainer(
+                            duration: AppMotion.fast,
+                            width: double.infinity,
+                            constraints: const BoxConstraints(minHeight: 46),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: bg,
+                              borderRadius: BorderRadius.circular(13),
+                              border: Border.all(color: borderColor),
+                            ),
+                            child: Text(
+                              opt.value.resolve(hindi),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
+                      );
+                    })
+                  else ...[
+                    OutlinedButton.icon(
+                      onPressed: () => setState(
+                        () => _blankRevealed[q.id] = !blankShown,
                       ),
-                    );
-                  })
-                else
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
-                      color: AppColors.gold.withOpacity(.12),
-                      borderRadius: BorderRadius.circular(12),
+                      icon: Icon(
+                        blankShown
+                            ? Icons.visibility_off_rounded
+                            : Icons.visibility_rounded,
+                        size: 17,
+                      ),
+                      label: Text(
+                        blankShown
+                            ? c.tr('उत्तर छिपाएँ', 'Hide Answer')
+                            : c.tr('सही उत्तर देखें', 'Show Answer'),
+                      ),
                     ),
-                    child: Text(
-                      '${c.tr('उत्तर', 'Answer')}: ${q.formattedCorrectAnswer(hindi)}',
+                    if (blankShown) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(11),
+                        decoration: BoxDecoration(
+                          color: AppColors.gold.withOpacity(.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          '${c.tr('उत्तर', 'Answer')}: ${q.formattedCorrectAnswer(hindi)}',
+                          style: const TextStyle(
+                            color: AppColors.goldShimmer,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                  if (picked != null || blankShown) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      q.explanation.resolve(hindi),
                       style: const TextStyle(
-                        color: AppColors.goldShimmer,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12.5,
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                        height: 1.45,
                       ),
                     ),
-                  ),
-                if (picked != null || q.type == QuestionType.fillBlank) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    q.explanation.resolve(hindi),
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
-                      height: 1.45,
-                    ),
-                  ),
+                  ],
                 ],
-              ],
-            ),
-          );
-        }),
+              ),
+            );
+          }),
       ],
+    );
+  }
+
+  Widget _quizFilterPill(String id, String label) {
+    final active = _quizFilter == id;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: SpringPressable(
+        pressedScale: 0.94,
+        onTap: () => setState(() => _quizFilter = id),
+        child: AnimatedContainer(
+          duration: AppMotion.fast,
+          curve: AppMotion.iosCurve,
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.pill),
+            gradient: active
+                ? const LinearGradient(
+                    colors: [AppColors.goldShimmer, AppColors.gold],
+                  )
+                : null,
+            color: active ? null : Colors.white.withOpacity(.06),
+            border: Border.all(
+              color: active
+                  ? AppColors.goldShimmer
+                  : Colors.white.withOpacity(.14),
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: active ? Colors.black : AppColors.textSecondary,
+              fontSize: 11.5,
+              fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
     );
   }
 

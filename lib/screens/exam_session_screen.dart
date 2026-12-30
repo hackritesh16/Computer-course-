@@ -263,7 +263,9 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                                 LiquidPillBadge(
                                   label: q.type == QuestionType.mcq
                                       ? 'MCQ'
-                                      : c.tr('रिक्त स्थान', 'Fill Blank'),
+                                      : q.type == QuestionType.trueFalse
+                                          ? c.tr('सही / गलत', 'True / False')
+                                          : c.tr('रिक्त स्थान', 'Fill Blank'),
                                   color: AppColors.goldLight,
                                 ),
                                 Text(
@@ -289,10 +291,12 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      if (q.type == QuestionType.mcq)
+                      if (q.isChoiceQuestion)
                         ...q.options.asMap().entries.map((opt) {
                           final selected = _answers[q.id] == opt.key;
-                          final letter = String.fromCharCode(65 + opt.key);
+                          final letter = q.type == QuestionType.trueFalse
+                              ? (opt.key == 0 ? 'T' : 'F')
+                              : String.fromCharCode(65 + opt.key);
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: SpringPressable(

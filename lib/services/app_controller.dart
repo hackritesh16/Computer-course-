@@ -21,6 +21,8 @@ class AppController extends ChangeNotifier {
 
   Set<String> completedChapterIds = {};
   Set<String> bookmarkedChapterIds = {};
+  Set<String> bookmarkedTopicIds = {};
+  Set<String> wrongQuestionIds = {};
   Set<String> completedPracticalIds = {};
   Set<String> completedProjectIds = {};
 
@@ -158,6 +160,20 @@ class AppController extends ChangeNotifier {
     _persist();
   }
 
+  bool isTopicBookmarked(String topicKey) =>
+      bookmarkedTopicIds.contains(topicKey);
+
+  void toggleTopicBookmark(String topicKey) {
+    if (!bookmarkedTopicIds.add(topicKey)) {
+      bookmarkedTopicIds.remove(topicKey);
+    }
+    notifyListeners();
+    _persist();
+  }
+
+  bool isWrongQuestion(String questionId) =>
+      wrongQuestionIds.contains(questionId);
+
   bool isPracticalCompleted(String id) => completedPracticalIds.contains(id);
 
   void togglePracticalCompleted(String id) {
@@ -207,6 +223,13 @@ class AppController extends ChangeNotifier {
     examResults.insert(0, result);
     if (examResults.length > 100) {
       examResults = examResults.sublist(0, 100);
+    }
+    for (final detail in result.details) {
+      if (detail.correct) {
+        wrongQuestionIds.remove(detail.questionId);
+      } else if (!detail.skipped) {
+        wrongQuestionIds.add(detail.questionId);
+      }
     }
     notifyListeners();
     _persist();
@@ -324,6 +347,8 @@ class AppController extends ChangeNotifier {
         'lastOpenedChapterId': lastOpenedChapterId,
         'completedChapterIds': completedChapterIds.toList(),
         'bookmarkedChapterIds': bookmarkedChapterIds.toList(),
+        'bookmarkedTopicIds': bookmarkedTopicIds.toList(),
+        'wrongQuestionIds': wrongQuestionIds.toList(),
         'completedPracticalIds': completedPracticalIds.toList(),
         'completedProjectIds': completedProjectIds.toList(),
         'examResults': examResults.map((e) => e.toJson()).toList(),
@@ -387,6 +412,14 @@ class AppController extends ChangeNotifier {
         ((map['bookmarkedChapterIds'] as List<dynamic>?) ?? [])
             .map((e) => e.toString())
             .toSet();
+    bookmarkedTopicIds =
+        ((map['bookmarkedTopicIds'] as List<dynamic>?) ?? [])
+            .map((e) => e.toString())
+            .toSet();
+    wrongQuestionIds =
+        ((map['wrongQuestionIds'] as List<dynamic>?) ?? [])
+            .map((e) => e.toString())
+            .toSet();
     completedPracticalIds =
         ((map['completedPracticalIds'] as List<dynamic>?) ?? [])
             .map((e) => e.toString())
@@ -419,6 +452,8 @@ class AppController extends ChangeNotifier {
   Future<void> resetAllProgress() async {
     completedChapterIds.clear();
     bookmarkedChapterIds.clear();
+    bookmarkedTopicIds.clear();
+    wrongQuestionIds.clear();
     completedPracticalIds.clear();
     completedProjectIds.clear();
     examResults.clear();
@@ -456,13 +491,25 @@ class AppController extends ChangeNotifier {
 
     final missingNotes = courses
         .expand((c) => c.chapters)
-        .where((ch) => ch.notes.isEmpty)
+        .where((ch) => ch.notes.length < 12)
         .length;
     checks.add(
       DiagnosticCheck(
-        label: tr('सभी अध्यायों में Notes हैं', 'Notes present in all chapters'),
+        label: tr('सभी 36 अध्यायों में 12+ सबटॉपिक', '12+ subtopics per chapter'),
         passed: missingNotes == 0,
-        detail: missingNotes == 0 ? 'OK' : '$missingNotes missing',
+        detail: missingNotes == 0
+            ? '${courses.fold(0, (s, c) => s + c.totalNoteSections)} topics'
+            : '$missingNotes short',
+      ),
+    );
+
+    final basic = CourseCatalog.byId('basic');
+    final basicPracticals = basic?.totalPracticals ?? 0;
+    checks.add(
+      DiagnosticCheck(
+        label: tr('Basic Course Practicals', 'Basic Course Practicals'),
+        passed: basicPracticals >= 12,
+        detail: '$basicPracticals labs',
       ),
     );
 
@@ -488,8 +535,9 @@ class AppController extends ChangeNotifier {
 
     final qCount = allQuestions.length;
     final brokenQ = allQuestions.where((q) {
-      if (q.type == QuestionType.mcq) {
-        return q.options.length < 2 ||
+      if (q.isChoiceQuestion) {
+        final minOpts = q.type == QuestionType.mcq ? 4 : 2;
+        return q.options.length < minOpts ||
             q.correctOptionIndex < 0 ||
             q.correctOptionIndex >= q.options.length;
       }
@@ -497,8 +545,8 @@ class AppController extends ChangeNotifier {
     }).length;
     checks.add(
       DiagnosticCheck(
-        label: tr('Exam Question Bank वैधता', 'Exam Question Bank integrity'),
-        passed: qCount >= 100 && brokenQ == 0,
+        label: tr('Exam Question Bank वैधता (1440+)', 'Exam Question Bank (1440+)'),
+        passed: qCount >= 1440 && brokenQ == 0,
         detail: '$qCount questions, $brokenQ invalid',
       ),
     );

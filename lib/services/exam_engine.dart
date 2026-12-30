@@ -95,7 +95,7 @@ class ExamEngine {
       String userAnswerText;
       if (isSkipped) {
         userAnswerText = '';
-      } else if (q.type == QuestionType.mcq && rawAnswer is int) {
+      } else if (q.isChoiceQuestion && rawAnswer is int) {
         userAnswerText =
             (rawAnswer >= 0 && rawAnswer < q.options.length)
                 ? q.options[rawAnswer].resolve(hindi)

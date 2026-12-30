@@ -170,8 +170,12 @@ class _CoursesScreenState extends State<CoursesScreen> {
                         color: accent,
                       ),
                       LiquidPillBadge(
-                        label: '${course.totalQuestions} Qs',
+                        label: '${course.totalNoteSections} ${c.tr('टॉपिक', 'Topics')}',
                         color: AppColors.goldLight,
+                      ),
+                      LiquidPillBadge(
+                        label: '${course.totalQuestions} Qs',
+                        color: accent,
                       ),
                       if (course.totalPracticals > 0)
                         LiquidPillBadge(

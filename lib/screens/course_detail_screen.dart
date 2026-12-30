@@ -134,6 +134,11 @@ class CourseDetailScreen extends StatelessWidget {
                             ),
                             LiquidPillBadge(
                               label:
+                                  '${course.totalNoteSections} ${controller.tr('टॉपिक', 'Topics')}',
+                              color: AppColors.goldShimmer,
+                            ),
+                            LiquidPillBadge(
+                              label:
                                   '${controller.questionsForCourse(course).length} Qs',
                               color: AppColors.goldLight,
                             ),

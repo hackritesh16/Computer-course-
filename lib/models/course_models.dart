@@ -16,17 +16,79 @@ class BilingualText {
       );
 }
 
+class NoteTable {
+  final BilingualText title;
+  final List<BilingualText> headers;
+  final List<List<BilingualText>> rows;
+
+  const NoteTable({
+    required this.title,
+    required this.headers,
+    required this.rows,
+  });
+}
+
+class NoteDiagram {
+  final BilingualText title;
+  final String ascii;
+  final BilingualText caption;
+
+  const NoteDiagram({
+    required this.title,
+    required this.ascii,
+    required this.caption,
+  });
+}
+
+class TermDefinition {
+  final BilingualText term;
+  final BilingualText definition;
+
+  const TermDefinition({
+    required this.term,
+    required this.definition,
+  });
+}
+
+class PracticalQuestion {
+  final BilingualText question;
+  final BilingualText answer;
+  final int marks;
+
+  const PracticalQuestion({
+    required this.question,
+    required this.answer,
+    this.marks = 3,
+  });
+}
+
 class NoteSection {
+  final String? id;
+  final BilingualText? tag;
   final BilingualText heading;
   final BilingualText content;
   final List<BilingualText> keyPoints;
+  final List<BilingualText> steps;
+  final BilingualText? example;
+  final List<BilingualText> advantages;
+  final List<BilingualText> disadvantages;
   final String? codeSnippet;
+  final NoteTable? table;
+  final NoteDiagram? diagram;
 
   const NoteSection({
+    this.id,
+    this.tag,
     required this.heading,
     required this.content,
     this.keyPoints = const [],
+    this.steps = const [],
+    this.example,
+    this.advantages = const [],
+    this.disadvantages = const [],
     this.codeSnippet,
+    this.table,
+    this.diagram,
   });
 }
 
@@ -96,7 +158,7 @@ class ProjectTask {
   });
 }
 
-enum QuestionType { mcq, fillBlank }
+enum QuestionType { mcq, fillBlank, trueFalse }
 
 class ExamQuestion {
   final String id;
@@ -125,8 +187,11 @@ class ExamQuestion {
     this.isCustom = false,
   });
 
+  bool get isChoiceQuestion =>
+      type == QuestionType.mcq || type == QuestionType.trueFalse;
+
   bool isCorrect(dynamic answer) {
-    if (type == QuestionType.mcq) {
+    if (isChoiceQuestion) {
       return answer is int && answer == correctOptionIndex;
     }
     if (answer is! String) return false;
@@ -136,7 +201,7 @@ class ExamQuestion {
   }
 
   String formattedCorrectAnswer(bool hindi) {
-    if (type == QuestionType.mcq) {
+    if (isChoiceQuestion) {
       if (correctOptionIndex >= 0 && correctOptionIndex < options.length) {
         return options[correctOptionIndex].resolve(hindi);
       }
@@ -161,7 +226,14 @@ class ExamQuestion {
 
   factory ExamQuestion.fromJson(Map<String, dynamic> json) {
     final typeName = json['type'] as String? ?? 'mcq';
-    final parsedType = typeName == 'fillBlank' ? QuestionType.fillBlank : QuestionType.mcq;
+    final QuestionType parsedType;
+    if (typeName == 'fillBlank') {
+      parsedType = QuestionType.fillBlank;
+    } else if (typeName == 'trueFalse') {
+      parsedType = QuestionType.trueFalse;
+    } else {
+      parsedType = QuestionType.mcq;
+    }
     final rawOptions = (json['options'] as List<dynamic>? ?? []);
     final rawAnswers = (json['acceptedAnswers'] as List<dynamic>? ?? []);
     return ExamQuestion(
@@ -192,11 +264,17 @@ class Chapter {
   final int number;
   final BilingualText title;
   final BilingualText summary;
+  final BilingualText? introduction;
   final int durationMinutes;
   final List<NoteSection> notes;
+  final List<TermDefinition> terminology;
+  final List<NoteTable> comparisonTables;
+  final List<NoteDiagram> diagrams;
+  final List<BilingualText> summaryPoints;
   final List<String> shortcuts;
   final List<PracticalTask> practicals;
   final List<ProjectTask> projects;
+  final List<PracticalQuestion> practicalQuestions;
   final List<ExamQuestion> questions;
   final List<ShortQuestion> shortQuestions;
   final List<LongQuestion> longQuestions;
@@ -207,15 +285,30 @@ class Chapter {
     required this.number,
     required this.title,
     required this.summary,
-    this.durationMinutes = 35,
+    this.introduction,
+    this.durationMinutes = 60,
     required this.notes,
+    this.terminology = const [],
+    this.comparisonTables = const [],
+    this.diagrams = const [],
+    this.summaryPoints = const [],
     this.shortcuts = const [],
     this.practicals = const [],
     this.projects = const [],
+    this.practicalQuestions = const [],
     required this.questions,
     this.shortQuestions = const [],
     this.longQuestions = const [],
   });
+
+  List<ExamQuestion> get mcqQuestions =>
+      questions.where((q) => q.type == QuestionType.mcq).toList();
+
+  List<ExamQuestion> get fillBlankQuestions =>
+      questions.where((q) => q.type == QuestionType.fillBlank).toList();
+
+  List<ExamQuestion> get trueFalseQuestions =>
+      questions.where((q) => q.type == QuestionType.trueFalse).toList();
 }
 
 class Course {
@@ -241,14 +334,29 @@ class Course {
     required this.chapters,
   });
 
+  int get totalNoteSections =>
+      chapters.fold(0, (sum, c) => sum + c.notes.length);
+
   int get totalQuestions =>
       chapters.fold(0, (sum, c) => sum + c.questions.length);
+
+  int get totalMcq =>
+      chapters.fold(0, (sum, c) => sum + c.mcqQuestions.length);
+
+  int get totalFillBlanks =>
+      chapters.fold(0, (sum, c) => sum + c.fillBlankQuestions.length);
+
+  int get totalTrueFalse =>
+      chapters.fold(0, (sum, c) => sum + c.trueFalseQuestions.length);
 
   int get totalPracticals =>
       chapters.fold(0, (sum, c) => sum + c.practicals.length);
 
   int get totalProjects =>
       chapters.fold(0, (sum, c) => sum + c.projects.length);
+
+  int get totalPracticalQuestions =>
+      chapters.fold(0, (sum, c) => sum + c.practicalQuestions.length);
 
   int get totalShortQuestions =>
       chapters.fold(0, (sum, c) => sum + c.shortQuestions.length);
@@ -504,3 +612,9 @@ class DiagnosticCheck {
     required this.detail,
   });
 }
+
+/// Shared True/False bilingual option pair for clean consistency across all 36 chapters.
+const List<BilingualText> trueFalseOptions = [
+  BilingualText(hi: 'सही (True)', en: 'True'),
+  BilingualText(hi: 'गलत (False)', en: 'False'),
+];
