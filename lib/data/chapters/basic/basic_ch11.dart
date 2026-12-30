@@ -15,6 +15,8 @@ const Chapter basicCh11 = Chapter(
   introduction: BilingualText(
     hi: 'एक सामान्य कंप्यूटर उपयोगकर्ता और एक तेज़, स्मार्ट व कुशल कंप्यूटर ऑपरेटर के बीच सबसे बड़ा अंतर होता है — कीबोर्ड शॉर्टकट्स और व्यवस्थित कार्यप्रणाली। जब आप बार-बार माउस ढूँढने के बजाय सीधे कीबोर्ड से Cut, Copy, Paste, Switch Window, Screenshot और Search करते हैं, तो आपका समय आधा हो जाता है और काम अधिक सटीक बनता है। यह अध्याय पूरे पाठ्यक्रम के मुख्य सिद्धांतों का तेज़ रिवीज़न कराता है और सभी प्रमुख शॉर्टकट्स को याद रखने योग्य समूहों में प्रस्तुत करता है।',
     en: 'The biggest difference between a casual beginner and a fast, confident computer operator is mastery of keyboard shortcuts and clean workflows. Executing actions like switching apps, capturing screenshots, organizing files, and formatting text straight from the keyboard can easily double your daily speed. This chapter serves as both a crisp revision of Chapters 1–10 and a structured master reference of everyday productivity shortcuts.',
+    simpleHi: 'क्या आपने कभी ऑफिस या दुकान पर किसी को बिना माउस छुए बिजली की रफ़्तार से काम करते देखा है? असली राज़ कोई जादू नहीं — बस कुछ काम के कीबोर्ड शॉर्टकट्स और साफ़ आदतें हैं! जब आप माउस ढूँढने के बजाय सीधे कीबोर्ड से Copy-Paste, विंडो बदलना, स्क्रीन लॉक करना और स्क्रीनशॉट लेना सीख जाते हैं, तो काम आधा टाइम लेता है और आत्मविश्वास दोगुना हो जाता है। इस अध्याय में हम पिछले 10 अध्यायों का बढ़िया रिवीज़न भी करेंगे और सबसे काम के शॉर्टकट्स एक जगह याद कर लेंगे।',
+    simpleEn: 'Ever watched a seasoned operator fly across Windows without barely touching the mouse? There is no magic trick — just a few daily shortcuts and tidy habits. When you switch windows, take screenshots, and organize files straight from the keyboard, everything feels smoother and twice as fast. This chapter gives you both a crisp recap of Chapters 1–10 and the shortcut toolkit you will actually use.',
   ),
   durationMinutes: 60,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर एक इलेक्ट्रॉनिक मशीन है जो IPO (Input → Process → Output) चक्र पर कार्य करती है। CPU को कंप्यूटर का मस्तिष्क कहा जाता है जिसके तीन भाग होते हैं: ALU (गणना व तर्क), CU (नियंत्रण) और Registers (अति तीव्र अस्थायी स्टोरेज)। Charles Babbage को "Father of Computer" माना जाता है।',
         en: 'A computer is an electronic system operating on the IPO (Input → Process → Output) cycle. The CPU acts as the brain with three main parts: ALU (arithmetic & logic), CU (control & coordination), and Registers (ultra-fast internal storage). Charles Babbage is celebrated as the Father of Computers.',
+        simpleHi: 'परीक्षा के लिए कंप्यूटर की बुनियादी बात एक लाइन में याद रखिए: कंप्यूटर IPO (Input → Process → Output) के नियम पर चलता है। इसका दिमाग है CPU, जिसके तीन हिस्से होते हैं — ALU (सारा गणित और फ़ैसले), CU (सभी हिस्सों को ऑर्डर देना) और Registers (तुरंत काम आने वाली सुपर-फ़ास्ट याददाश्त)। और हाँ, Charles Babbage को "Father of Computer" कहा जाता है — ये तो लगभग हर पेपर में आता है।',
+        simpleEn: 'Here is computer basics in one breath: everything runs on the IPO cycle (Input → Process → Output). The CPU is the brain, built from ALU (math and logic), CU (directing traffic), and Registers (ultra-fast scratch memory). And do keep Charles Babbage ("Father of Computer") in mind — exams still love that classic question.',
       ),
       keyPoints: [
         BilingualText(
@@ -50,6 +54,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'Keyboard, Mouse, Scanner, Microphone और Webcam इनपुट डिवाइस हैं; Monitor, Printer, Speaker और Projector आउटपुट डिवाइस हैं। RAM अस्थायी (volatile) मुख्य मेमोरी है जबकि ROM स्थायी (non-volatile) है। स्टोरेज इकाइयों का क्रम समझना हर परीक्षा में आवश्यक है।',
         en: 'Keyboard, Mouse, Scanner, Microphone, and Webcam are input devices; Monitor, Printer, Speaker, and Projector are output devices. RAM is volatile working memory while ROM is non-volatile firmware storage. Mastering memory units is essential for every computer exam.',
+        simpleHi: 'सीधी सी पहचान याद रखिए: जिस चीज़ से हम कंप्यूटर को कुछ देते हैं (Keyboard, Mouse, Scanner, Mic, Webcam) वो Input डिवाइस है, और जहाँ से कंप्यूटर हमें जवाब दिखाता या निकालता है (Monitor, Printer, Speaker, Projector) वो Output है। मेमोरी में बस इतना पकड़िए: RAM बिजली जाने पर खाली हो जाती है (अस्थायी), जबकि ROM में लिखा डेटा सुरक्षित रहता है (स्थायी)।',
+        simpleEn: 'Keep I/O crystal simple: if you use it to send stuff INTO the computer (Keyboard, Mouse, Scanner, Mic, Webcam), it is Input; if the computer sends results OUT to you (Monitor, Printer, Speaker, Projector), it is Output. For memory, just remember RAM forgets when power goes off (volatile), while ROM remembers permanently (non-volatile).',
       ),
       keyPoints: [
         BilingualText(
@@ -76,6 +82,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'परीक्षाओं में विभिन्न प्रोग्रामों के डिफ़ॉल्ट फ़ाइल एक्सटेंशन और Run कमांड सीधे पूछे जाते हैं। इन्हें एक साथ दोहराने से भ्रम की कोई गुंजाइश नहीं रहती।',
         en: 'Exams frequently ask for default file extensions and Run commands across core Windows apps. Reviewing them side by side removes any chance of confusion.',
+        simpleHi: 'MS Paint, Notepad और MS Word — इन तीनों के डिफ़ॉल्ट फ़ाइल एक्सटेंशन (.png, .txt, .docx) और इन्हें सीधे खोलने वाले Run कमांड (mspaint, notepad, winword) परीक्षा में सीधे एक-दो नंबर दिलाते हैं। नीचे वाली तालिका को एक बार ध्यान से देख लीजिए ताकि इनमें कभी आपस में उलझन न हो।',
+        simpleEn: 'Default extensions (.png, .txt, .docx) and Run commands (mspaint, notepad, winword) are easy guaranteed marks in beginner exams. Glance over the side-by-side table below once and you will never mix them up.',
       ),
       keyPoints: [
         BilingualText(
@@ -102,6 +110,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'कीबोर्ड पर अकेले काम न करने वाली सहायक कुंजियाँ — Ctrl (Control), Alt (Alternate), Shift, और Windows Key (Win) — Modifier Keys कहलाती हैं। इन्हें किसी अक्षर या फ़ंक्शन कुंजी के साथ दबाकर विशेष कमांड चलाए जाते हैं। अधिकतर Ctrl शॉर्टकट अंग्रेज़ी शब्द के पहले अक्षर से मेल खाते हैं, जैसे S = Save, P = Print, F = Find, B = Bold।',
         en: 'Keys that alter the behavior of other keys — Ctrl (Control), Alt (Alternate), Shift, and the Windows Key (Win) — are called Modifier Keys. Most common Ctrl shortcuts match the first letter of their command: S = Save, P = Print, F = Find, B = Bold. Remembering the mnemonic pattern makes memorizing dozens of shortcuts effortless.',
+        simpleHi: 'शॉर्टकट रटने से ज़्यादा मज़ेदार है उनका लॉजिक समझना! Ctrl, Alt, Shift और Windows कुंजी अकेले कुछ नहीं करतीं — ये दूसरी कुंजियों के साथ जुड़कर काम करती हैं, इसलिए इन्हें Modifier Keys कहते हैं। ज़्यादातर Ctrl शॉर्टकट उनके अंग्रेज़ी नाम के पहले अक्षर पर ही होते हैं: S = Save, P = Print, F = Find, B = Bold, O = Open। बस एक बार पैटर्न पकड़िए, दर्जनों शॉर्टकट खुद याद रहेंगे!',
+        simpleEn: 'Do not memorize shortcuts blindly — spot the pattern! Ctrl, Alt, Shift, and Win are Modifier Keys that team up with other keys. Most Ctrl shortcuts simply borrow the first letter of the action: S = Save, P = Print, F = Find, B = Bold, O = Open. Once that clicks, dozens of shortcuts stick naturally.',
       ),
       keyPoints: [
         BilingualText(
@@ -124,6 +134,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'एक साथ कई प्रोग्राम खुले होने पर माउस से बार-बार Taskbar क्लिक करना समय लेता है। Windows की शॉर्टकट्स आपको कुछ मिलीसेकंड में Desktop देखने, स्क्रीन लॉक करने, विंडोज़ को आधा-आधा बाँटने (Snap) और सेटिंग्स खोलने देती हैं।',
         en: 'When juggling multiple apps, clicking Taskbar icons repeatedly slows you down. Windows key combinations let you peek at the Desktop, lock your PC, snap windows side-by-side, and launch system utilities in milliseconds.',
+        simpleHi: 'एक साथ 5–6 ऐप खुले हों तो बार-बार नीचे Taskbar पर माउस घुमाने से अच्छा है कुछ प्यारे Windows शॉर्टकट याद कर लीजिए। Alt + Tab से तुरंत पिछली विंडो पर कूद जाइए, Win + D से एक क्लिक में पूरा Desktop साफ़ दिखाइए, Win + Arrow से दो विंडो अगल-बगल सेट कीजिए, और सीट से उठते वक्त Win + L दबाकर स्क्रीन लॉक कर दीजिए!',
+        simpleEn: 'When five apps are open at once, hunting on the Taskbar wastes rhythm. Try these daily lifesavers instead: Alt + Tab bounces straight between apps, Win + D peeks at your Desktop, Win + Left/Right snaps two windows neatly side by side, and Win + L locks your screen in a heartbeat.',
       ),
       keyPoints: [
         BilingualText(
@@ -162,6 +174,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'फ़ाइलों और फ़ोल्डरों को व्यवस्थित रखने के लिए File Explorer के ये शॉर्टकट रोज़ाना बेहद काम आते हैं। यदि कोई फ़ाइल Delete दबाने से हटती है तो वह Recycle Bin में जाती है, लेकिन Shift + Delete दबाने पर वह Recycle Bin को छोड़कर सीधे स्थायी रूप से हट जाती है।',
         en: 'Managing folders and files becomes effortless with these File Explorer shortcuts. Remember that plain Delete moves items safely into the Recycle Bin, whereas Shift + Delete permanently erases them bypassing the Recycle Bin.',
+        simpleHi: 'फ़ाइल और फ़ोल्डर संभालते समय एक बहुत ज़रूरी अंतर याद रखिए — ये प्रैक्टिकल और परीक्षा दोनों में काम आता है। साधारण Delete दबाने पर फ़ाइल Recycle Bin में जाती है (यानी गलती हो जाए तो वापस ला सकते हैं)। लेकिन Shift + Delete दबाने पर फ़ाइल Recycle Bin को छोड़कर सीधे हमेशा के लिए गायब हो जाती है! इसलिए Shift + Delete दबाने से पहले एक बार ज़रूर सोचिए।',
+        simpleEn: 'Here is a File Explorer habit worth memorizing: tapping plain Delete drops files safely into the Recycle Bin so you can rescue them if you change your mind. Holding Shift + Delete bypasses the Recycle Bin and wipes them permanently — so pause for one second before using it!',
       ),
       keyPoints: [
         BilingualText(
@@ -192,6 +206,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'Windows 10 और 11 में कई स्मार्ट उत्पादकता टूल छिपे हैं जो नए विद्यार्थी कम जानते हैं। Win + V दबाकर आप Clipboard History चालू कर सकते हैं जिससे पिछले कई Copy किए गए टेक्स्ट एक सूची में मिलते हैं। इसी तरह Win + Shift + S से स्क्रीन के किसी भी मनचाहे हिस्से का साफ़ स्क्रीनशॉट तुरंत ले सकते हैं।',
         en: 'Modern Windows hides powerful time-savers that many beginners overlook. Pressing Win + V activates Clipboard History so you can paste from your last several copied items. Pressing Win + Shift + S launches Snipping Tool to capture any custom region of your screen cleanly.',
+        simpleHi: 'Windows 10 और 11 के दो ऐसे स्मार्ट शॉर्टकट हैं जिन्हें जानकर दोस्त भी पूछेंगे "अरे ये कैसे किया?" पहला है Win + V — इससे आप सिर्फ़ आखिरी Copy किया गया टेक्स्ट ही नहीं, बल्कि पिछले कई Copy किए गए टेक्स्ट की पूरी लिस्ट में से कोई भी Paste कर सकते हैं। दूसरा है Win + Shift + S — इससे स्क्रीन के किसी भी मनचाहे हिस्से का साफ़-सुथरा स्क्रीनशॉट तुरंत ले सकते हैं।',
+        simpleEn: 'Two hidden Windows gems instantly make you feel like a pro: press Win + V to open Clipboard History and paste from your last several copied items instead of just the latest one. And press Win + Shift + S to grab a crisp screenshot of any exact box on your screen — zero extra apps needed.',
       ),
       keyPoints: [
         BilingualText(
@@ -218,6 +234,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'टाइपिंग के दौरान हर अक्षर को एक-एक कर पार करने में समय लगता है। Arrow कुंजियों के साथ Ctrl जोड़ने पर कर्सर पूरा-पूरा शब्द कूदता है, और Shift जोड़ने पर वही टेक्स्ट साथ-साथ सेलेक्ट होता चला जाता है।',
         en: 'Stepping character-by-character across long paragraphs wastes effort. Combining Ctrl with arrow keys jumps word-by-word, while adding Shift simultaneously highlights text cleanly without touching the mouse.',
+        simpleHi: 'लंबे पैराग्राफ में कर्सर को एक-एक अक्षर घसीटकर पीछे ले जाने की कोई ज़रूरत नहीं। Arrow कुंजी के साथ बस Ctrl दबाकर देखिए — कर्सर सीधा पूरा-पूरा शब्द कूदता है! और अगर उसी के साथ Shift भी जोड़ दें (Ctrl + Shift + Arrow), तो आप बिना माउस छुए पूरा शब्द या लाइन फटाफट Select करते जाएंगे। एक बार आज़माइए, आदत लग जाएगी।',
+        simpleEn: 'Tapping the Left/Right arrow one letter at a time feels painfully slow once you learn this trick: hold Ctrl with an arrow key to hop whole words at once, and add Shift (Ctrl + Shift + Arrow) to highlight whole words cleanly without lifting your hands off the keyboard.',
       ),
       keyPoints: [
         BilingualText(
@@ -252,6 +270,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'कीबोर्ड की सबसे ऊपरी पंक्ति में F1 से F12 तक बारह Function Keys होती हैं। हर प्रोग्राम में इनका थोड़ा अलग उपयोग हो सकता है, लेकिन Windows और MS Office में इनके कुछ मानक कार्य परीक्षाओं में बार-बार पूछे जाते हैं।',
         en: 'The top keyboard row houses twelve Function Keys labeled F1 through F12. While apps can assign custom roles, their standard Windows and MS Office functions appear constantly in exams and everyday office work.',
+        simpleHi: 'कीबोर्ड की सबसे ऊपरी लाइन वाली F1 से F12 कुंजियाँ देखने में रहस्यमयी लगती हैं, पर हर रोज़ सबसे ज़्यादा काम सिर्फ़ कुछ गिनी-चुनी आती हैं — जैसे F1 (Help), F2 (फ़ाइल Rename करना), F5 (Refresh), F7 (Word में Spelling Check), और F12 (Save As)। बाकी एक नज़र नीचे की टेबल में देख लीजिए ताकि परीक्षा में कोई भी फंक्शन कुंजी पूछी जाए तो आप तुरंत बता दें।',
+        simpleEn: 'That top row of F1–F12 keys looks mysterious until you pull out the everyday stars: F1 for Help, F2 to Rename a file fast, F5 to Refresh, F7 for Spell Check in Word, and F12 for Save As. Skim the quick table below once to keep the rest ready for exams.',
       ),
       keyPoints: [
         BilingualText(
@@ -278,6 +298,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'यदि कोई प्रोग्राम "Not Responding" होकर अटक जाए तो तुरंत कंप्यूटर का पावर बटन दबाकर बंद करने की गलती कभी न करें — इससे डेटा खराब हो सकता है। इसके बजाय सीधे Task Manager खोलकर केवल उसी अटके हुए प्रोग्राम को End Task करें।',
         en: 'If an application freezes with "Not Responding", resist forcing the PC off with the physical power button — that risks file corruption. Open Task Manager instead and safely close just the frozen application using End Task.',
+        simpleHi: 'काम करते वक्त कभी कोई प्रोग्राम अचानक अटक जाए ("Not Responding") तो घबराकर सीधा कंप्यूटर का पावर बटन मत दबा बैठिए — इससे आपकी बिना सेव फ़ाइल और Windows खराब हो सकते हैं। स्मार्ट तरीका ये है: Ctrl + Shift + Esc दबाकर सीधा Task Manager खोलिए, उस अटके हुए प्रोग्राम को चुनिए और नीचे End Task दबा दीजिए। बाकी पूरा कंप्यूटर आराम से चलता रहेगा!',
+        simpleEn: 'If one app freezes with "Not Responding", never slam the physical power button — that risks corrupting open files or Windows itself. Instead press Ctrl + Shift + Esc to jump straight into Task Manager, pick the frozen app, and click End Task. Everything else stays safe and running.',
       ),
       keyPoints: [
         BilingualText(
@@ -304,6 +326,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'यदि आपको एक स्क्रीन पर पढ़ाई और दूसरी स्क्रीन पर ऑफिस काम अलग रखना हो, तो Windows की Virtual Desktop सुविधा एक ही मॉनिटर पर कई साफ़ डेस्कटॉप बना देती है। साथ ही ब्राउज़र में Shift और Ctrl के साथ टैब प्रबंधन समय बचाता है।',
         en: 'Windows Virtual Desktops let you separate study windows from office work cleanly on a single monitor. Combined with fast browser tab switching, multitasking becomes calm and uncluttered.',
+        simpleHi: 'अगर आप एक ही लैपटॉप पर कभी पढ़ाई करते हैं और कभी घर/ऑफिस का दूसरा काम, तो सारी विंडो एक साथ बिखेरने के बजाय Windows का Virtual Desktop आज़माइए — एक स्क्रीन पर पढ़ाई के टैब, दूसरी साफ़ स्क्रीन पर दूसरा काम! साथ ही ब्राउज़र में Ctrl + Tab से अगले टैब पर और Ctrl + Shift + T से गलती से बंद हुए टैब को तुरंत वापस लाना बहुत काम आता है।',
+        simpleEn: 'Juggling study tabs and personal work on one messy screen gets tiring fast. Virtual Desktops let you keep clean separate workspaces on a single monitor. Inside your browser, remember Ctrl + Tab to cycle tabs and the true lifesaver Ctrl + Shift + T to reopen a tab you closed by mistake!',
       ),
       keyPoints: [
         BilingualText(
@@ -330,6 +354,8 @@ const Chapter basicCh11 = Chapter(
       content: BilingualText(
         hi: 'सिर्फ़ शॉर्टकट जानना काफ़ी नहीं, उन्हें व्यवस्थित आदतों में बदलना ज़रूरी है। साफ़ फ़ोल्डर संरचना, नियमित Ctrl + S और सुरक्षित लॉकिंग से आपका काम तेज़, तनावमुक्त और त्रुटिहीन रहता है।',
         en: 'Knowing shortcuts works best alongside disciplined digital habits. Clean folder organization, frequent saving, and deliberate backups keep everyday computing smooth, fast, and stress-free.',
+        simpleHi: 'आखिर में एक सच्ची बात: सिर्फ़ 50 शॉर्टकट याद कर लेने से काम अच्छा नहीं होता, बल्कि कुछ छोटी-सी अच्छी आदतें आपको सच में स्मार्ट बनाती हैं — साफ़ नाम से फ़ोल्डर बनाना, हर 5–10 मिनट में आदतन Ctrl + S दबाना, ज़रूरी डेटा का बैकअप रखना, और काम खत्म करके कंप्यूटर सही तरीके से Shut Down करना। यही आदतें आपको एक भरोसेमंद कंप्यूटर यूज़र बनाती हैं।',
+        simpleEn: 'Shortcuts feel great, yet simple daily habits carry you the furthest: name folders clearly so files are easy to find, tap Ctrl + S almost on autopilot every few minutes, back up anything you cannot afford to lose, and shut down cleanly. Put those together and daily computing becomes genuinely stress-free.',
       ),
       keyPoints: [
         BilingualText(

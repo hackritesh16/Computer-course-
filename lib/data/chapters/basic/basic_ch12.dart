@@ -15,6 +15,8 @@ const Chapter basicCh12 = Chapter(
   introduction: BilingualText(
     hi: 'बधाई हो! आप Basic Computer Course के अंतिम बारहवें अध्याय तक पहुँच चुके हैं। अब तक आपने कंप्यूटर का इतिहास, हार्डवेयर-सॉफ्टवेयर, इनपुट-आउटपुट, मेमोरी, Windows, MS Paint, Notepad, MS Word, इंटरनेट, ईमेल, साइबर सुरक्षा और शॉर्टकट्स विस्तार से सीख लिए हैं। अंतिम परीक्षा में शानदार अंक लाने के लिए केवल याद करना पर्याप्त नहीं, बल्कि सही समय प्रबंधन, स्पष्ट प्रस्तुति, Full Forms पर पकड़ और आत्मविश्वासपूर्ण प्रैक्टिकल प्रदर्शन भी उतना ही महत्वपूर्ण है। यह अध्याय आपको पूरी तरह परीक्षा के लिए तैयार करने हेतु एक संपूर्ण मॉडल सेट और रणनीति प्रदान करता है।',
     en: 'Congratulations on reaching the twelfth and final chapter of the Basic Computer Course! Across previous chapters, you have built a solid command over computer fundamentals, hardware/software, I/O devices, memory, Windows, MS Paint, Notepad, MS Word, Internet, Email, Cyber Safety, and shortcuts. Scoring top marks in the final exam combines concept clarity with smart time management, strong full-form recall, neat presentation, and calm practical execution. This chapter delivers your complete exam blueprint and mixed mock assessment.',
+    simpleHi: 'वाह! बधाई हो — आपने पूरा Basic Computer Course पार करके बारहवें और आखिरी अध्याय तक कदम रख दिया है। अब तक आपने कंप्यूटर की नींव, हार्डवेयर-सॉफ्टवेयर, Windows, Paint, Notepad, MS Word, इंटरनेट, ईमेल, साइबर सुरक्षा और शॉर्टकट्स सब सीख लिए हैं। अब बस आखिरी कदम है शांति और आत्मविश्वास के साथ परीक्षा देना। यहाँ हम आपके लिए आसान टाइम मैनेजमेंट, ज़रूरी Full Forms, Practical और Viva के टिप्स, और आखिरी 7 दिनों की स्मार्ट तैयारी लेकर आए हैं।',
+    simpleEn: 'Congratulations — you have made it all the way to the twelfth and final chapter of the Basic Computer Course! You already know the fundamentals, Windows, Paint, Notepad, MS Word, Internet, Email, Cyber Safety, and everyday shortcuts. All that is left is walking into the exam calmly and scoring what you deserve. Here you will find simple pacing tips, high-yield Full Forms, Practical and Viva guidance, and a clear 7-day revision plan.',
   ),
   durationMinutes: 90,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'अधिकांश संस्थानों में बेसिक कंप्यूटर की अंतिम परीक्षा दो भागों में होती है: Theory (लिखित/ऑनलाइन) और Practical + Viva। Theory भाग में वस्तुनिष्ठ प्रश्न (MCQ, Fill in the Blanks, True/False) और वर्णनात्मक प्रश्न (Short और Long Answers) शामिल रहते हैं। Practical में कंप्यूटर पर वास्तविक कार्य (जैसे Word में पत्र, Paint में चित्र, Notepad में .txt फ़ाइल या ईमेल ड्राफ्ट) कराया जाता है।',
         en: 'Most institutes evaluate Basic Computer learners through two sections: Theory (written or online) and Practical + Viva. Theory combines objective items (MCQs, Fill-in-the-Blanks, True/False) with descriptive Short and Long Answer questions. The Practical round assesses real hands-on tasks such as formatting a letter in MS Word, drawing in MS Paint, or composing an email draft.',
+        simpleHi: 'डरने की बिल्कुल ज़रूरत नहीं — लगभग हर इंस्टीट्यूट की बेसिक कंप्यूटर परीक्षा दो आसान हिस्सों में बँटी होती है। पहला Theory (लिखित या ऑनलाइन), जिसमें छोटे MCQ/True-False और कुछ Short/Long सवाल आते हैं। और दूसरा Practical + Viva, जहाँ आपसे कंप्यूटर पर कोई असल काम कराया जाता है (जैसे Word में लेटर, Paint में ड्राइंग या Notepad फ़ाइल) और कुछ आसान मौखिक सवाल पूछे जाते हैं।',
+        simpleEn: 'Exam day feels much less scary once you know the format. Almost every institute splits the Basic Computer exam into two straightforward parts: Theory (MCQs, Fill-in-the-Blanks, True/False, plus Short/Long answers) and Practical + Viva (a hands-on task in Word, Paint, or Notepad followed by a short friendly oral check).',
       ),
       keyPoints: [
         BilingualText(
@@ -54,6 +58,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'कई विद्यार्थी प्रश्नों का उत्तर जानते हुए भी समय कम पड़ने के कारण अंतिम दीर्घ प्रश्न छोड़ देते हैं। 100 मिनट या 2 घंटे के पेपर के लिए पहले से समय बाँटना बहुत लाभदायक है। हमेशा पहले उन प्रश्नों को हल करें जो आपको 100% आते हैं — इससे आत्मविश्वास बढ़ता है।',
         en: 'Even well-prepared students occasionally leave long answers unfinished due to poor pacing. Planning your time split before writing prevents panic and keeps handwriting neat. Always complete the questions you know best first to build momentum and confidence.',
+        simpleHi: 'कई अच्छे स्टूडेंट सवाल आते हुए भी आखिरी के बड़े सवाल छोड़ देते हैं क्योंकि वे शुरू में ही ज़्यादा टाइम लगा देते हैं। पेपर हाथ में आते ही एक मिनट रुकिए और दिमाग़ में समय बाँट लीजिए। हमेशा पहले वो सवाल लिखिए जो आपको 100% पक्के आते हैं — इससे स्पीड भी बनती है और आत्मविश्वास भी बढ़ता है। आखिरी 5–10 मिनट अपनी कॉपी दोबारा चेक करने के लिए बचाइए।',
+        simpleEn: 'Good students sometimes lose easy marks not because they do not know the answers, but because they run out of time on the long questions. Spend one calm minute splitting your time before writing, answer the easiest sure-shot questions first to build confidence, and keep the last 5–10 minutes to double-check for skipped blanks.',
       ),
       steps: [
         BilingualText(
@@ -84,6 +90,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'हर कंप्यूटर परीक्षा में कम से कम 3 से 5 प्रश्न Full Forms से पूछे जाते हैं। नीचे दिए गए हार्डवेयर और मेमोरी संक्षिप्ताक्षर पूरी तरह याद कर लें।',
         en: 'Nearly every beginner computer exam features 3–5 questions testing full forms. Memorize these essential hardware and memory abbreviations carefully.',
+        simpleHi: 'कंप्यूटर परीक्षा में Full Forms बिल्कुल बोनस अंकों की तरह होते हैं — 3 से 5 सवाल तो लगभग पक्के मानिए! हार्डवेयर और मेमोरी वाले संक्षिप्त रूप (जैसे CPU, ALU, CU, RAM, ROM, HDD, SSD, USB) एक बार बोल-बोलकर और लिखकर पक्के कर लीजिए, ताकि स्पेलिंग में भी ज़रा गलती न हो।',
+        simpleEn: 'Full Forms are basically free bonus marks — expect at least 3 to 5 of them in nearly every beginner exam. Say and write the hardware and memory ones aloud (like CPU, ALU, CU, RAM, ROM, HDD, SSD, USB) so the exact spelling comes out automatically without hesitation.',
       ),
       keyPoints: [
         BilingualText(hi: 'CPU — Central Processing Unit | ALU — Arithmetic Logic Unit | CU — Control Unit।', en: 'CPU — Central Processing Unit | ALU — Arithmetic Logic Unit | CU — Control Unit.'),
@@ -103,6 +111,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'इंटरनेट और साइबर सुरक्षा अध्याय से जुड़े संक्षिप्ताक्षर भी परीक्षा में बेहद लोकप्रिय हैं। खासकर HTTPS, URL, ISP, SMTP और OTP की सटीक स्पेलिंग अभ्यास करें।',
         en: 'Abbreviations from Internet, Email, and Cyber Safety appear frequently across exams and viva rounds. Practice spelling HTTPS, URL, ISP, SMTP, and OTP accurately.',
+        simpleHi: 'इंटरनेट, ईमेल और साइबर सुरक्षा वाले Full Forms आजकल हर पेपर और Viva के फ़ेवरेट बन चुके हैं। खासतौर से HTTPS, URL, ISP, WWW, SMTP, IMAP, POP3 और OTP की सही स्पेलिंग एक बार हाथ से लिखकर दोहरा लीजिए — जल्दीबाज़ी में "HyperText" या "Transfer" की स्पेलिंग गड़बड़ मत कर दीजिएगा।',
+        simpleEn: 'Internet, email, and security full forms show up constantly in both written exams and viva interviews. Practice spelling HTTPS, URL, ISP, WWW, SMTP, IMAP, POP3, and OTP carefully so a tiny typo never costs you an easy mark.',
       ),
       keyPoints: [
         BilingualText(hi: 'WWW — World Wide Web | URL — Uniform Resource Locator | ISP — Internet Service Provider।', en: 'WWW — World Wide Web | URL — Uniform Resource Locator | ISP — Internet Service Provider.'),
@@ -122,6 +132,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'दीर्घ और लघु प्रश्नों में तुलनात्मक प्रश्न लगभग हर साल दोहराए जाते हैं। इन्हें हमेशा दो कॉलम वाली तालिका बनाकर लिखने से परीक्षक को जाँचना आसान होता है और पूरे अंक मिलते हैं।',
         en: 'Comparison questions appear in nearly every final exam. Presenting differences neatly inside a two-column table helps examiners award full marks easily.',
+        simpleHi: '"अंतर लिखिए" वाले सवालों का एक गोल्डन सीक्रेट है: उन्हें कभी लंबे पैराग्राफ में मत लिखिए! हमेशा बीच में लाइन खींचकर दो कॉलम की साफ़ तालिका (Table) बनाइए — जैसे एक तरफ़ RAM, दूसरी तरफ़ ROM। परीक्षक को एक नज़र में सही पॉइंट दिख जाते हैं और लगभग हर बार पूरे अंक मिल जाते हैं।',
+        simpleEn: 'Here is a classic exam secret for "Differentiate Between" questions: skip long paragraphs and always draw a neat two-column table instead (for example, RAM on the left, ROM on the right). Examiners spot your key points in seconds and gladly award full marks.',
       ),
       keyPoints: [
         BilingualText(hi: '1. Hardware बनाम Software | 2. RAM बनाम ROM।', en: '1. Hardware vs Software | 2. RAM vs ROM.'),
@@ -139,6 +151,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'प्रैक्टिकल परीक्षा में केवल काम पूरा करना काफ़ी नहीं, बल्कि साफ़ प्रस्तुति और सही सेविंग भी देखी जाती है। निर्देशों को ध्यान से पढ़ें कि फ़ाइल किस फ़ोल्डर में और किस नाम/एक्सटेंशन से सेव करने को कहा गया है।',
         en: 'Practical examiners grade both visual quality and proper file handling. Read carefully where to save your output and which exact filename or file format is requested.',
+        simpleHi: 'Practical परीक्षा में जल्दीबाज़ी में एक आम गलती मत करिएगा — बढ़िया लेटर या ड्राइंग बनाकर भी बच्चे गलत फ़ोल्डर में या बिना नाम के सेव कर देते हैं! ध्यान से पढ़िए कि फ़ाइल कहाँ सेव करनी है (जैसे Desktop पर अपने Roll Number वाले फ़ोल्डर में) और किस एक्सटेंशन से। काम पूरा होने पर Ctrl + S दबाना मत भूलिए और लेआउट को साफ़-सुथरा रखिए।',
+        simpleEn: 'In a Practical exam, clean work matters — and following the save instructions matters just as much! Read carefully which folder, exact filename, and file format the examiner asked for. Keep alignment neat, save regularly with Ctrl + S, and verify your saved file actually opens before raising your hand.',
       ),
       keyPoints: [
         BilingualText(
@@ -165,6 +179,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'Viva के दौरान परीक्षक आपका मूल व्यावहारिक ज्ञान और आत्मविश्वास जाँचते हैं। वे अक्सर सामान्य सवाल पूछते हैं — जैसे कंप्यूटर को किसने बनाया, RAM/ROM क्या है, Save बनाम Save As, या आप साइबर ठगी से कैसे बचते हैं। यदि कोई उत्तर न आए तो गलत अनुमान लगाने की बजाय विनम्रता से अगली बात सुनें।',
         en: 'During a Viva, examiners test clear practical understanding and composure. Expect everyday fundamentals: CPU parts, RAM vs ROM, Save vs Save As, Notepad vs Word, or how you handle a phishing SMS. If unsure about a specific detail, stay calm and answer honestly rather than guessing wildly.',
+        simpleHi: 'Viva का मतलब कोई मुश्किल जाँच नहीं, बस एक दोस्ताना बातचीत है। परीक्षक अक्सर सीधी-सादी बातें पूछते हैं — जैसे कंप्यूटर के हिस्से, RAM/ROM का फ़र्क़, Save बनाम Save As, या फ़ोन पर नकली OTP आए तो क्या करेंगे। साफ़ आवाज़ में मुस्कुराकर जवाब दीजिए। और अगर कोई एक सवाल सच में न आए, तो मन से गलत कहानी बनाने के बजाय विनम्रता से "Sorry Sir/Ma\'am, मुझे अभी याद नहीं आ रहा" कहना ज़्यादा अच्छा इम्प्रेशन डालता है।',
+        simpleEn: 'Think of the Viva as a calm, friendly conversation rather than an interrogation. Examiners usually check everyday basics: CPU parts, RAM vs ROM, Save vs Save As, or how you handle a fake OTP call. Speak clearly and stay relaxed — and if you genuinely blank on one question, saying honestly "I am not sure, Sir/Ma\'am" always looks far better than guessing wildly.',
       ),
       keyPoints: [
         BilingualText(
@@ -187,6 +203,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'अक्सर छोटे भ्रम की वजह से आसान अंक कट जाते हैं। परीक्षा से एक दिन पहले इन सात गलतियों को ज़रूर दोहरा लें।',
         en: 'Easily earned marks are frequently lost to avoidable slips. Review these seven classic mix-ups the night before your exam.',
+        simpleHi: 'परीक्षा के एक दिन पहले नीचे दी गई 7 छोटी-छोटी गलतियों को ज़रूर पढ़ लीजिएगा — जैसे KB और Kb में फ़र्क़, Chrome को Search Engine लिख देना, या Delete और Shift + Delete को एक समझ लेना। इन्हीं मासूम कन्फ़्यूज़न से अक्सर हाथ आए नंबर फिसल जाते हैं।',
+        simpleEn: 'Read through these seven classic mix-ups the night before your test — things like confusing Save with Save As, calling Chrome a search engine, or mixing up Delete with Shift + Delete. Catching them early keeps your easily earned marks safely in your pocket.',
       ),
       keyPoints: [
         BilingualText(hi: '1. Center Align को Ctrl + C लिखना — सही उत्तर Ctrl + E है।', en: '1. Writing Ctrl + C for Center Align — correct is Ctrl + E.'),
@@ -208,6 +226,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'लंबे 5 या 10 अंक के प्रश्न को एक लगातार पैराग्राफ में लिखने के बजाय उसे परिभाषा, मुख्य बिंदु, तुलना तालिका या सरल ब्लॉक आरेख में विभाजित करें। परीक्षक साफ-सुथरे और व्यवस्थित उत्तर को पढ़कर सहज ही बेहतर अंक देते हैं।',
         en: 'Break long descriptive answers into clear segments: Definition → Core Points → Simple Block Diagram/Table → Example. Examiners reward clean visual structure because key points stand out immediately.',
+        simpleHi: '5 या 10 अंक के बड़े सवाल का उत्तर अगर दीवार जैसा एक लंबा पैराग्राफ हो, तो पढ़ने वाले का मन उचट जाता है। उसकी जगह अपने जवाब को साफ़ हिस्सों में सजाइए: छोटी परिभाषा → पॉइंट्स में मुख्य बातें → छोटा सा बॉक्स डायग्राम या टेबल → एक आसान उदाहरण। बस इतना करते ही आपका पेपर बाकियों से अलग चमक उठता है!',
+        simpleEn: 'A giant wall of text hides even great answers. Break long 5- or 10-mark questions into clear breathing blocks: short Definition → bullet points → a quick Table or simple box diagram → one everyday Example. Neat presentation quietly turns average-looking answers into top-scoring ones.',
       ),
       keyPoints: [
         BilingualText(
@@ -230,6 +250,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'परीक्षा से पहले अंतिम सप्ताह में नया भारी विषय पढ़ने की बजाय सभी 12 अध्यायों का संतुलित दोहराव और मॉक टेस्ट अभ्यास करें।',
         en: 'During the final week, prioritize structured revision and timed mock quizzes across all 12 chapters instead of cramming unfamiliar material.',
+        simpleHi: 'परीक्षा से ठीक पहले आखिरी हफ्ते में नए भारी टॉपिक रटने की कोशिश करेंगे तो सिर्फ़ टेंशन बढ़ेगी। इससे कहीं बेहतर है शांति से सभी 12 अध्यायों का हल्का-फुल्का दोहराव करना, Full Forms देखना और 1–2 टाइम लगाकर मॉक टेस्ट हल करना। साथ में अच्छी नींद भी लीजिए — थका दिमाग़ आसान सवाल भी भूल जाता है!',
+        simpleEn: 'In the final week before exams, cramming heavy brand-new topics only adds stress. Follow a calm 7-day plan instead: lightly revise chapters you already know, drill key full forms, take a couple of timed practice quizzes, and get proper sleep so your brain stays sharp on exam morning.',
       ),
       keyPoints: [
         BilingualText(hi: 'दिन 1–2: अध्याय 1–4 (मूल सिद्धांत, हार्डवेयर, I/O, मेमोरी इकाइयाँ)।', en: 'Days 1–2: Chapters 1–4 (Fundamentals, Hardware, I/O, Memory).'),
@@ -249,6 +271,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'यदि आप नीचे दिए गए प्रमुख कथनों के उत्तर बिना देखे दे सकते हैं, तो आप अंतिम परीक्षा में उत्कृष्ट प्रदर्शन करने के लिए तैयार हैं।',
         en: 'If you can comfortably answer each checkpoint below from memory, you are genuinely prepared for your final assessment.',
+        simpleHi: 'खुद को परखने का सबसे अच्छा तरीका है ये छोटी-सी चेकलिस्ट। अगर आप बिना किताब देखे इन आसान सवालों का जवाब मन ही मन दे पा रहे हैं, तो समझ जाइए आप पूरी तरह तैयार हैं — अब बेफ़िक्र होकर परीक्षा दीजिए!',
+        simpleEn: 'Use this quick self-check like a quiet mirror. If you can answer each checkpoint comfortably from memory without peeking, trust your preparation — you are ready to walk in calmly and do great!',
       ),
       keyPoints: [
         BilingualText(hi: 'क्या मैं CPU के तीनों भाग (ALU, CU, Registers) समझा सकता हूँ?', en: 'Can I explain ALU, CU, and Registers inside the CPU?'),
@@ -267,6 +291,8 @@ const Chapter basicCh12 = Chapter(
       content: BilingualText(
         hi: 'Basic Computer Course आपकी डिजिटल यात्रा की मजबूत नींव है। इस आधार पर आगे बढ़कर आप DCA (Diploma in Computer Applications) या ADCA करके MS Excel (फ़ॉर्मूले, चार्ट, पिवट), MS PowerPoint, Tally Prime (अकाउंटिंग व GST), डेटाबेस और वेब डिज़ाइनिंग में दक्षता हासिल कर सकते हैं।',
         en: 'Completing the Basic Computer Course lays a rock-solid foundation. From here, progressing into DCA (Diploma in Computer Applications) or ADCA lets you master MS Excel formulas and charts, PowerPoint presentations, Tally Prime accounting & GST, databases, and web design.',
+        simpleHi: 'और हाँ, Basic Computer Course अंत नहीं बल्कि आपकी डिजिटल यात्रा की मज़बूत शुरुआत है! अब आपको कंप्यूटर का डर नहीं रहा। आगे आप चाहें तो अपनी रुचि और नौकरी के लक्ष्य के हिसाब से DCA या ADCA करके MS Excel (फ़ॉर्मूले, चार्ट, रिपोर्ट), PowerPoint, Tally Prime (अकाउंटिंग व GST), डेटाबेस या वेब डिज़ाइनिंग सीख सकते हैं। सीखते रहिए, प्रैक्टिस करते रहिए — ऑल द बेस्ट!',
+        simpleEn: 'Best of all, finishing this Basic Computer Course is not the finish line — it is your launchpad! Once the basics feel natural, you can step comfortably into DCA or ADCA to master MS Excel formulas and charts, PowerPoint presentations, Tally Prime accounting and GST, databases, or web design. Keep practicing every day, and all the very best for your exam!',
       ),
       keyPoints: [
         BilingualText(

@@ -15,6 +15,8 @@ const Chapter basicCh07 = Chapter(
   introduction: BilingualText(
     hi: 'Notepad Microsoft Windows के साथ पहले से इंस्टॉल आने वाला एक हल्का और तेज़ प्लेन टेक्स्ट एडिटर (plain text editor) है। इसमें बिना किसी जटिल फ़ॉर्मेटिंग के सामान्य नोट्स, टू-डू लिस्ट, लॉग फ़ाइलें और बेसिक प्रोग्रामिंग कोड (जैसे HTML, CSS, batch scripts) आसानी से लिखे जाते हैं। क्योंकि यह केवल शुद्ध टेक्स्ट को सहेजता है, इसकी फ़ाइलें बहुत छोटी होती हैं और लगभग हर कंप्यूटर तथा मोबाइल डिवाइस पर खुल जाती हैं। इस अध्याय में आप Notepad के सभी मेनू, उपयोगी कमांड, शॉर्टकट्स और वास्तविक प्रैक्टिकल कार्य सीखेंगे।',
     en: 'Notepad is a lightweight and fast plain text editor pre-installed with Microsoft Windows. It allows users to write simple notes, to-do lists, log files, and basic code (such as HTML, CSS, or batch scripts) without complex formatting. Because it saves only raw text characters, its files stay tiny and open smoothly on virtually every computer and operating system. In this chapter, you will master Notepad menus, essential commands, keyboard shortcuts, and real-world practical tasks.',
+    simpleHi: 'मान लीजिए आपके पास एक सफ़ेद रफ़ कॉपी है — न कोई सजावट, न रंगीन पेन, बस जो मन में आया या जल्दी में जो ज़रूरी बात याद आई, फ़ौरन लिख लिया। Windows का Notepad बिल्कुल वैसी ही डिजिटल रफ़ कॉपी है। ये हल्का-फुल्का और तेज़ होता है, इसलिए तुरंत खुलता है और छोटी-मोटी लिस्ट, फ़ोन नंबर, पासवर्ड हिंट (सावधानी से!), या शुरुआती HTML कोड लिखने के काम आता है। इस अध्याय में हम बिल्कुल आराम से देखेंगे कि Notepad के मेनू कैसे काम करते हैं, फ़ाइल कैसे सेव व प्रिंट करते हैं, और वो कौन-से स्मार्ट शॉर्टकट हैं जो रोज़ का काम आसान बना देते हैं।',
+    simpleEn: 'Think of Notepad as a plain rough notebook sitting on your desk — no fancy colors, no stickers, just a clean page where you jot things down the second you think of them. Because it keeps things super simple, it opens in a flash and works great for quick notes, to-do lists, or your very first lines of HTML code. In this chapter, we will walk comfortably through every menu, useful trick, shortcut, and real-life task you actually need.',
   ),
   durationMinutes: 65,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'Notepad एक बेसिक टेक्स्ट एडिटर प्रोग्राम है जो Windows ऑपरेटिंग सिस्टम में शामिल रहता है। यह केवल प्लेन टेक्स्ट (plain text) पर काम करता है, यानी इसमें आप अलग-अलग शब्दों को अलग रंग, बोल्ड, इटैलिक या चित्र नहीं जोड़ सकते। इसी सरलता के कारण यह तुरंत खुलता है और सिस्टम की बहुत कम मेमोरी उपयोग करता है।',
         en: 'Notepad is a basic text editing application bundled with the Windows operating system. It handles only plain text, meaning individual words cannot have separate colors, bold, italics, or embedded images. This simplicity makes it launch instantaneously and consume minimal system memory.',
+        simpleHi: 'सीधी भाषा में कहें तो Notepad एक बिल्कुल सादा लिखने वाला ऐप है जो Windows में पहले से फ्री मिलता है। यहाँ न कोई Bold होता है, न फोटो लगती है, न रंग-बिरंगी हेडिंग — बस साफ़-सुथरा टेक्स्ट (.txt)। फायदा ये है कि ये पलक झपकते ही खुल जाता है और इसकी फ़ाइलें इतनी छोटी होती हैं कि किसी भी कंप्यूटर या फ़ोन में बिना झंझट खुल जाती हैं।',
+        simpleEn: 'In simple words, Notepad is Windows\' built-in plain-text pad. You cannot add bold text, colors, tables, or photos here — just pure text saved as .txt. That simplicity is its superpower: it opens instantaneously, creates tiny files, and opens almost anywhere without compatibility headaches.',
       ),
       keyPoints: [
         BilingualText(
@@ -78,6 +82,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'Windows में Notepad को कई आसान तरीकों से शुरू किया जा सकता है। परीक्षा और दैनिक कार्य दोनों में Run बॉक्स से notepad कमांड टाइप करना सबसे तेज़ तरीका माना जाता है। आप चाहें तो Start Menu या Taskbar Search का उपयोग भी कर सकते हैं।',
         en: 'Windows provides multiple quick methods to launch Notepad. Using the Run dialog with the notepad command is considered the fastest technique for both exams and daily work. You can also launch it via the Start Menu or Taskbar Search.',
+        simpleHi: 'Notepad खोलने के कई आसान रास्ते हैं, लेकिन एक ट्रिक ज़रूर याद रखिए — Windows + R दबाइए, छोटा सा Run बॉक्स खुलेगा, उसमें notepad लिखिए और Enter मार दीजिए। बस, एक सेकंड में काम शुरू! ये तरीका परीक्षा में भी खूब पूछा जाता है और रोज़ के काम में भी सबसे तेज़ है। वैसे आप Start या Search में Notepad टाइप करके भी इसे खोल सकते हैं।',
+        simpleEn: 'You can open Notepad in several ways, though one trick beats them all: press Windows + R, type notepad, and hit Enter. Boom — it opens in a second! Teachers love asking this in exams, and it saves time every single day. Of course, Taskbar Search or the Start Menu work just as well.',
       ),
       steps: [
         BilingualText(
@@ -112,6 +118,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'Notepad का इंटरफ़ेस बेहद साफ़ और सरल है ताकि नए विद्यार्थी बिना भ्रमित हुए टाइपिंग शुरू कर सकें। सबसे ऊपर Title Bar होता है जहाँ फ़ाइल का नाम और विंडो बटन दिखते हैं, उसके नीचे Menu Bar और बीच में बड़ा सफेद Text Area होता है। सबसे नीचे Status Bar लाइन नंबर, कॉलम नंबर, ज़ूम प्रतिशत और एनकोडिंग दिखाता है।',
         en: 'The Notepad interface is clean and minimal so beginners can start typing immediately without confusion. At the top lies the Title Bar displaying the filename and window buttons, followed by the Menu Bar and the large white Text Area. At the bottom, the Status Bar shows line number, column number, zoom level, and encoding.',
+        simpleHi: 'जब पहली बार Notepad खुलेगा, तो डरने जैसा कुछ नहीं है — स्क्रीन बहुत साफ़ है। सबसे ऊपर Title Bar पर फ़ाइल का नाम दिखता है (सेव न हो तो Untitled)। उसके ठीक नीचे File, Edit, View जैसे मेनू होते हैं, बीच में बड़ा सफ़ेद पन्ना लिखने के लिए, और बिल्कुल नीचे Status Bar जो चुपचाप बताती रहती है कि आपका कर्सर किस लाइन पर है और टेक्स्ट UTF-8 में है या नहीं।',
+        simpleEn: 'Opening Notepad for the first time feels refreshingly calm because there is hardly any clutter. At the top, the Title Bar shows the file name ("Untitled" until you save). Below that sit the menus, then the big white page where you type. Along the bottom, the Status Bar quietly tracks your line number, column, zoom level, and encoding.',
       ),
       keyPoints: [
         BilingualText(
@@ -150,6 +158,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'File मेनू दस्तावेज़ के जीवनचक्र से जुड़े सभी कार्य संभालता है, जैसे नया डॉक्यूमेंट बनाना, पहले से बनी फ़ाइल खोलना, सहेजना, प्रिंट करना और प्रोग्राम बंद करना। यदि आप फ़ाइल में कुछ बदलाव करके बिना सेव किए Exit करते हैं, तो Notepad आपको Save, Don\'t Save या Cancel का विकल्प देकर डेटा सुरक्षित रखता है।',
         en: 'The File menu handles the complete lifecycle of a text file, including creating a new file, opening an existing file, saving, printing, and exiting. If you try to close after editing without saving, Notepad prompts you with Save, Don\'t Save, or Cancel to prevent accidental data loss.',
+        simpleHi: 'File मेनू वो जगह है जहाँ आपकी फ़ाइल का पूरा सफ़र चलता है — नई फ़ाइल बनाना, पुरानी खोलना, सेव करना, प्रिंट निकालना और बाहर निकलना। और हाँ, एक बहुत अच्छी बात: अगर आप कुछ लिखकर गलती से बंद (Exit) करने लगें, तो Notepad तुरंत रोककर पूछता है कि Save करना है या नहीं। यानी आपकी मेहनत आसानी से बर्बाद नहीं होती।',
+        simpleEn: 'Think of the File menu as the front desk for your document: starting fresh, opening saved files, saving your work, printing, and closing. Better yet, if you forget to save and click Close, Notepad politely stops and asks Save, Don\'t Save, or Cancel so your typing does not vanish by accident.',
       ),
       keyPoints: [
         BilingualText(
@@ -184,6 +194,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'नए विद्यार्थी अक्सर Save और Save As के बीच भ्रमित होते हैं। पहली बार किसी अनटाइटल फ़ाइल को सहेजते समय दोनों विकल्प एक ही डायलॉग बॉक्स खोलते हैं। लेकिन फ़ाइल एक बार सेव हो जाने के बाद Save उसी फ़ाइल को अपडेट करता है, जबकि Save As उसकी एक नई कॉपी अलग नाम, फ़ोल्डर या एक्सटेंशन के साथ बनाने देता है।',
         en: 'Beginners often confuse Save and Save As. When saving an untitled file for the very first time, both options open the same dialog box. Once saved, Save silently overwrites the existing file with new changes, whereas Save As creates a separate copy under a new filename, folder, or extension.',
+        simpleHi: 'Save और Save As में अक्सर लोग अटकते हैं, तो एक आसान उदाहरण समझिए। पहली बार जब आप नई फ़ाइल सेव करते हैं, तो दोनों एक जैसे लगते हैं क्योंकि नाम तो देना ही पड़ेगा। लेकिन एक बार फ़ाइल बन गई, तो Save का मतलब है "उसी कॉपी में नया लिखा हुआ जोड़ दो", और Save As का मतलब है "इसकी एक अलग कॉपी नए नाम या नए फ़ोल्डर में बना दो" — जैसे notes_old.txt के साथ notes_final.txt बनाना।',
+        simpleEn: 'Students mix up Save and Save As all the time, so here is an easy way to remember. On a brand-new file, both ask for a name and location. After that, Save simply updates the same file, whereas Save As lets you keep the original safe and create a fresh copy with a new name, folder, or extension — super handy for drafts and backups.',
       ),
       keyPoints: [
         BilingualText(
@@ -214,6 +226,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'टेक्स्ट में सुधार और पुनर्व्यवस्था करने के लिए Edit मेनू के कमांड सबसे अधिक उपयोग होते हैं। Cut किसी चुने हुए टेक्स्ट को उसके मूल स्थान से हटाकर Clipboard में रखता है, जबकि Copy उसकी एक नकल Clipboard में रखता है। Paste उस Clipboard सामग्री को कर्सर की वर्तमान स्थिति पर रख देता है।',
         en: 'Edit menu commands are the most frequently used tools for modifying and rearranging text. Cut removes selected text and places it on the Clipboard, while Copy duplicates it to the Clipboard. Paste inserts whatever is currently on the Clipboard at the cursor location.',
+        simpleHi: 'लिखे हुए टेक्स्ट को एक जगह से दूसरी जगह ले जाने के लिए बार-बार मिटाकर दोबारा टाइप करने की ज़रूरत नहीं। Edit मेनू के Cut, Copy और Paste यही झंझट खत्म करते हैं। ऐसे समझिए: Cut मतलब कैंची से काटकर नई जगह चिपकाना, Copy मतलब फ़ोटोकॉपी करके दोनों जगह रखना, और Paste मतलब चिपका देना। ये तीनों अस्थायी तौर पर कंप्यूटर की Clipboard में सामान रखते हैं।',
+        simpleEn: 'Never retype text just to move it! Cut, Copy, and Paste inside the Edit menu handle that effortlessly. Think of Cut as snipping text off one spot to move it elsewhere, Copy as making a photocopy while keeping the original, and Paste as dropping whatever is waiting on your Clipboard right at your cursor.',
       ),
       keyPoints: [
         BilingualText(
@@ -248,6 +262,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'बड़ी टेक्स्ट फ़ाइल में किसी एक शब्द को आँखों से ढूँढना समय बर्बाद करता है। Notepad का Find कमांड तुरंत उस शब्द तक पहुँचा देता है, और Replace उस शब्द को किसी दूसरे शब्द से एक-एक करके या एक ही क्लिक में सभी जगह बदल देता है। Go To कमांड सीधे किसी निश्चित लाइन नंबर पर कूदने के काम आता है।',
         en: 'Scanning a long text file manually wastes time. Notepad\'s Find command instantly locates any word or phrase, while Replace swaps matching text individually or all at once. The Go To command jumps directly to a specified line number.',
+        simpleHi: 'मान लीजिए किसी लंबी लिस्ट में आपको "रमेश" नाम ढूँढना है या हर जगह "2025" की जगह "2026" करना है। आँखें गड़ाकर पढ़ेंगे तो थक जाएंगे और एक-आध छूट भी सकता है! इससे बेहतर है Find (Ctrl + F) से शब्द ढूँढिए और Replace (Ctrl + H) से एक ही बार में सब बदल दीजिए। और अगर कोई कहे "सीधे लाइन नंबर 45 पर जाओ", तो Go To (Ctrl + G) तुरंत वहाँ पहुँचा देता है।',
+        simpleEn: 'Hunting through a long list with your eyes gets tiring fast, and it is easy to miss a line. Let Find (Ctrl + F) jump straight to any word, and let Replace (Ctrl + H) swap out a mistake everywhere in one click — like changing "2025" to "2026". Need a specific line fast? Go To (Ctrl + G) drops your cursor right there.',
       ),
       keyPoints: [
         BilingualText(
@@ -278,6 +294,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'जब Word Wrap बंद रहता है, तो आप जब तक Enter नहीं दबाते तब तक पूरा पैराग्राफ एक ही लंबी लाइन में दाईं ओर निकलता रहता है। Word Wrap चालू करने पर टेक्स्ट विंडो के किनारे से अपने आप अगली लाइन में मुड़ जाता है। Font विकल्प से पूरी फ़ाइल का लिखावट शैली (Font family), स्टाइल और आकार बदला जा सकता है।',
         en: 'When Word Wrap is disabled, text runs continuously in one long horizontal line until you manually press Enter. Enabling Word Wrap automatically wraps lines visually at the window boundary. The Font setting lets you adjust the typeface, style, and size applied across the entire file.',
+        simpleHi: 'अगर कभी Notepad में टाइप करते वक्त आपकी लाइन स्क्रीन से बाहर भागी जाए और दाईं तरफ़ स्क्रॉल करना पड़े, तो समझ जाइए कि Word Wrap बंद है। बस उसे ऑन कर दीजिए — लाइनें किताब की तरह अपने आप किनारे से नीचे मुड़ जाएंगी। और Font सेटिंग से आप अक्षरों की लिखावट और साइज़ थोड़ा बड़ा या साफ़ चुन सकते हैं ताकि आँखों पर ज़ोर न पड़े।',
+        simpleEn: 'Ever typed a sentence in Notepad and watched it run endlessly off the right edge? That simply means Word Wrap is turned off. Switch it on and lines neatly wrap back onto the next row, just like a real page. And if the letters look tiny, head into Font to pick a comfortable style and size — remember, one font applies to the whole note.',
       ),
       keyPoints: [
         BilingualText(
@@ -304,6 +322,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'छोटे अक्षरों को बड़ा करके पढ़ने या एक साथ अधिक टेक्स्ट देखने के लिए View मेनू में Zoom विकल्प दिए गए हैं। इसी मेनू से नीचे का Status Bar दिखाया या छिपाया जा सकता है, जो यह बताता है कि कर्सर वर्तमान में किस लाइन और किस कॉलम पर मौजूद है।',
         en: 'The View menu offers Zoom controls to enlarge small text for comfortable reading or shrink it to view more lines at once. It also toggles the bottom Status Bar, which continuously displays the cursor\'s active line number, column number, zoom percentage, and character encoding.',
+        simpleHi: 'पढ़ते समय अक्षर बहुत छोटे लगें तो आँखें सिकोड़ने की ज़रूरत नहीं — View मेनू में Zoom है (या Ctrl दबाकर + और - दबाइए)। वहीं से आप नीचे वाला Status Bar भी ऑन/ऑफ कर सकते हैं, जो आपको लाइन नंबर, कॉलम नंबर, ज़ूम % और UTF-8 जैसी जानकारी एक नज़र में दिखाता रहता है।',
+        simpleEn: 'Do not squint at small text — use Zoom in the View menu (or simply hold Ctrl and tap + or -). That same menu toggles the Status Bar along the bottom, which is a quiet little helper telling you your exact line, column, zoom percentage, and file encoding at a glance.',
       ),
       keyPoints: [
         BilingualText(
@@ -334,6 +354,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर हर अक्षर को संख्या के रूप में सेव करता है जिसे Character Encoding कहते हैं। हिंदी (देवनागरी), मराठी, तमिल, इमोजी और अन्य अंतर्राष्ट्रीय भाषाओं को सही तरह से सहेजने के लिए UTF-8 सबसे बेहतरीन मानक है। आधुनिक Windows Notepad डिफ़ॉल्ट रूप से UTF-8 में फ़ाइलें सेव करता है।',
         en: 'Computers store every character as a numeric code using a system called Character Encoding. UTF-8 is the universal standard capable of safely storing English, Hindi (Devanagari), regional scripts, symbols, and emojis together. Modern Windows Notepad saves files using UTF-8 by default.',
+        simpleHi: 'ये पॉइंट रोज़ की ज़िंदगी में बहुत काम आता है! कंप्यूटर अंदर से हर अक्षर को नंबर बनाकर रखता है, जिसे Encoding कहते हैं। अगर आप कभी हिंदी, मराठी या इमोजी वाली फ़ाइल सेव करें और बाद में वो अजीब डिब्बों या कचरे जैसे अक्षरों में दिखे, तो समझ जाइए गलत Encoding चुनी गई थी। हमेशा UTF-8 रखिए — ये हिंदी, अंग्रेज़ी और दुनिया की लगभग हर भाषा को बिल्कुल सही बचाकर रखता है।',
+        simpleEn: 'Here is a tip that saves real headaches: computers store letters as numbers using Character Encoding. Ever opened a Hindi note and seen weird boxes or scrambled symbols? That usually happens when the wrong encoding was used. Always stick with UTF-8 (the modern Notepad default) so English, Hindi, regional scripts, and even emojis stay crisp and intact.',
       ),
       keyPoints: [
         BilingualText(
@@ -360,6 +382,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'Notepad में एक प्रसिद्ध छिपी हुई सुविधा है: यदि आप किसी फ़ाइल की पहली लाइन में बड़े अक्षरों में ठीक .LOG लिखकर सेव कर दें, तो अगली बार जब भी आप वह फ़ाइल खोलेंगे, Notepad अपने आप सबसे नीचे वर्तमान तारीख और समय जोड़ देगा। यह दैनिक उपस्थिति या कार्य लॉग रखने का बेहद सरल तरीका है। इसके अलावा विद्यार्थी HTML वेबपेज बनाने के लिए भी Notepad का उपयोग करते हैं।',
         en: 'Notepad includes a famous built-in diary feature: if you type .LOG in uppercase on the very first line of a file and save it, Notepad automatically appends the current date and time at the bottom every time you reopen the file. Beginners also use Notepad to write and save basic HTML web pages.',
+        simpleHi: 'Notepad की एक मज़ेदार सीक्रेट ट्रिक आज़माइए: बिल्कुल पहली लाइन में कैपिटल अक्षरों में सिर्फ़ .LOG लिखकर फ़ाइल सेव कर दीजिए। अब जब भी आप उसे दोबारा खोलेंगे, Notepad अपने आप नीचे आज की तारीख़ और समय लिख देगा — रोज़ की छोटी डायरी या काम का हिसाब रखने के लिए कमाल की चीज़! और हाँ, इसी सादे Notepad में वेबपेज के लिए अपना पहला HTML कोड लिखना भी बहुत आसान है।',
+        simpleEn: 'Try this fun built-in trick: type .LOG in capital letters on the very first line of a note and save it. Next time you open that file, Notepad automatically stamps the current date and time at the bottom — effortless for a daily work log or personal diary! It is also a classic beginner scratchpad for writing simple HTML web pages.',
       ),
       codeSnippet: '''.LOG
 09:30 AM — Started Basic Computer Course practice.
@@ -393,6 +417,8 @@ const Chapter basicCh07 = Chapter(
       content: BilingualText(
         hi: 'Notepad में Print देने से पहले Page Setup की जाँच करना आवश्यक है ताकि टेक्स्ट पेपर से बाहर न कटे। Page Setup में आप पेपर साइज़ (जैसे A4), Portrait या Landscape ओरिएंटेशन, मार्जिन और हेडर/फ़ुटर सेट कर सकते हैं। नोटपैड की कुछ स्पेशल हेडर/फ़ुटर कोड जैसे &f फ़ाइल का नाम और &p पेज नंबर प्रिंट करती हैं।',
         en: 'Before printing from Notepad, checking Page Setup helps avoid clipped margins or unwanted page breaks. Inside Page Setup, you can configure paper size (like A4), Portrait or Landscape orientation, margins, and custom headers/footers. Notepad also supports special header/footer codes such as &f for filename and &p for page number.',
+        simpleHi: 'सीधे Ctrl + P दबाकर प्रिंट निकालने से पहले एक बार Page Setup ज़रूर देख लिया कीजिए, वरना कई बार दाईं तरफ़ के शब्द पेपर से बाहर कट जाते हैं। वहाँ A4 साइज़, Portrait या Landscape, और थोड़े साफ़ मार्जिन सेट कर लीजिए। एक प्यारा शॉर्टकट कोड भी है: हेडर या फ़ुटर में &f लिखने से फ़ाइल का नाम और &p लिखने से पेज नंबर अपने आप छप जाता है।',
+        simpleEn: 'Before hitting Print, take ten seconds to peek at Page Setup — it saves you from chopped-off lines and wasted paper. Pick A4 size, Portrait or Landscape, and comfortable margins. You can even drop &f in the header/footer to auto-print the filename, or &p to number every page cleanly.',
       ),
       keyPoints: [
         BilingualText(

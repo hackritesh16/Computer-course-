@@ -15,6 +15,8 @@ const Chapter basicCh06 = Chapter(
   introduction: BilingualText(
     hi: 'MS Paint (Microsoft Paint) Windows के साथ आने वाला सबसे सरल और मजेदार ड्राइंग व इमेज एडिटिंग सॉफ्टवेयर है। नए छात्रों के लिए माउस पर नियंत्रण मजबूत करने, आकृतियां बनाने, रंग भरने और डिजिटल छवियों को क्रॉप या रीसाइज करने का यह सबसे अच्छा अभ्यास मंच है। इस अध्याय में हम MS Paint के संपूर्ण इंटरफेस, टूल्स, ब्रश, कलर पैलेट, व्यू सेटिंग्स और सही इमेज फॉर्मेट चुनकर सेव करने की पूरी प्रक्रिया सीखेंगे।',
     en: 'MS Paint (Microsoft Paint) is a classic, beginner-friendly drawing and image editing app built right into Windows. It is an ideal starting playground to build steady mouse control, draw geometric shapes, blend colors, add labels, and crop or resize images. In this chapter, we explore the MS Paint interface, drawing tools, brushes, Color 1/2 palette, view aids, and saving artwork in the right file formats.',
+    simpleHi: 'चलिए अब कुछ मजेदार और क्रिएटिव करते हैं! MS Paint Windows के साथ पहले से आने वाला सबसे आसान ड्राइंग ऐप है। इससे आपका माउस पर हाथ बिल्कुल सेट हो जाएगा और साथ में फोटो क्रॉप करना, साइज छोटा-बड़ा करना और पोस्टर बनाना भी आ जाएगा। आइए एक-एक टूल आराम से खेलते-खेलते सीखते हैं!',
+    simpleEn: 'Time for something fun and creative! MS Paint is the super friendly drawing app already built into Windows. Playing with it builds steady mouse control — and teaches practical everyday skills like cropping, resizing images, and adding quick labels. Let\'s explore every tool step by step!',
   ),
   durationMinutes: 65,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'MS Paint एक रास्टर (Bitmap/Pixel-based) ग्राफिक्स एडिटर है जो Windows ऑपरेटिंग सिस्टम में मुफ्त उपलब्ध होता है। इसमें बनाई गई ड्राइंग छोटे-छोटे रंगीन बिंदुओं (Pixels) से मिलकर बनी होती है। इसे खोलने के लिए Start Menu में "Paint" टाइप करें या Run बॉक्स (Windows + R) में "mspaint" लिखकर Enter दबाएं।',
         en: 'MS Paint is a raster (pixel-based) graphics editor included free with Windows. Every drawing in Paint is composed of a grid of colored dots called pixels. To launch it quickly, type "Paint" in the Start Menu or press Windows + R, type "mspaint", and hit Enter.',
+        simpleHi: 'MS Paint एक आसान ड्राइंग प्रोग्राम है जिसमें हर तस्वीर नन्हे-नन्हे रंगीन बिंदुओं (Pixels) से बनती है। इसे खोलने के लिए बस Start बटन दबाकर "Paint" लिखें — या Win + R दबाकर "mspaint" टाइप करें और Enter मार दें। तुरंत खुल जाएगा!',
+        simpleEn: 'MS Paint is a simple pixel-based drawing app — every picture is made of tiny colored dots. To open it fast, press Start and type "Paint", or hit Win + R, type "mspaint", and press Enter!',
       ),
       keyPoints: [
         BilingualText(
@@ -50,6 +54,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'MS Paint की विंडो अत्यंत साफ-सुथरी होती है। सबसे ऊपर Title Bar और Quick Access Toolbar (Save, Undo, Redo) होता है। उसके नीचे Ribbon (Home व View टैब) में सभी टूल्स समूहों में रखे हैं। मध्य का बड़ा सफेद क्षेत्र ड्राइंग कैनवास (Canvas) कहलाता है और सबसे नीचे Status Bar पर कर्सर स्थिति, कैनवास आकार (Pixels में) तथा Zoom स्लाइडर दिखाई देता है।',
         en: 'The MS Paint workspace is simple and welcoming. Across the top sit the Title Bar and Quick Access Toolbar (Save, Undo, Redo). Below them lies the Ribbon (Home/File/View) organizing all tools into clear groups. The large white center area is the Canvas, and the bottom Status Bar displays cursor coordinates, canvas pixel dimensions, and the Zoom slider.',
+        simpleHi: 'स्क्रीन को 3 हिस्सों में देखिए: ऊपर Ribbon पट्टी है जहाँ सारे ब्रश, आकृतियां और रंग सजे रहते हैं। बीच का बड़ा सफेद पन्ना आपकी ड्राइंग शीट है (इसे Canvas कहते हैं)। और सबसे नीचे Zoom वाला स्लाइडर व साइज देखने की पट्टी (Status Bar) है। बिल्कुल साफ-सुथरा है ना?',
+        simpleEn: 'Picture Paint in three neat zones: the top Ribbon holds all your brushes, shapes, and colors; the big white middle area is your drawing paper (the Canvas); and the bottom bar shows image size and the Zoom slider. Simple and welcoming!',
       ),
     ),
     NoteSection(
@@ -62,6 +68,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'कैनवास के किसी हिस्से को हिलाने, कॉपी करने, काटने या हटाने से पहले उसे चुनना जरूरी होता है। Rectangular Selection आयताकार क्षेत्र चुनता है, जबकि Free-form Selection टेढ़ी-मेढ़ी किसी भी आकृति को घेरकर चुनता है। Transparent Selection चालू करने पर चुने हुए चित्र की बैकग्राउंड (Color 2 रंग) पारदर्शी हो जाती है।',
         en: 'Before moving, copying, cropping, or deleting part of your artwork, you must select it. Rectangular Selection grabs box-shaped areas, while Free-form Selection traces irregular outlines. Enabling Transparent Selection makes the background color (Color 2) see-through when dragging one drawing over another.',
+        simpleHi: 'किसी भी बनी हुई चीज को खिसकाने, कॉपी करने या काटने से पहले उसे Select करना पड़ता है। सीधी चौकोर जगह के लिए Rectangular Select, और टेढ़ी-मेढ़ी ड्राइंग घेरने के लिए Free-form Select लें। और हाँ, एक मजेदार ट्रिक — Transparent Selection ऑन कर दो तो उठाई गई ड्राइंग के पीछे का सफेद रंग गायब (आर-पार) हो जाता है!',
+        simpleEn: 'Want to move, copy, or delete part of a drawing? Select it first! Use Rectangular Selection for neat boxes and Free-form Selection to trace irregular shapes. Handy trick: tick Transparent Selection so the white background behind your cutout turns invisible when dragging it over other art!',
       ),
       keyPoints: [
         BilingualText(
@@ -84,6 +92,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'Tools समूह में ड्राइंग के छह बुनियादी औजार होते हैं। Pencil फ्रीहैंड पतली रेखाएं खींचती है। Fill with Color (बाल्टी आइकन) किसी बंद आकृति को तुरंत रंग से भरता है — यदि सीमा खुली हो तो रंग पूरे कैनवास में फैल जाएगा। Eraser रंग मिटाकर Color 2 भरता है। Color Picker (Eyedropper) चित्र के किसी भी हिस्से से वही सटीक रंग उठाता है।',
         en: 'The Tools group provides six essential tools. Pencil draws thin freehand strokes. Fill with Color (paint bucket) fills any closed outline instantly — beware that a tiny gap lets color leak across the canvas. Eraser replaces pixels with Color 2. Color Picker (eyedropper) samples an exact existing color right off the canvas.',
+        simpleHi: 'ये आपके रोज़ के औजार हैं: Pencil से पतली लाइन खींचो, Eraser से मिटाओ, और Fill with Color (रंग वाली बाल्टी) से एक क्लिक में पूरे डिब्बे में रंग भर दो! बस ध्यान रहे — अगर डिब्बे में जरा-सा भी छेद खुला रह गया तो रंग बाहर पूरे पन्ने में बह जाएगा (तुरंत Ctrl + Z दबाना!)। और Color Picker ड्रॉपर की तरह तस्वीर से वही सेम रंग उठा लेता है।',
+        simpleEn: 'These are your everyday essentials: Pencil draws freehand lines, Eraser rubs out mistakes, and the paint bucket (Fill with Color) colors a closed shape in one click! Careful though — even a tiny gap lets paint leak across the whole page (just hit Ctrl + Z!). Color Picker grabs an exact shade right from your picture.',
       ),
       keyPoints: [
         BilingualText(
@@ -102,6 +112,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'अपनी ड्राइंग में शीर्षक, लेबल या ग्रीटिंग संदेश जोड़ने के लिए Text Tool ("A" आइकन) का उपयोग होता है। क्लिक करके लिखने पर ऊपर अस्थायी Text टैब खुलता है जहां से फॉन्ट, आकार, Bold, Italic, Underline व पारदर्शी/अपारदर्शी बैकग्राउंड चुन सकते हैं। Magnifier टूल छोटे पिक्सेल को ज़ूम करके बारीकी से सुधारने में मदद करता है (बायां क्लिक = ज़ूम इन, दायां क्लिक = ज़ूम आउट)।',
         en: 'Add headings, labels, or greeting card messages using the Text Tool ("A" icon). Clicking the canvas reveals font controls for typeface, size, Bold, Italic, Underline, and transparent/opaque backgrounds. Magnifier zooms in tightly for pixel-level edits (left-click zooms in, right-click zooms out).',
+        simpleHi: 'पोस्टर या कार्ड पर नाम लिखना हो तो "A" वाला Text Tool दबाकर पन्ने पर क्लिक कीजिए और लिखिए। ऊपर से फॉन्ट, साइज और रंग अभी ही सेट कर लीजिए — क्योंकि बाहर क्लिक करते ही लिखा हुआ चित्र में पक्का चिपक जाता है! और किसी छोटे कोने को पास से देखना हो तो Magnifier (लेंस) से ज़ूम कर लें।',
+        simpleEn: 'Want to write a title or birthday note? Pick the "A" Text Tool, click the canvas, and type! Adjust your font, size, and color right away before clicking outside, because Paint locks text permanently into the picture once you leave the box. Use Magnifier to zoom in for tiny details.',
       ),
       example: BilingualText(
         hi: 'बाहर क्लिक करने से पहले ही टेक्स्ट को एडिट या हिलाएं, क्योंकि MS Paint में क्लिक छोड़ने पर टेक्स्ट चित्र का स्थायी पिक्सेल बन जाता है।',
@@ -118,6 +130,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'MS Paint में साधारण ब्रश के अलावा कई रचनात्मक ब्रश उपलब्ध हैं। Calligraphy ब्रश सुंदर तिरछी लिखावट के लिए, Airbrush स्प्रे पेंट प्रभाव के लिए, Oil Brush गाढ़े पेंट टेक्सचर के लिए, Crayon व Marker बच्चों की कला व हाइलाइट के लिए, और Watercolor ब्रश हल्के पारदर्शी रंग के लिए काम आते हैं।',
         en: 'Beyond the standard brush, MS Paint offers expressive textures. Calligraphy brushes create slanted pen strokes, Airbrush mimics spray paint, Oil Brush produces thick painterly lines, Crayon and Marker give hand-crafted textures, and Watercolor adds soft translucent washes.',
+        simpleHi: 'Brushes वाले बॉक्स में अलग-अलग कलाकारी के ब्रश हैं — जैसे स्प्रे पेंट के लिए Airbrush, सुंदर तिरछी लिखावट के लिए Calligraphy, मोम के रंग जैसा Crayon, और हल्के पानी के रंग जैसा Watercolor। सबको एक बार पन्ने पर चलाकर देखिए, बड़ा मजा आएगा!',
+        simpleEn: 'The Brushes dropdown gives fun real-life textures: Airbrush sprays paint like a can, Calligraphy makes fancy slanted strokes, Crayon looks waxy, Marker highlights boldly, and Watercolor lays down soft washes. Try doodling with each one to see the difference!',
       ),
     ),
     NoteSection(
@@ -130,6 +144,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'Shapes गैलरी से आप सीधी रेखा, वक्र (Curve), वृत्त (Oval), आयत, गोल आयत, त्रिभुज, तारा, दिल और फ्लोचार्ट चिह्न तुरंत खींच सकते हैं। बिल्कुल सीधा वर्ग या गोल वृत्त बनाने के लिए खींचते समय Shift कुंजी दबाए रखें। Outline और Fill मेन्यू से आप सीमा की शैली (Solid, Crayon, Marker) व भीतर का भराव चुन सकते हैं।',
         en: 'The Shapes gallery gives ready-made lines, curves, ovals, rectangles, rounded boxes, triangles, stars, hearts, and callouts. Hold down the Shift key while dragging to draw a perfect square, circle, or straight horizontal/vertical/45-degree line. Use Outline and Fill controls to customize borders and interior textures.',
+        simpleHi: 'हाथ से गोल गोला या सीधी लाइन बनाना मुश्किल लगता है? Shapes में से गोला, बॉक्स, तारा या तीर चुनकर बस खींच दीजिए! और एक गजब की ट्रिक: खींचते वक्त Shift दबाए रखेंगे तो बिल्कुल परफेक्ट गोल (Circle), चौकोर (Square) या एकदम सीधी लाइन बनेगी।',
+        simpleEn: 'Struggling to draw a straight line or neat circle freehand? Grab ready-made shapes instead! Pro trick: hold down the Shift key while dragging to snap a perfect square, exact circle, or ruler-straight line every single time.',
       ),
     ),
     NoteSection(
@@ -142,6 +158,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'MS Paint में दो सक्रिय रंग हमेशा काम करते हैं। Color 1 मुख्य (Foreground) रंग है जो बायां माउस बटन दबाकर पेंसिल, ब्रश, टेक्स्ट और आकृति सीमा के लिए चलता है। Color 2 पृष्ठभूमि (Background) रंग है जो दायां माउस बटन दबाने, Eraser और शेप फिल के लिए प्रयोग होता है। "Edit Colors" से आप लाखों कस्टम रंग बना सकते हैं।',
         en: 'Paint tracks two active colors simultaneously. Color 1 is the foreground color used with left-clicks for pencils, brushes, text, and shape outlines. Color 2 is the background color used with right-clicks, the Eraser, and shape fills. Click "Edit Colors" to mix custom RGB shades.',
+        simpleHi: 'Paint में हमेशा दो रंग तैयार रहते हैं: Color 1 (मेन रंग) माउस के बाएं बटन से चलता है — पेंसिल, ब्रश और बॉर्डर के लिए। Color 2 (बैकग्राउंड रंग) दाएं बटन, Eraser और शेप के अंदर भरने के काम आता है। कोई खास शेड चाहिए तो "Edit Colors" दबाकर खुद मिक्स कर बना लें!',
+        simpleEn: 'Paint keeps two colors ready at once: Color 1 is your main pen color (used with left-click), while Color 2 is your background/eraser color (used with right-click and shape fills). Click "Edit Colors" anytime to mix your own custom shade!',
       ),
     ),
     NoteSection(
@@ -154,6 +172,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'Image समूह से आप पूरी तस्वीर या चुने हुए भाग को नया रूप दे सकते हैं। Crop केवल चुने हिस्से को रखकर बाकी काट देता है। Resize (Ctrl + W) तस्वीर का आकार प्रतिशत या पिक्सेल में बदलता है (अनुपात सुरक्षित रखने हेतु "Maintain aspect ratio" चालू रखें)। Skew तस्वीर को कोण पर तिरछा करता है और Rotate/Flip उसे 90°/180° घुमाता या पलटता है।',
         en: 'The Image group transforms entire drawings or selected areas. Crop trims away everything outside your selection. Resize (Ctrl + W) scales dimensions by percentage or pixels — keep "Maintain aspect ratio" checked to prevent stretching. Skew tilts imagery at an angle, while Rotate/Flip turns it 90°/180° or mirrors it horizontally/vertically.',
+        simpleHi: 'ऑनलाइन फॉर्म के लिए फोटो का साइज कम करना हो तो Paint बड़ा काम आता है! Select करके Crop दबाने से फालतू किनारे कट जाते हैं। Ctrl + W (Resize) दबाकर आप फोटो को छोटा-बड़ा कर सकते हैं (बस "Maintain aspect ratio" टिक रहने दें ताकि चेहरा पिचक न जाए)। Rotate से उल्टी फोटो सीधी हो जाती है!',
+        simpleEn: 'Need to trim or shrink a photo for an online form? Paint makes it effortless! Select the part you want and click Crop to chop extra edges. Press Ctrl + W to Resize (keep "Maintain aspect ratio" checked so faces don\'t look stretched!). Rotate fixes sideways photos in one click.',
       ),
     ),
     NoteSection(
@@ -166,6 +186,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'गलती होने पर घबराने के बजाय Ctrl + Z (Undo) दबाकर पिछला कदम वापस लाएं और हटाई गई क्रिया दोबारा करने के लिए Ctrl + Y (Redo) दबाएं। किसी बनी हुई आकृति (जैसे पेड़ या तारे) को बार-बार बनाने के बजाय उसे चुनकर Ctrl + C (Copy) और Ctrl + V (Paste) से कई प्रतियां तुरंत बना सकते हैं।',
         en: 'When a stroke goes wrong, simply press Ctrl + Z (Undo) to reverse it, or Ctrl + Y (Redo) to bring it back. Instead of redrawing repeating elements like stars, trees, or wheels, select them once and duplicate instantly using Ctrl + C (Copy) and Ctrl + V (Paste).',
+        simpleHi: 'गलत लकीर खिंच गई? Eraser लेकर घिसने की जरूरत नहीं — बस Ctrl + Z (Undo) दबाइए, जादू की तरह पिछला काम वापस हो जाएगा! वापस वही चाहिए तो Ctrl + Y (Redo)। और एक ही फूल या तारा बार-बार क्यों बनाएं? Select करके Ctrl + C और Ctrl + V से ढेरों कॉपी फटाफट बना लीजिए!',
+        simpleEn: 'Messed up a stroke? Don\'t erase forever — just tap Ctrl + Z (Undo) and it vanishes like magic! Changed your mind? Ctrl + Y (Redo) brings it right back. And instead of drawing ten matching stars by hand, draw one, select it, and duplicate fast with Ctrl + C and Ctrl + V!',
       ),
     ),
     NoteSection(
@@ -178,6 +200,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'सटीक पोस्टर या फ्लोचार्ट बनाने के लिए View टैब के सहायक टूल बहुत काम आते हैं। Rulers (Ctrl + R) ऊपर व बाईं ओर पैमाना दिखाता है। Gridlines (Ctrl + G) कैनवास पर ग्राफ पेपर जैसा जाल दिखाती हैं जिससे आकृतियां बिल्कुल सीध में रखी जा सकती हैं। Full Screen (F11) आपकी पूरी ड्राइंग को बिना टूलबार के साफ दिखाता है।',
         en: 'For neat diagrams and aligned posters, toggle helpers in the View tab. Rulers (Ctrl + R) display pixel scales along the top and left edges. Gridlines (Ctrl + G) overlay a faint alignment grid (not printed with the image). Full Screen (F11) previews your artwork cleanly across the monitor.',
+        simpleHi: 'चीजें बिल्कुल सीधी रखनी हैं? View टैब में जाइए: Rulers (Ctrl + R) से किनारे पर स्केल दिखेगा, Gridlines (Ctrl + G) से ग्राफ पेपर जैसी हल्की लाइनें आ जाएंगी (ये प्रिंट में नहीं आतीं!), और अपनी पूरी ड्राइंग बड़ी करके देखने के लिए F11 (Full Screen) दबा दीजिए।',
+        simpleEn: 'Need everything lined up neatly? Check the View tab: Rulers (Ctrl + R) show edge scales, Gridlines (Ctrl + G) add faint graph-paper lines (they won\'t print!), and F11 previews your masterpiece in Full Screen.',
       ),
     ),
     NoteSection(
@@ -190,6 +214,8 @@ const Chapter basicCh06 = Chapter(
       content: BilingualText(
         hi: 'ड्राइंग पूरी होने पर Ctrl + S से सेव करते समय सही फाइल फॉर्मेट चुनना महत्वपूर्ण है। PNG साफ रेखाचित्र, स्क्रीनशॉट व टेक्स्ट के लिए सर्वश्रेष्ठ (बिना गुणवत्ता नुकसान) है। JPEG फोटो व छोटे फाइल आकार के लिए अच्छा है। BMP बिना संपीड़न की बहुत बड़ी फाइल बनाता है। GIF छोटे एनीमेशन व कम रंगों के आइकन हेतु प्रयोग होता है। Print से पहले हमेशा Page Setup और Print Preview जांचें।',
         en: 'When saving (Ctrl + S), picking the right image format keeps quality high and size reasonable. PNG is best for sharp drawings, screenshots, and text (lossless). JPEG suits photographs with smaller file sizes. BMP stores uncompressed, large files. GIF supports simple animations and limited-color graphics. Always check Page Setup and Print Preview before printing (Ctrl + P).',
+        simpleHi: 'आखिर में Ctrl + S दबाकर सेव करते समय ये छोटा-सा नियम याद रखें: ड्राइंग और स्क्रीनशॉट बिल्कुल साफ रखने हों तो PNG चुनिए; फोटो के लिए कम साइज चाहिए तो JPEG चुनिए। BMP बहुत भारी फाइल बनाती है, इसलिए उसकी जगह PNG/JPEG बेहतर हैं। और प्रिंट (Ctrl + P) दबाने से पहले एक बार Print Preview जरूर देख लीजिए ताकि पन्ना बर्बाद न हो!',
+        simpleEn: 'When saving your work (Ctrl + S), use this quick rule: pick PNG for sharp drawings, text, and screenshots; pick JPEG for photos when you want a smaller file size. Skip BMP since it creates huge files. And always glance at Print Preview before hitting Print (Ctrl + P) so you don\'t waste paper!',
       ),
     ),
   ],

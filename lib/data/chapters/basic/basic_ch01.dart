@@ -15,6 +15,8 @@ const Chapter basicCh01 = Chapter(
   introduction: BilingualText(
     hi: 'आज के आधुनिक युग में कंप्यूटर हमारे दैनिक जीवन, शिक्षा, व्यापार, बैंकिंग और विज्ञान का एक अनिवार्य हिस्सा बन चुका है। इस अध्याय में हम बिल्कुल शुरुआती स्तर से यह समझेंगे कि कंप्यूटर क्या है, यह डेटा को सूचना में कैसे बदलता है और इसका विकास समय के साथ कैसे हुआ। हम कंप्यूटर की प्रमुख विशेषताओं, सीमाओं, पांच पीढ़ियों और आकार व कार्य के आधार पर इसके विभिन्न प्रकारों का अध्ययन करेंगे। यह अध्याय आगे के सभी कंप्यूटर पाठ्यक्रमों की मजबूत नींव तैयार करता है।',
     en: 'In today\'s modern world, computers have become an essential part of daily life, education, business, banking, and science. In this chapter, we start from the very basics to understand what a computer is, how it transforms raw data into meaningful information, and how it evolved over time. We will explore its key characteristics, limitations, five generations, and classification by size and working principle. This chapter builds a strong foundation for every computer topic that follows.',
+    simpleHi: 'नमस्ते! कंप्यूटर सीखने का सफर यहीं से शुरू होता है। आजकल फोन हो, लैपटॉप हो या ऑफिस का PC — हर जगह कंप्यूटर ही चल रहा है। इस चैप्टर में हम बिल्कुल आसान भाषा में समझेंगे कि कंप्यूटर असल में क्या है, ये काम कैसे करता है, इसकी ताकत और कमियां क्या हैं, और रोज़मर्रा की ज़िंदगी में हम इसका सही इस्तेमाल कैसे करते हैं। पुराना इतिहास बस हल्का-सा बैकग्राउंड के लिए देखेंगे, असली फोकस आज के काम पर रहेगा।',
+    simpleEn: 'Welcome to your first step in learning computers! Whether it is your smartphone, a laptop, or an office PC, computers are everywhere today. In this chapter, we will keep things simple and learn what a computer really is, how it works step by step, what it is great at (and where it falls short), and how you use it every day. We will only touch lightly on old history for background and focus mainly on today\'s practical use.',
   ),
   durationMinutes: 75,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर शब्द लैटिन/अंग्रेजी शब्द "Compute" से बना है, जिसका अर्थ होता है "गणना करना"। कंप्यूटर एक इलेक्ट्रॉनिक मशीन है जो उपयोगकर्ता (User) से कच्चा डेटा (Raw Data) इनपुट के रूप में लेती है, पूर्व-निर्धारित निर्देशों (Instructions/Programs) के अनुसार उसकी प्रोसेसिंग करती है और हमें उपयोगी परिणाम (Output/Information) प्रदान करती है। इसके अलावा कंप्यूटर बड़ी मात्रा में डेटा को भविष्य में उपयोग के लिए सुरक्षित स्टोर भी कर सकता है।',
         en: 'The word "Computer" comes from the word "Compute", which means "to calculate". A computer is an electronic device that accepts raw data from the user as input, processes it according to a set of stored instructions (programs), and produces meaningful results as output (information). It can also store large amounts of data safely for future retrieval and reuse.',
+        simpleHi: 'सीधी भाषा में कहें तो कंप्यूटर एक स्मार्ट बिजली वाली मशीन है। आप इसे कुछ काम करने को देते हैं (Input), ये अंदर दिमाग लगाकर उस पर काम करता है (Process), और फिर आपको साफ-सुथरा रिजल्ट दिखा देता है (Output)। साथ ही ये आपकी फाइलें, फोटो और हिसाब-किताब बाद के लिए सेव (Store) भी रखता है — आपका PC, लैपटॉप और स्मार्टफोन सब इसी तरह काम करते हैं।',
+        simpleEn: 'Put simply, a computer is a smart electronic machine. You give it something to work on (input), it thinks and works through it using instructions (processing), and it gives you a useful answer (output). It also saves your photos, files, and work for later. Your desktop, laptop, and even your phone all work this way.',
       ),
       keyPoints: [
         BilingualText(
@@ -58,6 +62,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'प्रत्येक कंप्यूटर एक सरल लेकिन शक्तिशाली सिद्धांत पर काम करता है जिसे IPO चक्र कहते हैं। पहले इनपुट डिवाइस से डेटा अंदर जाता है, फिर CPU (Central Processing Unit) उसे प्रोसेस करता है, उसके बाद आउटपुट डिवाइस पर परिणाम दिखाई देता है और आवश्यकता पड़ने पर परिणाम को स्टोरेज में सहेजा जाता है। यही प्रक्रिया दुनिया के हर छोटे या बड़े कंप्यूटर सिस्टम में दोहराई जाती है।',
         en: 'Every computer operates on a simple yet powerful principle called the IPO cycle. First, data enters through an input device; next, the CPU (Central Processing Unit) processes that data; then the result is presented through an output device; and when needed, it is saved in storage. This exact cycle is repeated across every computer system, from a smartwatch to a supercomputer.',
+        simpleHi: 'IPO को जूसर मिक्सी की तरह समझिए! आप आम डालते हैं — ये Input है। मिक्सी उसे पीसती है — ये Process है। फिर गिलास में जूस मिलता है — ये Output है। और अगर आप जूस फ्रिज में रख दें तो वो Storage है। हर कंप्यूटर, लैपटॉप और मोबाइल ठीक इसी 3-स्टेप चक्र पर चलता है।',
+        simpleEn: 'Think of the IPO cycle like making juice! Putting fruit in the blender is Input. Blending it is Processing. Pouring the juice into a glass is Output. Keeping extra juice in the fridge is Storage. Every PC, laptop, and smartphone follows this exact same cycle.',
       ),
       steps: [
         BilingualText(
@@ -88,6 +94,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'अक्सर विद्यार्थी डेटा और सूचना को एक ही मान लेते हैं, लेकिन दोनों में बड़ा अंतर है। डेटा कच्चे, असंगठित तथ्य, अंक या अक्षर होते हैं जिनका अकेले कोई स्पष्ट अर्थ नहीं निकलता। जब कंप्यूटर उस डेटा को व्यवस्थित और प्रोसेस करके किसी सार्थक रूप में प्रस्तुत करता है, तो वह सूचना (Information) कहलाती है, जिसकी मदद से निर्णय लिए जा सकते हैं।',
         en: 'Beginners often confuse data with information, yet the two are very different. Data consists of raw, unorganized facts, numbers, or symbols that carry no clear meaning on their own. When a computer organizes and processes that data into a structured, meaningful form, it becomes information that supports real-world decisions.',
+        simpleHi: 'डेटा मतलब कच्चा सामान और सूचना मतलब तैयार डिश! जैसे किसी ने बस "80, 90, 75" लिख दिया — इससे साफ नहीं पता चलता कि ये किसके नंबर हैं। ये Data है। पर जब कंप्यूटर इसे जोड़कर बताए कि "रोहित के कुल 245 नंबर हैं और 81.6% बने" — तो अब ये काम की बात बन गई, इसे Information कहते हैं।',
+        simpleEn: 'Data is raw material; information is the finished result! If someone just hands you "80, 90, 75", you cannot tell what those numbers mean — that is data. Once the computer adds them up and says "Rohit scored 245 out of 300 (81.6%)", it suddenly makes sense — that is information.',
       ),
       keyPoints: [
         BilingualText(
@@ -110,6 +118,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर को अन्य सामान्य मशीनों से अलग और उपयोगी बनाने वाली कई प्रमुख विशेषताएं हैं। यह एक सेकंड में लाखों-करोड़ों गणनाएं बिना थके और बिना गलती के कर सकता है। सही डेटा और सही निर्देश मिलने पर इसकी सटीकता लगभग 100 प्रतिशत होती है। इसके अतिरिक्त यह एक साथ कई प्रकार के कार्य (जैसे टाइपिंग, संगीत और गणना) कर सकता है।',
         en: 'Several standout characteristics make computers far more capable than ordinary machines. A computer can execute millions or even billions of calculations per second without fatigue or carelessness. Given accurate input and instructions, its results are consistently accurate. It is also versatile enough to handle typing, music, accounting, and graphics seamlessly.',
+        simpleHi: 'कंप्यूटर की सबसे बड़ी खूबी है कि ये गजब का तेज है, कभी थकता नहीं, और सही जानकारी दो तो गलती भी नहीं करता। ऊपर से ये ऑलराउंडर है — अभी आप इस पर टाइपिंग कर लीजिए, थोड़ी देर में वीडियो देख लीजिए या दुकान का बिल बना लीजिए। इंसान घंटों बाद थक जाते हैं, पर कंप्यूटर एक जैसी स्पीड से काम करता रहता है।',
+        simpleEn: 'What makes computers so helpful? They are super fast, never get tired or bored, and stay accurate as long as you give them right inputs. Plus, they are true all-rounders — you can type a letter, watch a video, calculate bills, and chat with friends on the very same laptop or phone.',
       ),
       keyPoints: [
         BilingualText(
@@ -148,6 +158,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'अद्भुत क्षमता के बावजूद कंप्यूटर में अपनी कोई बुद्धिमत्ता (Zero IQ), भावनाएं या नैतिक समझ नहीं होती। यह केवल उन्हीं निर्देशों का पालन करता है जो प्रोग्रामर द्वारा लिखे जाते हैं। कंप्यूटर विज्ञान में एक प्रसिद्ध सिद्धांत है GIGO — "Garbage In, Garbage Out" — जिसका अर्थ है यदि आप गलत डेटा डालेंगे तो परिणाम भी गलत ही मिलेगा।',
         en: 'Despite its remarkable capabilities, a computer has zero natural intelligence (No IQ), no emotions, and no sense of judgment. It strictly obeys the instructions written by humans. A classic rule in computing is GIGO — "Garbage In, Garbage Out" — meaning inaccurate input always produces inaccurate output.',
+        simpleHi: 'पर एक बात याद रखिए — कंप्यूटर तेज जरूर है, अपने आप से होशियार नहीं है! इसमें अपना दिमाग (IQ) या भावनाएं नहीं होतीं। आप जो बोलोगे, ये वही करेगा। इसी को GIGO कहते हैं: अगर आप गलत नंबर टाइप करोगे तो आंसर भी गलत ही आएगा। इसलिए फैसला हमेशा इंसान को लेना पड़ता है।',
+        simpleEn: 'Still, remember one big truth: a computer is fast, not smart on its own! It has zero common sense or feelings — it only follows what you tell it. That is why people say GIGO ("Garbage In, Garbage Out"): if you type wrong numbers, you get wrong answers. Checking your input is always your job.',
       ),
       advantages: [
         BilingualText(
@@ -180,6 +192,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'आधुनिक कंप्यूटर एक दिन में नहीं बना, बल्कि हजारों वर्षों के आविष्कारों का परिणाम है। सबसे पहला गणना यंत्र "अबेकस" (Abacus) था जो लगभग 3000 ईसा पूर्व विकसित हुआ। इसके बाद नेपियर बोन्स, पास्कलाइन, और 19वीं सदी में चार्ल्स बैबेज का एनालिटिकल इंजन आया। चार्ल्स बैबेज को आधुनिक कंप्यूटर का जनक (Father of Computer) कहा जाता है क्योंकि उनके डिजाइन में इनपुट, प्रोसेसिंग, मेमोरी और आउटपुट की संकल्पना पहली बार शामिल थी।',
         en: 'Modern computers did not appear overnight; they evolved through centuries of invention. The earliest counting tool was the Abacus, developed around 3000 BCE. Later came Napier\'s Bones, Pascaline, and in the 19th century, Charles Babbage\'s Analytical Engine. Babbage is honored as the "Father of the Computer" because his design first introduced input, processing, memory, and output concepts.',
+        simpleHi: 'इसे बस छोटे से बैकग्राउंड की तरह पढ़ लीजिए — आज के काम में Abacus वगैरह की जरूरत नहीं पड़ती। पुराने जमाने में गिनती के लिए Abacus (मोतियों वाला फ्रेम) और बाद में चार्ल्स बैबेज का इंजन बना। चार्ल्स बैबेज ने सबसे पहले इनपुट, मेमोरी और आउटपुट का आइडिया दिया, इसलिए उन्हें Father of Computer कहते हैं। एग्जाम में बस यही 2-3 नाम काफी हैं!',
+        simpleEn: 'Treat this section just as quick background — you will not use an Abacus in real life today! Long ago people counted with beads (Abacus), and later Charles Babbage designed an early computing engine with input, memory, and output ideas. That is why we call him the Father of the Computer. Just remember those main names for exams and move on to modern PCs.',
       ),
       keyPoints: [
         BilingualText(
@@ -214,6 +228,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'हार्डवेयर तकनीक में हुए क्रांतिकारी बदलावों के आधार पर कंप्यूटर के विकास को पांच पीढ़ियों में बांटा गया है। हर नई पीढ़ी ने कंप्यूटर का आकार छोटा किया, बिजली की खपत कम की, लागत घटाई और कार्य गति को कई गुना बढ़ाया। वैक्यूम ट्यूब से शुरू होकर आज हम आर्टिफिशियल इंटेलिजेंस (AI) आधारित पांचवीं पीढ़ी तक पहुंच चुके हैं।',
         en: 'Based on major breakthroughs in hardware technology, computer evolution is divided into five generations. Each generation reduced physical size, power consumption, and cost while multiplying processing speed and reliability. Starting from bulky vacuum tubes, computing has progressed to today\'s artificial intelligence (AI)-driven fifth generation.',
+        simpleHi: 'कंप्यूटर भी मोबाइल फोन की तरह समय के साथ छोटे और स्मार्ट होते गए! पुरानी Vacuum Tube वाली पहली पीढ़ी कमरे जितनी बड़ी थी — वो बस इतिहास की बात है। फिर Transistor और IC आए, और आज चौथी व पांचवीं पीढ़ी में आपके पास पतला लैपटॉप, स्मार्टफोन और AI असिस्टेंट हैं। याद रखने के लिए बस क्रम जान लें: Vacuum Tube → Transistor → IC → Microprocessor → AI।',
+        simpleEn: 'Just like phones shrank from bricks to pocket screens, computers evolved through five generations. Bulky Vacuum Tubes from the 1st generation are strictly old history now. Each step — Transistor, IC, Microprocessor — made computers smaller, cheaper, and faster, bringing us to today\'s laptops, smartphones, and AI assistants.',
       ),
       keyPoints: [
         BilingualText(
@@ -248,6 +264,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'कार्य की विशालता और गति की आवश्यकता के अनुसार कंप्यूटर चार मुख्य श्रेणियों में आते हैं: सुपर कंप्यूटर, मेनफ्रेम कंप्यूटर, मिनी कंप्यूटर और माइक्रो कंप्यूटर। सबसे तेज और महंगा सुपर कंप्यूटर मौसम विज्ञान और अंतरिक्ष अनुसंधान में उपयोग होता है, जबकि घरों और दफ्तरों में उपयोग होने वाले डेस्कटॉप व लैपटॉप माइक्रो कंप्यूटर कहलाते हैं।',
         en: 'Depending on workload scale and processing power, computers fall into four major categories: Supercomputers, Mainframes, Minicomputers, and Microcomputers. Supercomputers are the fastest and most expensive, used in weather forecasting and space science, whereas everyday desktops, laptops, and tablets belong to the microcomputer family.',
+        simpleHi: 'काम कितना बड़ा है, उस हिसाब से कंप्यूटर छोटे-बड़े होते हैं। घर, दुकान और स्कूल में हम जो Desktop, Laptop, Tablet या Smartphone चलाते हैं, वे सब Microcomputer हैं — यही हमारे रोज़ के काम आते हैं। बड़े बैंक Mainframe और मौसम/अंतरिक्ष वैज्ञानिक Supercomputer (जैसे भारत का PARAM) इस्तेमाल करते हैं।',
+        simpleEn: 'Computers come in sizes to match the job. The desktops, laptops, tablets, and smartphones you use at home, school, or work are all Microcomputers — those are what you will touch every day. Big banks and railways rely on Mainframes, while weather and space labs use giant Supercomputers like India\'s PARAM.',
       ),
       keyPoints: [
         BilingualText(
@@ -278,6 +296,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'सिग्नल प्रोसेसिंग के तरीके के आधार पर कंप्यूटर तीन प्रकार के होते हैं। एनालॉग कंप्यूटर तापमान, दबाव और वोल्टेज जैसे निरंतर (Continuous) मानों को मापते हैं। डिजिटल कंप्यूटर बाइनरी अंकों (0 और 1) पर कार्य करते हैं और सबसे अधिक सटीक व लोकप्रिय हैं। हाइब्रिड कंप्यूटर दोनों की विशेषताएं जोड़ते हैं, जैसे अस्पतालों की ICU मशीनें।',
         en: 'Based on how they handle signals, computers are grouped into three types. Analog computers measure continuous physical values like temperature, pressure, and voltage. Digital computers process discrete binary digits (0 and 1) and are the most accurate and widely used. Hybrid computers combine both strengths, such as patient monitoring systems in ICUs.',
+        simpleHi: 'इसे एक झटके में समझिए: Analog सुई वाले मीटर जैसा होता है (जैसे पुरानी बाइक का स्पीडोमीटर), जो तापमान या रफ्तार नापता है। Digital वो है जो हम रोज़ चलाते हैं — Laptop, PC, ATM, मोबाइल — ये 0 और 1 की भाषा में सटीक काम करता है। और Hybrid दोनों का मेल है, जैसे अस्पताल की ICU मशीन।',
+        simpleEn: 'Here is the quick way to remember these three: Analog works like a needle gauge (like an old bike speedometer) measuring changing values. Digital is what you use daily — your PC, laptop, phone, and ATM — working with exact numbers (0s and 1s). Hybrid blends both, like hospital ICU monitors.',
       ),
       keyPoints: [
         BilingualText(
@@ -304,6 +324,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'आज शायद ही कोई ऐसा क्षेत्र हो जहाँ कंप्यूटर का उपयोग न होता हो। स्कूलों में स्मार्ट क्लास और ऑनलाइन परीक्षाएं, बैंकों में ATM व UPI लेनदेन, अस्पतालों में डिजिटल रिपोर्ट और MRI स्कैन, तथा रेलवे व एयरलाइंस में टिकट बुकिंग — हर जगह कंप्यूटर काम को आसान, तेज और पारदर्शी बना रहा है।',
         en: 'Today, scarcely any field operates without computers. Schools rely on smart classrooms and online exams, banks power ATMs and UPI payments, hospitals run digital records and MRI scans, and railways and airlines manage instant ticket reservations. Across every domain, computers make work faster, simpler, and more transparent.',
+        simpleHi: 'सुबह से रात तक देखिए, कंप्यूटर हर जगह काम आ रहा है! ऑनलाइन क्लास व फॉर्म भरना, मोबाइल से UPI पेमेंट, ATM से पैसे निकालना, ट्रेन का टिकट बुक करना, या अस्पताल की डिजिटल रिपोर्ट — आज लैपटॉप/मोबाइल चलाना आना हर किसी के लिए उतना ही जरूरी है जितना पढ़ना-लिखना।',
+        simpleEn: 'Look around your own day — computers are quietly helping everywhere! Joining online classes, paying with UPI or an ATM, booking a train ticket, checking hospital reports, or filling government forms online. Knowing basic PC, laptop, and mobile skills is now as essential as reading and writing.',
       ),
       keyPoints: [
         BilingualText(
@@ -334,6 +356,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'एक पूर्ण कंप्यूटर सिस्टम मुख्य रूप से दो भागों से मिलकर बनता है — हार्डवेयर और सॉफ्टवेयर। हार्डवेयर वे सभी भौतिक भाग हैं जिन्हें हम देख और छू सकते हैं, जैसे मॉनिटर, कीबोर्ड, माउस और CPU कैबिनेट। सॉफ्टवेयर उन प्रोग्रामों और निर्देशों का समूह है जिन्हें हम छू नहीं सकते, लेकिन जो हार्डवेयर को बताते हैं कि क्या और कैसे करना है।',
         en: 'A complete computer system consists of two essential parts: hardware and software. Hardware includes all the physical components you can see and touch, such as the monitor, keyboard, mouse, and CPU cabinet. Software is the collection of programs and instructions that you cannot physically touch, yet they direct hardware on what tasks to perform.',
+        simpleHi: 'आसान उदाहरण से समझिए: आपका मोबाइल या लैपटॉप का स्क्रीन, कीबोर्ड, माउस — जिन्हें आप हाथ से छू सकते हैं — वो Hardware है। और उसके अंदर के Apps जैसे WhatsApp, Chrome, MS Word या Windows — जिन्हें छू नहीं सकते, पर वही काम करवाते हैं — वो Software है। दोनों एक-दूसरे के बिना अधूरे हैं।',
+        simpleEn: 'Easy rule: if you can touch it (monitor, keyboard, mouse, phone screen), it is Hardware. If it is inside telling the hardware what to do (apps like Windows, Chrome, WhatsApp, MS Word), it is Software. Neither can work without the other.',
       ),
       example: BilingualText(
         hi: 'जैसे मानव शरीर हार्डवेयर है और उसमें कार्य करने की बुद्धि व विचार सॉफ्टवेयर के समान हैं।',
@@ -350,6 +374,8 @@ const Chapter basicCh01 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर सीखने के पहले दिन से ही सही देखभाल और सुरक्षित उपयोग की आदत डालना आवश्यक है। कंप्यूटर को हमेशा धूल, नमी और सीधी धूप से दूर साफ मेज पर रखें। काम पूरा होने पर सीधे बिजली स्विच बंद न करें, बल्कि सही ढंग से Shut Down विकल्प का उपयोग करें ताकि फाइलें और ऑपरेटिंग सिस्टम सुरक्षित रहें।',
         en: 'Developing proper care and healthy habits from day one keeps both you and your computer safe. Place the computer on a clean, dry desk away from dust, liquids, and direct sunlight. Always shut down through the operating system rather than cutting the main power directly so your files and system remain protected.',
+        simpleHi: 'पहले दिन से ये छोटी-सी अच्छी आदतें डाल लें: कंप्यूटर के पास चाय-पानी न रखें, धूल से बचाएं, और काम खत्म होने पर सीधा प्लग न खींचें — हमेशा Start → Shut Down से ही बंद करें। अपनी आंखों के लिए भी 20-20-20 नियम अपनाएं ताकि थकान न हो।',
+        simpleEn: 'Build good habits from day one: keep tea and water away from your PC, wipe dust gently, and never yank the power switch — always use Shut Down so your files stay safe. Give your eyes a break too with the 20-20-20 rule!',
       ),
       keyPoints: [
         BilingualText(

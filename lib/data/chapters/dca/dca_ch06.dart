@@ -15,6 +15,8 @@ const Chapter dcaCh06 = Chapter(
   introduction: BilingualText(
     hi: 'जैसे-जैसे किसी संस्था के छात्रों, ग्राहकों, उत्पादों या खातों की संख्या हजारों तक पहुँचती है, साधारण स्प्रेडशीट में डेटा दोहराव (Redundancy) और त्रुटियाँ बढ़ने लगती हैं। रिलेशनल डेटाबेस मैनेजमेंट सिस्टम (RDBMS) इस समस्या को अलग-अलग संबंधित तालिकाओं (Tables), सख्त डेटा प्रकारों और कुंजियों (Keys) के माध्यम से हल करता है। इस अध्याय में आप MS Access के चारों मुख्य ऑब्जेक्ट्स—Tables, Queries, Forms और Reports—तथा डेटाबेस रिलेशनशिप डिज़ाइन करने की व्यावहारिक प्रक्रिया सीखेंगे।',
     en: 'As an organization grows to thousands of students, customers, products, or transactions, flat spreadsheets suffer from redundancy, update anomalies, and accidental errors. A Relational Database Management System (RDBMS) solves this using linked tables, strict data types, and relational keys. In this chapter, you will master MS Access\'s four core objects—Tables, Queries, Forms, and Reports—along with keys, relationships, and basic query design.',
+    simpleHi: 'जब डेटा छोटा हो तो Excel शानदार है—लेकिन सोचिए किसी कॉलेज में 5,000 छात्र हों और हर बार फीस भरने पर आप उनका नाम, पता और फोन नंबर दोबारा टाइप करें! बस यहीं गलतियाँ और दोहराव शुरू हो जाते हैं। इसका पक्का हल है Relational Database (RDBMS), जैसे MS Access—जहाँ जानकारी को साफ-सुथरी जुड़ी हुई Tables में एक ही बार सुरक्षित रखा जाता है। इस चैप्टर में हम Tables, Primary/Foreign Keys, Relationships, Normalization, Queries, आसान डेटा एंट्री Forms और प्रिंट-रेडी Reports बनाना आसानी से सीखेंगे।',
+    simpleEn: 'Spreadsheets feel great until a college hits 5,000 students and you are retyping the same names, addresses, and phone numbers on every fee sheet—inviting typos and duplicate chaos! A Relational Database (RDBMS) like MS Access fixes that by splitting data into clean, connected Tables so every fact is stored once and linked everywhere. In this chapter, you will learn Tables, Primary and Foreign Keys, Relationships, Normalization, Queries, friendly Entry Forms, and print-ready Reports.',
   ),
   durationMinutes: 105,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'असंसाधित कच्चे तथ्य (जैसे "85", "Ravi") Data कहलाते हैं; प्रोसेस होकर अर्थपूर्ण रूप लेने पर यही Information बन जाते हैं। DBMS (Database Management System) वह सॉफ्टवेयर है जो बड़े डेटा को व्यवस्थित रूप में संग्रहीत, संशोधित व खोजने देता है। RDBMS (जैसे MS Access, MySQL, Oracle) डेटा को आपस में जुड़ी हुई 2D तालिकाओं (Tables) में रखता है।',
         en: 'Raw, unprocessed facts (like "85" or "Ravi") are Data; once organized and interpreted, they become Information. A DBMS manages structured storage, retrieval, and updates efficiently. An RDBMS (such as MS Access, MySQL, or Oracle) stores data across related two-dimensional Tables.',
+        simpleHi: 'कच्चे शब्द या नंबर (जैसे सिर्फ "85" या "Ravi") अकेले हों तो वह Data है; जब उन्हें जोड़कर मतलब निकाला जाए ("Ravi को गणित में 85 मिले"), तब वह Information बन जाता है। DBMS वह स्मार्ट सॉफ्टवेयर है जो लाखों रिकॉर्ड सुरक्षित रखकर तुरंत ढूँढकर देता है। और जब यही सॉफ्टवेयर डेटा को अलग-अलग लेकिन आपस में जुड़ी हुई Tables में सहेजता है, तब उसे RDBMS कहते हैं (जैसे MS Access, MySQL या Oracle)।',
+        simpleEn: 'By itself, "85" or "Ravi" is just raw Data with no context. Organize it into "Ravi scored 85 in Math," and it becomes useful Information. A DBMS is the software vault that stores, updates, and searches massive collections of data safely. Add the ability to link multiple two-dimensional Tables together, and you get an RDBMS—like MS Access, MySQL, or Oracle.',
       ),
       advantages: [
         BilingualText(hi: 'डेटा दोहराव (Redundancy) और असंगति (Inconsistency) में भारी कमी।', en: 'Drastically reduces data redundancy and inconsistency.'),
@@ -44,6 +48,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'MS Access एक ही डेटाबेस फाइल (`.accdb`) के भीतर चारों प्रमुख घटक एक साथ सहेजता है। प्रत्येक ऑब्जेक्ट की स्पष्ट भूमिका होती है जो डेटा संग्रह से लेकर प्रिंटेड रिपोर्ट तक संपूर्ण चक्र पूरा करती है।',
         en: 'MS Access bundles all database components inside a single `.accdb` file. Its four core objects cover the complete lifecycle from raw storage to formatted printed output.',
+        simpleHi: 'MS Access की सबसे बढ़िया बात ये है कि आपकी पूरी `.accdb` फाइल के अंदर चार पक्के दोस्त एक साथ रहते हैं! Table डेटा की असली अलमारी है जहाँ सारा रिकॉर्ड जमा रहता है। Query डेटा से सवाल पूछकर काम की जानकारी छानती है। Form डेटा आसानी से भरने का सुंदर दरवाज़ा है। और Report प्रिंट करने योग्य शानदार बिल या मार्कशीट तैयार करती है!',
+        simpleEn: 'One nice thing about MS Access is that everything lives neatly inside a single `.accdb` file, run by four specialized teammates: Tables store the actual raw data, Queries ask questions to filter what you need, Forms give users a friendly screen for typing new records, and Reports turn results into polished printable bills, receipts, or marksheets.',
       ),
       keyPoints: [
         BilingualText(hi: 'Tables: वास्तविक डेटा को पंक्तियों (Records) व कॉलम (Fields) में संग्रहीत करती हैं।', en: 'Tables: store raw data in rows (records) and columns (fields).'),
@@ -62,6 +68,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'रिलेशनल टेबल में प्रत्येक कॉलम को Field (Attribute) कहते हैं जैसे `Student_ID`, `Name`, `Phone`। प्रत्येक पंक्ति को Record (Tuple) कहते हैं जो एक संपूर्ण व्यक्ति या वस्तु का विवरण रखती है। MS Access में टेबल के दो मुख्य व्यू होते हैं: Datasheet View (डेटा भरने/देखने हेतु) और Design View (फ़ील्ड नाम, डेटा टाइप व नियम सेट करने हेतु)।',
         en: 'In a database table, each column is a Field (attribute) representing one property (e.g., `Student_ID`, `Name`), and each row is a Record (tuple) representing one entity. Datasheet View displays and edits rows directly, while Design View defines field names, data types, keys, and validation properties.',
+        simpleHi: 'टेबल को बिल्कुल रजिस्टर जैसा देखिए: हर खड़ी लाइन (Column) एक Field है (जैसे Name, Phone), और हर आड़ी लाइन (Row) एक Record है (जैसे एक पूरे छात्र की जानकारी)। Access में टेबल को दो चश्मों से देखा जाता है—Design View वह जगह है जहाँ आप टेबल की नींव (फ़ील्ड नाम, डेटा टाइप, नियम) तय करते हैं, और Datasheet View वह जगह है जहाँ आप असली डेटा भरते और देखते हैं।',
+        simpleEn: 'Picture a table like a class register. Every vertical column is a Field (one detail such as Name or Phone), and every horizontal row is a Record (one complete student). Access gives you two views of that table: Design View is the architect\'s desk where you choose field names, data types, and rules, while Datasheet View is where you actually type and browse records.',
       ),
     ),
     NoteSection(
@@ -74,6 +82,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'सही डेटा टाइप चुनने से मेमोरी बचती है, खोज तेज़ होती है और गलत मान प्रवेश नहीं होते। फोन नंबर या पिन कोड जैसे अंक जिन पर जोड़/गुणा नहीं होना है, उन्हें हमेशा Short Text में रखना सर्वोत्तम अभ्यास है।',
         en: 'Choosing the right Data Type conserves storage, speeds queries, and blocks invalid entries. Numeric-looking codes that are never added or multiplied—such as phone numbers, PIN/ZIP codes, or leading-zero IDs—belong in Short Text.',
+        simpleHi: 'हर फ़ील्ड के लिए सही Data Type चुनना समझदारी है—इससे जगह भी बचती है और कोई उम्र में नाम नहीं लिख पाता! एक बड़ा मज़ेदार नियम जो परीक्षा में भी अक्सर पूछा जाता है: Phone Number और PIN Code दिखते तो नंबर जैसे हैं, पर हम उन्हें कभी जोड़ते-घटाते नहीं—ऊपर से Number टाइप रखने पर आगे वाला `0` भी गायब हो जाता है! इसलिए इन्हें हमेशा Short Text में ही रखना चाहिए।',
+        simpleEn: 'Picking the right Data Type keeps your database lean, fast, and clean. Here is a classic real-world rule students love: even though phone numbers and PIN/ZIP codes are made of digits, you never add or multiply them—and storing them as Number can strip important leading zeros! Always save those as Short Text.',
       ),
       keyPoints: [
         BilingualText(hi: 'Short Text: अधिकतम 255 अक्षर (नाम, शहर, फोन, ईमेल)।', en: 'Short Text: up to 255 characters (names, cities, phone numbers).'),
@@ -94,6 +104,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'Design View के निचले हिस्से में Field Properties डेटा गुणवत्ता की रक्षा करती हैं। Required=Yes किसी अनिवार्य फ़ील्ड को खाली छोड़ने से रोकता है, Default Value नया मान स्वतः भरता है (जैसे "India"), और Validation Rule नियम लागू करता है (जैसे `>=0 And <=100`)।',
         en: 'Field Properties at the bottom of Design View enforce data integrity directly inside the table. `Required = Yes` prevents blanks, `Default Value` pre-fills common entries (e.g., "India"), `Input Mask` formats phone/PIN patterns, and `Validation Rule` rejects invalid values (e.g., `>=0 And <=100`).',
+        simpleHi: 'Design View में नीचे मिलने वाली Field Properties आपके डेटा की पक्की सुरक्षा करती हैं! `Required = Yes` मतलब यह बॉक्स खाली छोड़कर आगे नहीं बढ़ सकते। `Default Value` से बार-बार आने वाली चीज़ (जैसे शहर `"Jaipur"` या देश `"India"`) अपने आप भरी मिलती है। `Input Mask` फोन नंबर को सही पैटर्न में डलवाता है, और `Validation Rule` (`>=0 And <=100`) गलत अंक घुसते ही रोक देता है।',
+        simpleEn: 'Field Properties at the bottom of Design View work like built-in guardrails for data quality. `Required = Yes` refuses to leave essential blanks. `Default Value` auto-fills frequent answers like `"India"` to save typing. `Input Mask` shapes phone numbers or PINs neatly, and `Validation Rule` (like `>=0 And <=100`) blocks impossible values right at the door.',
       ),
       example: BilingualText(
         hi: 'Validation Rule: `>=18` और Validation Text: `"उम्र कम से कम 18 वर्ष होनी चाहिए"`।',
@@ -110,6 +122,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'Primary Key वह फ़ील्ड (या फ़ील्ड समूह) है जो टेबल के हर रिकॉर्ड को विशिष्ट रूप से (Uniquely) पहचानता है। इसमें कभी भी दोहराव (Duplicate) या खाली (NULL) मान नहीं हो सकता। Foreign Key दूसरी टेबल में मौजूद वह फ़ील्ड है जो पहली टेबल की Primary Key को संदर्भित कर दोनों तालिकाओं को जोड़ती है।',
         en: 'A Primary Key uniquely identifies every record in a table—it can NEVER contain duplicate values or NULL (blank) entries. A Foreign Key is a column in a child table that points to the Primary Key of a parent table to link related records together.',
+        simpleHi: 'कक्षा में एक ही नाम के दो "राहुल" हो सकते हैं, इसलिए नाम से पहचान करना खतरनाक है—लेकिन Roll Number हर छात्र का अलग होता है! यही Primary Key है: न कभी दो बार आ सकती है (No Duplicate), न कभी खाली रह सकती है (No NULL)। अब मान लीजिए Fees वाली दूसरी टेबल को Students टेबल से जोड़ना है—तो हम `Roll_No` को Fees टेबल में भी रखते हैं; वहाँ यही कॉलम Foreign Key कहलाता है जो दोनों तालिकाओं के बीच पुल का काम करता है!',
+        simpleEn: 'Two students in a class can easily share the name "Rahul"—that is why databases rely on a unique Primary Key like `Student_ID` or Roll Number. It can NEVER repeat and can NEVER be blank (NULL). Now, when a second table (say, `Fees`) wants to point back to a specific student, it keeps a matching `Student_ID` column—inside the `Fees` table, that linking column is called a Foreign Key. Think of Primary Key as a person\'s Aadhaar number and Foreign Key as referencing that ID on a form!',
       ),
       keyPoints: [
         BilingualText(hi: 'Composite Key: जब दो या अधिक फ़ील्ड मिलकर (जैसे Student_ID + Course_ID) विशिष्ट पहचान बनाएँ।', en: 'Composite Key: a Primary Key formed by combining two or more fields together.'),
@@ -126,6 +140,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'Database Tools -> Relationships द्वारा तालिकाओं को जोड़ा जाता है। तीन प्रकार की रिलेशनशिप होती हैं: One-to-One (1:1), One-to-Many (1:M — सर्वाधिक प्रचलित, जैसे 1 Course -> अनेक Students), और Many-to-Many (M:N — Junction Table से हल)।',
         en: 'Link tables under Database Tools -> Relationships. Relational design defines three relationship types: One-to-One (1:1), One-to-Many (1:M — the most common, e.g., one Department to many Employees), and Many-to-Many (M:N — resolved using a junction table).',
+        simpleHi: 'अलग-अलग टेबल बनाने का असली फायदा तब मिलता है जब आप उन्हें `Relationships` से जोड़ देते हैं। असली ज़िंदगी में ये तीन रिश्ते होते हैं: 1:1 (जैसे एक व्यक्ति का एक ही पासपोर्ट), 1:M (सबसे आम—जैसे एक कोर्स में कई छात्र पढ़ते हैं), और M:N (जैसे कई छात्र कई विषय पढ़ते हैं, जिसे बीच में एक छोटी तीसरी Junction Table रखकर हल किया जाता है)। Referential Integrity चालू रखने से कोई ऐसे छात्र की फीस दर्ज नहीं हो सकती जो मौजूद ही न हो!',
+        simpleEn: 'Linked tables mirror real-world connections: One-to-One (1:1) like one person having one passport; One-to-Many (1:M)—the everyday favorite—like one Course enrolling many Students; and Many-to-Many (M:N) like students taking multiple courses, which you solve neatly with a small bridge (Junction) table in between. Turn on Referential Integrity so Access blocks accidental orphan records—like recording fees for a student ID that does not exist.',
       ),
       keyPoints: [
         BilingualText(hi: 'Enforce Referential Integrity: यह अनाथ रिकॉर्ड (Orphan Record) बनने से रोकता है—जैसे बिना मौजूद Course_ID के छात्र नहीं जोड़ा जा सकता।', en: 'Enforce Referential Integrity prevents orphan records—e.g., you cannot enroll a student into a non-existent Course_ID.'),
@@ -141,6 +157,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'Normalization एक बड़ी अव्यवस्थित टेबल को साफ, छोटी व संबंधित तालिकाओं में तोड़ने की तकनीक है ताकि दोहराव व Insert/Update/Delete विसंगतियाँ समाप्त हों। DCA स्तर पर तीन बुनियादी रूप महत्वपूर्ण हैं।',
         en: 'Normalization organizes a bulky flat table into clean, linked tables to eliminate redundancy and Insert/Update/Delete anomalies. The first three normal forms establish sound everyday design.',
+        simpleHi: 'Normalization को घर की साफ-सफाई समझिए—एक ही भारी भरकम अलमारी में सारे कपड़े, बर्तन और किताबें ठूँसने की बजाय सबके लिए अलग-अलग साफ़ दराज़ बना देना! अगर सारा डेटा एक ही बड़ी टेबल में होगा, तो पता बदलने पर 100 जगह बदलना पड़ेगा। 1NF हर खाने में एक ही मान रखवाता है, 2NF अधूरी निर्भरता हटाता है, और 3NF बेमतलब के आपसी लिंक हटाकर डेटा को एकदम चुस्त और बिना दोहराव वाला बनाता है।',
+        simpleEn: 'Think of Normalization as decluttering one overcrowded giant table into clean, focused smaller tables. When everything is stuffed into one sheet, changing one phone number forces you to edit fifty rows! 1NF keeps just one value per cell, 2NF separates fields that depend only on part of a composite key, and 3NF removes indirect dependencies—so every fact lives neatly in one true home.',
       ),
       keyPoints: [
         BilingualText(hi: '1NF: हर सेल में एकल परमाणु मान (Atomic Value) हो, कोई दोहराई जाने वाली सूची न हो।', en: '1NF: every cell holds a single atomic value with no repeating groups.'),
@@ -158,6 +176,8 @@ const Chapter dcaCh06 = Chapter(
       content: BilingualText(
         hi: 'Query डेटाबेस से पूछे जाने वाले प्रश्न की तरह है। MS Access के Query Design ग्रिड (QBE) में आप अपनी टेबल से मनचाहे फ़ील्ड चुनकर Criteria लगा सकते हैं, जैसे `City = "Jaipur"` और `Marks >= 60`। हर Access क्वेरी के पीछे मानक SQL भाषा चलती है जिसे SQL View में देखा जा सकता है।',
         en: 'A Query asks a targeted question of your database. In Access\'s Query Design grid (QBE), you select fields, sort order, and criteria such as `City = "Jaipur"` and `Marks >= 60`. Behind the scenes, Access translates every visual query into SQL, viewable in SQL View.',
+        simpleHi: 'Query मतलब डेटाबेस से सीधा सवाल पूछना—जैसे "मुझे सिर्फ Jaipur वाले वो छात्र दिखाओ जिनके नंबर 60 से ऊपर हैं!" MS Access में इसके लिए कोडिंग रटने की ज़रूरत नहीं; Query Design ग्रिड में बस फ़ील्ड चुनकर Criteria बॉक्स में शर्त लिख दीजिए (`City = "Jaipur"` और `Marks >= 60`)। मज़ेदार बात यह है कि पीछे Access खुद इसे असली SQL भाषा में बदल देता है, जिसे आप SQL View दबाकर देख भी सकते हैं!',
+        simpleEn: 'A Query is simply asking your database a sharp question—like "Show me every student from Jaipur scoring 60 or above!" You do not even need to memorize code in Access: drag the columns into the visual Query Design grid, type your criteria (`"Jaipur"`, `>= 60`), and hit Run. Curious about real database code? Switch to SQL View and watch how Access translated your clicks into standard SQL behind the scenes.',
       ),
       codeSnippet: '''SELECT Student_ID, Name, Marks
 FROM Students
@@ -174,6 +194,8 @@ ORDER BY Marks DESC;''',
       content: BilingualText(
         hi: 'MS Access क्वेरी में `Like "A*"` उन सभी नामों को खोजता है जो "A" से शुरू होते हैं (`*` अनेक अक्षर, `?` एकल अक्षर)। सामान्य Select Query के अलावा Action Queries (Make Table, Append, Update और Delete) सीधे डेटा में थोक परिवर्तन करती हैं—इन्हें चलाने से पहले डेटाबेस का बैकअप हमेशा लें।',
         en: 'Using `Like "A*"` matches all entries beginning with "A" (`*` matches any sequence, `?` matches one character). Beyond read-only Select Queries, Action Queries (Make Table, Append, Update, Delete) modify stored data in bulk—always back up before running them.',
+        simpleHi: 'जब पूरा नाम याद न हो तो Wildcards बड़े काम आते हैं! `Like "A*"` लिखते ही "A" से शुरू होने वाले सारे नाम (Amit, Anjali, Arjun) सामने आ जाते हैं—यहाँ `*` कितने भी अक्षरों के लिए और `?` ठीक एक अक्षर के लिए है। और हाँ, सामान्य Select Query तो सिर्फ डेटा दिखाती है, लेकिन Action Queries (Update, Append, Delete, Make Table) एक क्लिक में हज़ारों रिकॉर्ड बदल या उड़ा सकती हैं—इसलिए इन्हें चलाने से पहले बैकअप कॉपी लेना कभी न भूलें!',
+        simpleEn: 'Forget the exact spelling? Wildcards save the day: `Like "A*"` grabs every name starting with "A" (`*` matches any number of characters; `?` matches just one). While everyday Select Queries only look at data, Action Queries (Update, Delete, Append, Make Table) actually change or erase rows in bulk—so always make a quick backup copy before clicking Run!',
       ),
     ),
     NoteSection(
@@ -186,6 +208,8 @@ ORDER BY Marks DESC;''',
       content: BilingualText(
         hi: 'सीधे Datasheet में काम करने से गलती से पुराने रिकॉर्ड कटने का डर रहता है। Form एक समय में एक रिकॉर्ड को सुंदर लेआउट, लेबल, ड्रॉप-डाउन (Combo Box), चेकबॉक्स और कमांड बटन (Add New, Save, Delete, Next) के साथ दिखाता है।',
         en: 'Typing directly into raw datasheets invites accidental overwrites. Forms display one record cleanly using labels, Combo Boxes, check boxes, and navigation/action buttons (Add New, Save, Delete, Print).',
+        simpleHi: 'ऑफिस के हर कर्मचारी को सीधे कच्ची टेबल (Datasheet) दे देना जोखिम भरा होता है—एक गलती और किसी पुराने छात्र का डेटा उड़ सकता है! इसकी जगह आप एक साफ-सुथरा Form बना दीजिए, जो किसी असली ऐप की तरह एक बार में सिर्फ एक रिकॉर्ड दिखाता है—बड़े लेबल, ड्रॉप-डाउन (Combo Box), चेकबॉक्स और Add/Save/Next बटन के साथ। इससे नया कर्मचारी भी बिना गलती किए आराम से डेटा भर सकता है।',
+        simpleEn: 'Letting staff type directly inside a raw datasheet is asking for accidental overwrites! Build a friendly Form instead—it looks like a clean mini-app showing one record at a time, complete with clear labels, drop-down Combo Boxes, check boxes, and clickable `Add New`, `Save`, and `Next` buttons so data entry stays fast and stress-free.',
       ),
       keyPoints: [
         BilingualText(hi: 'Form Wizard कुछ क्लिक में बाउंड (Bound) फॉर्म बना देता है।', en: 'Form Wizard builds a table-bound form in seconds.'),
@@ -202,6 +226,8 @@ ORDER BY Marks DESC;''',
       content: BilingualText(
         hi: 'Report डेटाबेस के अंतिम आउटपुट को पेशेवर व प्रिंट करने योग्य रूप में प्रस्तुत करती है—जैसे फीस रसीद, मार्कशीट, मासिक बिक्री सारांश या छात्र निर्देशिका। यह केवल पढ़ने/प्रिंट करने के लिए होती है; इसमें डेटा एडिट नहीं किया जा सकता। Group & Sort द्वारा कोर्स या विभाग अनुसार उप-योग (`=Sum([Fees])`) और कुल योग आसानी से जुड़ते हैं।',
         en: 'Reports transform table or query data into polished, read-only printable documents such as invoices, marksheets, receipts, or monthly summaries. Grouping and Sorting support subtotals (`=Sum([Fees])`) and grand totals cleanly across pages.',
+        simpleHi: 'सारी मेहनत का चमकदार फाइनल रिज़ल्ट होती है Report! चाहे फीस की रसीद प्रिंट करनी हो, छात्रों की मार्कशीट या मासिक बिक्री रिपोर्ट—Report डेटा को खूबसूरत पन्नों पर सजा देती है। बस यह ध्यान रखिए कि रिपोर्ट केवल पढ़ने और प्रिंट करने के लिए (read-only) होती है, वहाँ से डेटा बदला नहीं जाता। और Group & Sort लगाकर आप हर कोर्स का अलग टोटल (`=Sum([Fees])`) और सबसे नीचे ग्रैंड टोटल कुछ ही सेकंड में निकाल सकते हैं!',
+        simpleEn: 'If Tables are the storeroom, Reports are the polished display window. They turn raw records or query results into crisp, print-ready invoices, receipts, marksheets, and monthly summaries. Remember that Reports are strictly read-only—you present data here, you do not edit it. Using Grouping and Sorting, Access even calculates clean course-wise subtotals (`=Sum([Fees])`) and grand totals automatically.',
       ),
     ),
   ],

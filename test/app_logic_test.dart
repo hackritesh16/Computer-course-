@@ -104,8 +104,10 @@ void main() {
   });
 
   group('Bookmarks, Mistake Tracking, Backup & Diagnostics', () {
-    test('exports and restores full state JSON including topic bookmarks and mistakes', () {
+    test('exports and restores full state JSON including learning style, topic bookmarks and mistakes', () {
       final controller = AppController();
+      expect(controller.learningStyle, LearningStyle.simple);
+      controller.setLearningStyle(LearningStyle.textbook);
       controller.updateProfile(name: 'Ritesh', roll: 'ADCA-99', courseId: 'adca');
       controller.toggleChapterCompleted('basic_1');
       controller.toggleBookmark('dca_4');
@@ -119,6 +121,7 @@ void main() {
       final restored = AppController();
       final err = restored.restoreFromBackupJson(backupJson);
       expect(err, isNull);
+      expect(restored.learningStyle, LearningStyle.textbook);
       expect(restored.studentName, 'Ritesh');
       expect(restored.rollNumber, 'ADCA-99');
       expect(restored.activeCourseId, 'adca');
@@ -128,6 +131,24 @@ void main() {
       expect(restored.isWrongQuestion('basic_1_q1'), isTrue);
       expect(restored.isPracticalCompleted('dca_p1'), isTrue);
       expect(restored.isProjectCompleted('adca_pr2'), isTrue);
+
+      // Legacy backup without learningStyle defaults to simple
+      final legacyErr = restored.restoreFromBackupJson('{"schemaVersion": 2}');
+      expect(legacyErr, isNull);
+      expect(restored.learningStyle, LearningStyle.simple);
+    });
+
+    test('all 36 chapters have dual Simple + Textbook learning style content', () {
+      for (final course in CourseCatalog.courses) {
+        for (final ch in course.chapters) {
+          expect(ch.introduction!.hasSimpleStyle, isTrue,
+              reason: '${ch.id} introduction missing simpleHi/simpleEn');
+          for (final note in ch.notes) {
+            expect(note.content.hasSimpleStyle, isTrue,
+                reason: '${ch.id}/${note.id} content missing simpleHi/simpleEn');
+          }
+        }
+      }
     });
 
     test('offline diagnostics pass all checks', () {

@@ -15,6 +15,8 @@ const Chapter adcaCh08 = Chapter(
   introduction: BilingualText(
     hi: 'डिजिटल मार्केटिंग, प्रकाशन, ब्रांडिंग और UI डिज़ाइन की दुनिया में दृश्य संवाद (Visual Communication) सबसे प्रभावी कौशल है। एडोब फ़ोटोशॉप (Adobe Photoshop) उद्योग का मानक रास्टर इमेज एडिटिंग सॉफ्टवेयर है, जो फ़ोटो रिटचिंग, पोस्टर निर्माण, सोशल मीडिया क्रिएटिव और वेब ग्राफ़िक्स बनाने में प्रयुक्त होता है। एक कुशल डिज़ाइनर केवल टूल्स नहीं सीखता, बल्कि नॉन-डिस्ट्रक्टिव एडिटिंग (Layers, Masks और Adjustment Layers), रंग सिद्धांत (RGB/CMYK), रिज़ॉल्यूशन (PPI/DPI) और पठनीय टाइपोग्राफ़ी के सिद्धांतों में दक्ष होता है। इस अध्याय में आप प्रिंट और डिजिटल दोनों माध्यमों के लिए प्रोफेशनल स्तर की डिज़ाइन तकनीकें सीखेंगे।',
     en: 'Visual communication sits at the center of digital marketing, publishing, branding, and UI design. Adobe Photoshop is the industry-standard raster graphics editor used for photo retouching, compositing, marketing posters, social media creatives, and web mockups. A professional designer goes beyond knowing tool icons: they master non-destructive editing (layers, masks, adjustment layers), color theory (RGB vs CMYK), print/screen resolution (DPI/PPI), and crisp typography. This chapter builds a studio-ready workflow covering both digital screens and commercial print output.',
+    simpleHi: 'कोई भी ब्रांड या सोशल मीडिया पेज हो — लोग पहले पढ़ते नहीं, पहले देखते हैं! Adobe Photoshop सिर्फ़ फ़ोटो सजाने वाला ऐप नहीं, बल्कि असली स्टूडियो वर्कफ़्लो का सबसे ज़रूरी औज़ार है। इस अध्याय में हम बिना रटे सीखेंगे कि प्रोफेशनल डिज़ाइनर कैसे काम करते हैं: Layers और Masks से सुरक्षित (non-destructive) एडिटिंग, RGB बनाम CMYK का असली अंतर, 300 PPI प्रिंट सेटिंग, और साफ़ Typography ताकि आपका हर पोस्टर व क्रिएटिव एजेंसी-लेवल दिखे।',
+    simpleEn: 'Before anyone reads your caption, their eyes judge the visual. Adobe Photoshop is far more than a photo-filter app — it is the industry workhorse for retouching, marketing creatives, and print prep. Here we walk through how studio designers actually work: non-destructive editing with Layers and Masks, picking RGB vs CMYK accurately, dialing in 300 PPI for crisp prints, and clean typography that instantly looks pro.',
   ),
   durationMinutes: 130,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'फ़ोटोशॉप मुख्यतः रास्टर (पिक्सेल-आधारित) इमेज पर काम करता है, जहाँ हर छवि छोटे-छोटे रंगीन वर्गों (Pixels) से बनी होती है। अधिक ज़ूम करने या बड़ा करने पर रास्टर इमेज धुंधली (Pixelated) हो जाती है। दूसरी ओर वेक्टर ग्राफ़िक्स (जैसे Adobe Illustrator या CorelDRAW) गणितीय पथों (Paths/Equations) पर बनते हैं और किसी भी आकार तक बड़ा करने पर भी क्रिस्प रहते हैं।',
         en: 'Photoshop primarily edits raster (bitmap) graphics composed of a fixed grid of colored squares called pixels. Scaling a raster image far beyond its original dimensions causes pixelation and blur. By contrast, vector graphics (built in Adobe Illustrator, CorelDRAW, or SVG) rely on mathematical equations and anchor paths, scaling infinitely from a tiny favicon to a highway billboard with zero quality loss.',
+        simpleHi: 'Raster इमेज को रंगीन छोटे-छोटे टाइल्स (Pixels) से बनी दीवार समझिए — ज़्यादा खींचोगे या ज़ूम करोगे तो टाइल्स दिखने लगेंगी और फ़ोटो फट जाएगी (इसलिए फ़ोटोग्राफ़ी के लिए बेस्ट)। वहीं Vector ग्राफ़िक्स गणित के फ़ॉर्मूले से बने होते हैं — चाहे छोटे आइकन पर लगाओ या 50 फ़ीट के होर्डिंग पर, किनारा हमेशा शीशे जैसा साफ़! इसीलिए कंपनी के लोगो हमेशा Vector (SVG/AI) में बनते हैं।',
+        simpleEn: 'Picture a Raster image as a mosaic made of tiny colored pixel tiles — stretch it too big and those squares turn blurry, which is still great for rich photographs. Vector graphics are drawn with math curves instead, so they stay razor sharp whether shrunk to an app icon or blown up onto a highway billboard. That is why pros always build logos in Vector (SVG/AI).',
       ),
       keyPoints: [
         BilingualText(hi: 'रास्टर: फ़ोटोग्राफ़ी, डिजिटल पेंटिंग और जटिल रंग ग्रेडिएंट हेतु श्रेष्ठ (PSD, JPG, PNG, WebP)।', en: 'Raster: Best for photographs, realistic textures, and retouching (PSD, JPG, PNG, WebP).'),
@@ -44,6 +48,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'फ़ोटोशॉप के कार्यक्षेत्र में बाईं ओर Toolbar, ऊपर Options Bar (सक्रिय टूल की सेटिंग्स), बीच में Canvas, और दाईं ओर Docked Panels (Layers, Properties, Adjustments, Color, Swatches) होते हैं। नया प्रोजेक्ट शुरू करते समय अंतिम माध्यम (Web या Print) के अनुसार Width, Height, Resolution और Color Mode पहले से तय करना अनिवार्य है।',
         en: 'Photoshop\'s interface consists of the left Toolbar, contextual top Options Bar, central Document Canvas, and dockable right Panels (Layers, Properties, Adjustments, History, Swatches). Setting the correct dimensions, resolution, and color mode when creating a new document prevents expensive rework during print or web delivery.',
+        simpleHi: 'पहली बार Photoshop खोलने पर ढेर सारे बटन डरा सकते हैं, पर लेआउट सीधा है: बाएँ तरफ़ टूलबॉक्स, ऊपर उस टूल की सेटिंग्स, बीच में आपका कैनवास, और दाएँ तरफ़ Layers व Colors पैनल। बस एक गोल्डन नियम शुरुआत में ही पकड़ लें — डिज़ाइन शुरू करने से पहले तय कर लें कि काम स्क्रीन (RGB, 72 PPI) के लिए है या प्रिंट (CMYK, 300 PPI) के लिए, वरना बाद में पूरी मेहनत दोहरानी पड़ सकती है!',
+        simpleEn: 'Photoshop looks busy at first glance, yet the layout is super logical: tools on the left, live tool options on top, your canvas in the middle, and Layers/Properties panels on the right. Lock in one habit right from the start — pick screen (RGB, 72 PPI) or print (CMYK, 300 PPI) settings when creating the file so you never face painful rework later.',
       ),
       steps: [
         BilingualText(hi: 'वेब/सोशल पोस्ट के लिए: 1080 × 1080 px (या 1920 × 1080 px), 72 PPI, RGB Color, sRGB प्रोफ़ाइल।', en: 'For Web/Social media: 1080 × 1080 px (or 1920 × 1080 px), 72 PPI, RGB mode, sRGB profile.'),
@@ -61,6 +67,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'लेयर्स फ़ोटोशॉप की आत्मा हैं। इन्हें पारदर्शी शीटों के ढेर की तरह समझें जहाँ पृष्ठभूमि, फ़ोटो, टेक्स्ट और इफ़ेक्ट अलग-अलग रखे जाते हैं। Smart Object लेयर मूल छवि डेटा को सुरक्षित रखती है, जिससे बार-बार आकार बदलने (Resize) या फ़िल्टर लगाने पर गुणवत्ता खराब नहीं होती। Blend Modes (जैसे Multiply, Screen, Overlay) यह तय करते हैं कि ऊपरी लेयर निचली लेयर के पिक्सेल से कैसे मिश्रित होगी।',
         en: 'Layers are the heart of Photoshop — picture a stack of transparent sheets holding backgrounds, cutouts, text, and shadows independently. Converting a layer to a Smart Object preserves original pixel data, allowing lossless repeated scaling and editable Smart Filters. Blend Modes dictate how a layer interacts mathematically with layers underneath.',
+        simpleHi: 'Layers को एक के ऊपर एक रखी ट्रांसपेरेंट प्लास्टिक शीट्स मान लीजिए — एक पर बैकग्राउंड, दूसरी पर फ़ोटो, तीसरी पर टेक्स्ट, तो कोई एक चीज़ बदलने से बाकी कुछ नहीं बिगड़ता। Smart Object आपकी ओरिजिनल फ़ोटो को सुरक्षित लॉक रखता है ताकि बार-बार छोटा-बड़ा करने पर क्वालिटी न गिरे। और Blend Modes जादू करते हैं: Multiply से सफ़ेद गायब होकर परछाई बनती है, Screen से काला गायब होकर लाइट/ग्लो चमकता है!',
+        simpleEn: 'Think of Layers as stacked clear acetate sheets — background on one, photo on another, text on top — so tweaking one never ruins the rest. Smart Objects protect your original image resolution even if you resize it ten times. And Blend Modes are instant compositing magic: Multiply hides white (great for shadows), while Screen hides black (great for light flares and glow).',
       ),
       keyPoints: [
         BilingualText(hi: 'Multiply: सफ़ेद रंग पारदर्शी कर देता है — छाया (Shadows) व स्कैन किए हस्ताक्षर हेतु उत्तम।', en: 'Multiply: Drops out pure white and darkens — ideal for shadows and scanned signatures.'),
@@ -79,6 +87,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'Eraser Tool से पिक्सेल मिटाना "डिस्ट्रक्टिव" एडिटिंग है क्योंकि मिटा हुआ भाग वापस लाना कठिन है। प्रोफेशनल हमेशा Layer Mask का उपयोग करते हैं: मास्क पर काले रंग से पेंट करने पर हिस्सा छुप (Hide) जाता है, सफ़ेद से पेंट करने पर वापस दिख (Reveal) जाता है, और ग्रे से अर्ध-पारदर्शी बनता है। Clipping Mask (Ctrl + Alt + G) किसी ऊपरी इमेज को निचली शेप या टेक्स्ट की सीमा में फिट करता है।',
         en: 'Using the Eraser destroys pixels permanently. Professionals rely on non-destructive Layer Masks using a simple golden rule: "Black conceals, White reveals, Gray blends semi-transparently." A Clipping Mask (Ctrl + Alt + G) confines the visibility of an upper layer strictly inside the pixel boundaries of the base shape or typography layer directly beneath it.',
+        simpleHi: 'बिगिनर Eraser से फ़ोटो मिटा देते हैं, फिर क्लाइंट कहे "थोड़ा हिस्सा वापस लाओ" तो पसीना आ जाता है! प्रोफेशनल्स Layer Mask इस्तेमाल करते हैं — बस एक नियम याद रखिए: काला रंग छुपाता है, सफ़ेद वापस दिखाता है, और ग्रे हल्का ट्रांसपेरेंट करता है। और Clipping Mask (Ctrl + Alt + G) का मज़ा देखिए — किसी फ़ोटो को ठीक अपने टेक्स्ट या सर्कल शेप के अंदर फिट कर देना!',
+        simpleEn: 'Beginners reach for the Eraser, then panic when the client asks to bring part of the photo back. Pros live by Layer Masks with one unforgettable rule: black hides, white reveals, gray blends softly. Want to tuck a photo neatly inside a circle or bold headline? Place it right above the shape and press Ctrl + Alt + G for a Clipping Mask.',
       ),
       keyPoints: [
         BilingualText(hi: 'मास्क पर ब्रश से काम करते समय सुनिश्चित करें कि लेयर थंबनेल नहीं बल्कि मास्क थंबनेल चुना हो।', en: 'Confirm the mask thumbnail (not the image thumbnail) is selected before painting black/white.'),
@@ -95,6 +105,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'सटीक एडिटिंग या बैकग्राउंड हटाने के लिए सही सिलेक्शन टूल चुनना आवश्यक है। Marquee/Lasso सरल ज्यामितीय या फ़्रीहैंड चयन हेतु हैं। Quick Selection और Object Selection AI-आधारित त्वरित चयन देते हैं। बालों या फ़र जैसे जटिल किनारों के लिए Select and Mask का Refine Edge Brush, और कठोर उत्पाद कटआउट (Product Cutout) हेतु Pen Tool (P) सर्वश्रेष्ठ है।',
         en: 'Accurate cutouts start with choosing the right selection tool. Marquee and Lasso cover basic geometric or freehand regions. Quick Selection and Object Selection provide rapid AI-assisted isolation. For soft hair or fur edges, use Select and Mask with the Refine Edge Brush; for crisp commercial product cutouts, the Bezier Pen Tool (P) remains unmatched.',
+        simpleHi: 'सफ़ाई से बैकग्राउंड हटाने का राज़ सही Selection Tool चुनना है: सीधी-सादी शेप के लिए Marquee/Lasso, जल्दी काम के लिए AI वाला Object Selection, उलझे हुए बालों या फ़र के लिए Select and Mask, और ई-कॉमर्स प्रोडक्ट के एकदम तीखे किनारों के लिए Pen Tool (P) का कोई मुकाबला नहीं — भले शुरुआत में थोड़ा अभ्यास लगे!',
+        simpleEn: 'Clean cutouts come down to picking the right tool for the edge: Marquee or Lasso for quick shapes, AI Object Selection for fast drafts, Select and Mask for wispy hair or fur, and the trusty Pen Tool (P) when you need razor-clean commercial product edges worth paying for.',
       ),
       keyPoints: [
         BilingualText(hi: 'Shift जोड़ने, Alt घटाने और Ctrl + D चयन हटाने (Deselect) हेतु।', en: 'Hold Shift to add, Alt to subtract, and press Ctrl + D to deselect.'),
@@ -112,6 +124,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'Image → Adjustments सीधे पिक्सेल बदलता है, जबकि Adjustments Panel से बनाई गई Adjustment Layer अलग लेयर बनकर पूरी फ़ोटो (या Clipped Layer) को सुरक्षित रूप से सुधारती है। आप कभी भी इसकी Opacity घटा सकते हैं या मास्क से केवल चुने क्षेत्र (जैसे केवल आकाश या त्वचा) का रंग ठीक कर सकते हैं।',
         en: 'Direct Image > Adjustments permanently rewrites pixels, whereas Adjustment Layers sit cleanly above your artwork as editable, maskable controls. You can tweak settings months later, dial down Opacity, or paint on the built-in mask to affect only a sky, shirt, or subject without touching the rest of the frame.',
+        simpleHi: 'Image → Adjustments से रंग बदलोगे तो फ़ोटो पर पक्का दाग़ लग जाता है; पर Adjustment Layer ऊपर से एक रंगीन चश्मा पहनाने जैसा है! जब मन करे Opacity कम करो, दो महीने बाद टोन बदलो, या मास्क पर पेंट करके सिर्फ़ आसमान का नीला रंग चमकाओ — असली फ़ोटो नीचे बिल्कुल सुरक्षित रहती है।',
+        simpleEn: 'Menu-based Image > Adjustments permanently bake edits into your pixels. An Adjustment Layer acts like an editable pair of tinted glasses sitting on top: lower its Opacity anytime, revisit the Curves months later, or mask it so only the sky turns richer while skin tones stay natural.',
       ),
       keyPoints: [
         BilingualText(hi: 'Levels (Ctrl + L): Shadows, Midtones और Highlights हिस्टोग्राम नियंत्रित करता है।', en: 'Levels (Ctrl + L): Balances black point, midtones, and white point across the histogram.'),
@@ -130,6 +144,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'दाग-धब्बे हटाने, पुरानी फ़ोटो सुधारने या अवांछित वस्तुएँ गायब करने के लिए फ़ोटोशॉप में शक्तिशाली हीलिंग टूल्स हैं। सबसे सुरक्षित अभ्यास यह है कि हमेशा एक नई खाली लेयर पर "Sample: All Layers" (या Current & Below) सेट करके रिटचिंग करें ताकि मूल फ़ोटो सुरक्षित रहे।',
         en: 'Photoshop offers specialized brushes to remove blemishes, dust, power lines, and distractions. Best practice dictates working on a blank layer above the photo with "Sample: Current & Below" (or All Layers) enabled so retouch strokes stay completely reversible.',
+        simpleHi: 'चेहरे का पिंपल, बिजली का तार या पीछे से गुजरता राहगीर हटाना हो तो Healing टूल्स जादू करते हैं। पर एक स्मार्ट आदत हमेशा अपनाइए: ऊपर एक खाली नई लेयर बनाइए और "Sample: Current & Below" चुनकर रिटचिंग कीजिए — इससे अगर कोई ब्रश स्ट्रोक अजीब दिखे तो ओरिजिनल फ़ोटो को छुए बिना तुरंत मिटा या हल्का किया जा सकता है।',
+        simpleEn: 'Removing blemishes, dust specks, or stray power lines feels like magic with Healing tools. Just build one pro habit first: retouch on a blank layer above your photo with "Sample: Current & Below" switched on so every fix stays 100% reversible.',
       ),
       keyPoints: [
         BilingualText(hi: 'Spot Healing Brush (J): एक क्लिक में आसपास की त्वचा/टेक्सचर से स्वतः धब्बा भरता है।', en: 'Spot Healing Brush (J): Automatically samples surrounding pixels to erase spots in one dab.'),
@@ -148,6 +164,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'पोस्टर या बैनर में टाइपोग्राफ़ी केवल शब्द नहीं, बल्कि दृश्य संरचना का प्रमुख स्तंभ है। दर्शक पहले मुख्य शीर्षक (Headline), फिर उप-शीर्षक (Subheading) और अंत में मुख्य विवरण (Body) पढ़ता है। एक डिज़ाइन में सामान्यतः 2 से अधिक फ़ॉन्ट परिवार उपयोग नहीं करने चाहिए (जैसे एक Bold Sans-Serif शीर्षक के लिए और एक साफ़ Regular फ़ॉन्ट बॉडी हेतु)।',
         en: 'Typography shapes how quickly viewers scan your layout. Establish clear visual hierarchy using size, weight, and contrast: headline first, subheading second, call-to-action third, and supporting details last. Restrict most layouts to a maximum of two complementary font families to preserve brand polish.',
+        simpleHi: 'डिज़ाइन में सब कुछ बड़ा और बोल्ड कर दोगे तो कुछ भी ख़ास नहीं दिखेगा! दर्शक की नज़र एक सीढ़ी की तरह चलती है: सबसे पहले बड़ा Headline, फिर Subheading, फिर छोटा सा विवरण। एक पोस्टर में दो से ज़्यादा फ़ॉन्ट परिवार मिक्स मत करो — वरना वह शादी के पुराने कार्ड जैसा बिखरा लगेगा।',
+        simpleEn: 'If everything on your poster screams in huge bold text, nothing stands out. Typography guides the eye like a staircase: punchy Headline first, clear Subheading second, easy-to-read body details last. Stick to at most two complementary fonts so the design feels intentional instead of cluttered.',
       ),
       keyPoints: [
         BilingualText(hi: 'Leading (लाइन ऊँचाई): पंक्तियों के बीच साँस लेने योग्य स्थान (सामान्यतः फ़ॉन्ट साइज़ का 1.2×–1.5×)।', en: 'Leading: Vertical space between text lines (typically 1.2× to 1.5× font size).'),
@@ -165,6 +183,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर स्क्रीन, मोबाइल और टीवी प्रकाश उत्सर्जित करते हैं, इसलिए वहाँ Additive रंग मॉडल RGB (Red, Green, Blue) उपयोग होता है। कागज़ प्रकाश परावर्तित करता है, इसलिए ऑफ़सेट व डिजिटल प्रिंटिंग में Subtractive मॉडल CMYK (Cyan, Magenta, Yellow, Key/Black) प्रयुक्त होता है। RGB में अत्यंत चमकदार नियॉन रंग CMYK प्रिंट में थोड़े फीके दिख सकते हैं (Out of Gamut)।',
         en: 'Screens emit light using the additive RGB (Red, Green, Blue) model, combining all channels to produce white. Paper absorbs ink using the subtractive CMYK (Cyan, Magenta, Yellow, Key/Black) model. Because RGB holds a wider gamut, vibrant electric blues or neon greens often look duller once converted to CMYK ink.',
+        simpleHi: 'क्या कभी ऐसा हुआ है कि मोबाइल पर चमकता नीला बैनर प्रिंट होकर हल्का फीका निकला? वह RGB बनाम CMYK का चक्कर है! स्क्रीन लाइट फेंकती है (RGB), इसलिए वहाँ रंग खूब चमकते हैं; कागज़ स्याही सोखता है (CMYK), इसलिए नियॉन रंग वहाँ पूरी चमक नहीं दे पाते। प्रिंट भेजने से पहले Ctrl + Y (Proof Colors) दबाकर एक बार सच में देख लें कि प्रिंट कैसा दिखेगा!',
+        simpleEn: 'Ever wonder why an electric-blue banner looked gorgeous on your laptop yet came off the printer dull and flat? That is RGB vs CMYK! Screens emit bright light (RGB), whereas paper absorbs ink (CMYK), which simply cannot reproduce neon highlights. Hit Ctrl + Y (Proof Colors) before exporting to catch color shifts before paying for prints.',
       ),
       keyPoints: [
         BilingualText(hi: 'डिजिटल डिज़ाइन (Web/App) हमेशा sRGB प्रोफ़ाइल में एक्सपोर्ट करें ताकि हर ब्राउज़र में रंग समान दिखें।', en: 'Export web and social graphics in sRGB so hues display consistently across phones and browsers.'),
@@ -181,6 +201,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'PPI (Pixels Per Inch) डिजिटल इमेज या स्क्रीन में प्रति इंच पिक्सेल घनत्व बताता है, जबकि DPI (Dots Per Inch) प्रिंटर द्वारा कागज़ पर डाली जाने वाली स्याही की बूँदों का घनत्व दर्शाता है। 72 PPI पर बनी छोटी वेबसाइट इमेज को सीधे फ़्लायर में प्रिंट करने पर वह धुंधली आएगी। प्रोफेशनल प्रिंट हेतु 300 PPI मानक है।',
         en: 'PPI (Pixels Per Inch) describes digital image pixel density, whereas DPI (Dots Per Inch) measures physical ink droplets laid down by a printer. Printing a tiny 72 PPI web thumbnail at poster size produces blurry artifacts. Commercial print pieces require 300 PPI at final physical dimensions (large outdoor flex banners viewed from afar may use 72–150 PPI at full scale).',
+        simpleHi: 'आसान शब्दों में: PPI स्क्रीन और इमेज फ़ाइल के पिक्सेल गिनता है, और DPI प्रिंटर की स्याही वाली बूँदें। WhatsApp या वेबसाइट की 72 PPI वाली छोटी फ़ोटो अगर पैम्फ़लेट पर प्रिंट कर दोगे तो धुंधली दिखेगी — कागज़ की प्रिंटिंग के लिए 300 PPI ही स्टैंडर्ड है। साथ में 3mm का Bleed ज़रूर छोड़ें ताकि कटिंग मशीन से किनारे पर सफ़ेद पट्टी न रह जाए!',
+        simpleEn: 'Quick distinction: PPI counts pixels inside your digital image file, while DPI counts physical ink dots sprayed by the printer. Send a tiny 72 PPI web photo to a flyer press and it prints fuzzy — always build commercial print work at 300 PPI at real dimensions, and add a 3mm Bleed so trimming blades never leave awkward white edges.',
       ),
       keyPoints: [
         BilingualText(hi: 'Bleed (ब्लीड): कटिंग किनारे के बाहर 3mm अतिरिक्त डिज़ाइन ताकि सफेद बॉर्डर न दिखे।', en: 'Bleed extends background art 3mm (0.125 in) past trim marks so paper cuts never leave white slivers.'),
@@ -197,6 +219,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'अच्छा डिज़ाइन भीड़भाड़ से नहीं बल्कि संतुलित रचना से निखरता है। Contrast मुख्य संदेश को उभारता है, Alignment तत्वों को एक अदृश्य रेखा से जोड़ता है, Proximity संबंधित सूचनाओं को पास रखती है, Repetition ब्रांड पहचान बनाती है, और White Space (खाली स्थान) आँखों को विश्राम देता है।',
         en: 'Great layouts communicate effortlessly through five universal principles: Contrast elevates the focal message, Alignment ties elements onto an invisible grid, Proximity groups related details, Repetition enforces brand consistency, and White Space (negative space) lets the eye breathe and highlights priorities.',
+        simpleHi: 'ज़्यादातर शुरुआती लोग खाली जगह देखकर डर जाते हैं और हर कोना भरने लगते हैं — पर असली लक्ज़री डिज़ाइन में खाली जगह (White Space) सबसे ताकतवर होती है! बस ये 5 चेक लगाइए: मुख्य बात अलग दिखे (Contrast), सब एक सीधी लाइन में हो (Alignment), जुड़ी चीज़ें पास हों (Proximity), स्टाइल एक जैसा रहे (Repetition), और डिज़ाइन को साँस लेने दो (White Space)।',
+        simpleEn: 'New designers often panic at empty canvas and cram every corner full — yet generous White Space is what makes great brands feel premium. Run this 5-point gut check on every layout: main message pops (Contrast), elements snap to invisible lines (Alignment), related info sits together (Proximity), style stays cohesive (Repetition), and the eye gets room to breathe (White Space).',
       ),
       keyPoints: [
         BilingualText(hi: 'Rule of Thirds: कैनवास को 3×3 ग्रिड में बाँटकर मुख्य विषय को इंटरसेक्शन बिंदु पर रखें।', en: 'Rule of Thirds places key focal subjects near 3×3 grid intersections for dynamic composition.'),
@@ -213,6 +237,8 @@ const Chapter adcaCh08 = Chapter(
       content: BilingualText(
         hi: 'काम हमेशा एडिट करने योग्य PSD (या TIFF) मास्टर फ़ाइल में सहेजें ताकि सभी लेयर्स, मास्क और फ़ॉन्ट सुरक्षित रहें। ग्राहक या इंटरनेट को भेजते समय उपयुक्त एक्सपोर्ट फ़ॉर्मैट चुनें: पारदर्शी लोगो के लिए PNG, फ़ोटोग्राफ़ी के लिए JPEG, तेज़ वेबसाइट के लिए WebP, और कमर्शियल प्रेस के लिए Print-Ready PDF।',
         en: 'Always archive an editable master PSD containing organized layers, masks, and live text. Export delivery copies strictly according to destination: JPEG for compressed photographs, PNG-24 for crisp graphics needing transparency, WebP for modern lightweight websites, and press-ready PDF (with crop marks & bleed) for commercial printing.',
+        simpleHi: 'अपने लिए हमेशा PSD मास्टर फ़ाइल सहेजकर रखें (सारी लेयर्स नाम के साथ साफ-सुथरी), वरना कल क्लाइंट एक शब्द बदलने को कहेगा तो फिर से बनाना पड़ेगा! और भेजते वक्त सही एक्सपोर्ट चुनें: पारदर्शी बैकग्राउंड के लिए PNG, सामान्य फ़ोटो के लिए JPEG, वेबसाइट तेज़ चलाने के लिए WebP, और प्रिंटिंग प्रेस के लिए Print-Ready PDF।',
+        simpleEn: 'Always keep your organized, editable PSD master on your drive so a last-minute typo fix takes five seconds instead of an hour. For delivery, match the format to the job: PNG for transparency, JPEG for photos, WebP for snappy websites, and press-ready PDF (with bleed and embedded fonts) for the print shop.',
       ),
       keyPoints: [
         BilingualText(hi: 'File → Export → Export As... में आकार, गुणवत्ता और sRGB कन्वर्ज़न एक साथ सेट करें।', en: 'Use File > Export > Export As... to tune resolution, compression quality, and sRGB conversion.'),

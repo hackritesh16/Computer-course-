@@ -15,6 +15,8 @@ const Chapter adcaCh05 = Chapter(
   introduction: BilingualText(
     hi: 'जहां HTML5 किसी वेबसाइट की संरचना और अर्थ तय करता है, वहीं CSS3 (Cascading Style Sheets) उसे आकर्षक दृश्य रूप, रंग-संयोजन, टाइपोग्राफी, सटीक लेआउट और जीवंत एनीमेशन प्रदान करता है। आधुनिक वेब पर उपयोगकर्ता मोबाइल, टैबलेट और वाइडस्क्रीन डेस्कटॉप पर साइट खोलते हैं—इसलिए स्थिर लेआउट अब अप्रासंगिक हो चुके हैं। इस अध्याय में हम CSS के मूलभूत कैस्केड व स्पेसिफिसिटी नियमों, बॉक्स मॉडल, कस्टम वेरिएबल्स, एक-आयामी Flexbox, द्वि-आयामी CSS Grid, पोजिशनिंग, स्मूद ट्रांजिशन और मोबाइल-फर्स्ट मीडिया क्वेरी का गहन व्यावहारिक अध्ययन करेंगे।',
     en: 'While HTML5 establishes structure and meaning, CSS3 (Cascading Style Sheets) brings visual identity, color systems, typography, responsive layouts, and fluid motion to the web. Because modern users browse on phones, tablets, laptops, and ultra-wide monitors, rigid fixed-width designs are obsolete. In this chapter, you will master cascade and specificity rules, the box model, CSS custom properties, one-dimensional Flexbox, two-dimensional CSS Grid, positioning contexts, transitions, and mobile-first media queries.',
+    simpleHi: 'अगर HTML5 किसी घर की ईंट और दीवारें हैं, तो CSS3 उसका पेंट, इंटीरियर और स्मार्ट लेआउट है! आज कोई भी सिर्फ लैपटॉप पर साइट नहीं देखता—फोन, टैबलेट और बड़े मॉनिटर सब पर साइट एकदम फिट दिखनी चाहिए। इस अध्याय में हम CSS को रटेंगे नहीं, बल्कि असली अंदाज़ में सीखेंगे: Specificity से कन्फ्लिक्ट सुलझाना, Box Model, थीम के लिए वेरिएबल्स, 1D Flexbox, 2D CSS Grid, स्मूद एनीमेशन और Mobile-First रिस्पॉन्सिव डिज़ाइन।',
+    simpleEn: 'If HTML5 is the skeleton of a house, CSS3 is the interior design, lighting, and layout that makes it shine on every screen—from small phones to wide monitors. In this chapter, we\'ll make CSS click effortlessly: cascade and specificity, the Box Model, reusable theme variables, 1D Flexbox, 2D CSS Grid, smooth GPU-friendly motion, and mobile-first responsive design.',
   ),
   durationMinutes: 135,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'CSS नियम एक सिलेक्टर और कर्ली ब्रैकेट `{}` में लिखे प्रॉपर्टी-वैल्यू जोड़ों से बनता है। स्टाइल तीन प्रकार से जोड़ी जाती हैं: 1) Inline (`style="..."`), 2) Internal (`<head>` के भीतर `<style>`), और 3) External (`<link rel="stylesheet" href="styles.css">`)। बड़ी वेबसाइटों में हमेशा External CSS का उपयोग करना सर्वोत्तम अभ्यास है क्योंकि एक ही फाइल अनेक पृष्ठों को कैशिंग के साथ नियंत्रित करती है।',
         en: 'A CSS rule pairs a selector with property-value declarations inside braces `{}`. Styles can be applied inline (`style="..."`), internally (`<style>` inside `<head>`), or externally (`<link rel="stylesheet" href="styles.css">`). External stylesheets are the industry standard for maintainability, separation of concerns, and browser caching.',
+        simpleHi: 'CSS लिखने के तीन रास्ते हैं—Inline, Internal और External। लेकिन असली प्रोजेक्ट में हमेशा External `.css` फाइल ही यूज़ करो! फायदा साफ है: एक ही `styles.css` बदलकर आप 50 पेजों का डिज़ाइन एक सेकंड में अपडेट कर सकते हो, और ब्राउज़र उसे कैश भी कर लेता है जिससे साइट और तेज़ खुलती है।',
+        simpleEn: 'You can attach CSS inline, internally, or externally—and in real projects, external `.css` files win every time. One stylesheet controls dozens of pages, keeps your HTML clean, and gets cached by the browser for faster repeat loads.',
       ),
       codeSnippet:
           '/* External styles.css */\n.card {\n  background-color: #ffffff;\n  border-radius: 12px;\n  padding: 1.5rem;\n}',
@@ -42,6 +46,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'जब एक ही तत्व पर कई CSS नियम टकराते हैं, तो ब्राउज़र **स्पेसिफिसिटी (Specificity)** के वजन से विजेता चुनता है: `Inline Style (1,0,0,0) > ID #nav (0,1,0,0) > Class/Pseudo-class/Attribute (0,0,1,0) > Element/Pseudo-element (0,0,0,1)`। समान स्पेसिफिसिटी होने पर नीचे लिखा नियम जीतता है। `!important` का अत्यधिक उपयोग कोड मेंटेनेंस बिगाड़ देता है, अतः इससे बचें।',
         en: 'When competing CSS rules target the same element, browsers resolve conflicts via **Specificity**: `Inline (1,0,0,0) > ID (0,1,0,0) > Class/Attribute/Pseudo-class (0,0,1,0) > Element/Pseudo-element (0,0,0,1)`. Ties go to the rule declared later in the stylesheet. Avoid overusing `!important`, as it breaks natural cascade predictability.',
+        simpleHi: 'कभी हुआ है कि आपने CSS लिखा पर कलर बदला ही नहीं? असली वजह अक्सर **Specificity** की जंग होती है! बस ताकत का क्रम याद रखो: `Inline > ID (#nav) > Class (.btn) > Tag (p)`। अगर दोनों की ताकत बराबर हो, तो जो लाइन नीचे लिखी है वही जीतती है। और हाँ, `!important` को इमरजेंसी ब्रेक समझो—हर जगह लगाओगे तो बाद में खुद फंस जाओगे।',
+        simpleEn: 'Ever wonder why your CSS rule refused to apply? That\'s a **Specificity** showdown. Just remember the pecking order: `Inline > ID (#nav) > Class (.btn) > Element (p)`. If two rules tie, whichever appears lower in the file wins. Treat `!important` like a last-resort emergency brake—overusing it turns debugging into a nightmare.',
       ),
       keyPoints: [
         BilingualText(hi: 'डिसेंडेंट कॉम्बिनेटर (`nav a`), चाइल्ड (`ul > li`), और एडजसेंट सिब्लिंग (`h2 + p`)।', en: 'Combinators: descendant (`nav a`), direct child (`ul > li`), and adjacent sibling (`h2 + p`).'),
@@ -58,6 +64,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'वेब पेज का हर HTML तत्व एक आयताकार बॉक्स है जिसके चार हिस्से होते हैं (अंदर से बाहर): **Content**, **Padding** (आंतरिक खाली स्थान), **Border** (सीमा रेखा), और **Margin** (बाहरी दूरी)। डिफॉल्ट `content-box` में पैडिंग व बॉर्डर चौड़ाई बढ़ा देते हैं जिससे लेआउट बिगड़ सकता है। इसलिए आधुनिक CSS की शुरुआत सार्वभौमिक `box-sizing: border-box;` से की जाती है।',
         en: 'Every element renders as a rectangular box composed of four concentric layers: **Content**, **Padding**, **Border**, and **Margin**. Under the default `content-box`, padding and borders add on top of declared `width`. Modern stylesheets universally apply `box-sizing: border-box;` so declared widths include padding and borders predictably.',
+        simpleHi: 'हर HTML चीज़—चाहे हेडिंग हो या बटन—एक गिफ्ट बॉक्स की तरह है: अंदर असली **Content**, उसके चारों ओर कुशन जैसा **Padding**, फिर बाहर की **Border**, और दूसरे बॉक्स से दूरी बनाने वाला **Margin**। हर प्रो डेवलपर CSS फाइल के टॉप पर `box-sizing: border-box;` लिखता है, ताकि पैडिंग जोड़ने पर बॉक्स का साइज़ अचानक बढ़कर लेआउट न तोड़े।',
+        simpleEn: 'Picture every HTML element as a framed photo: the picture is **Content**, the inner mat is **Padding**, the frame is **Border**, and the wall gap to the next frame is **Margin**. Start every stylesheet with `box-sizing: border-box;`—it keeps declared widths honest when you add padding or borders.',
       ),
       codeSnippet:
           '*, *::before, *::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}',
@@ -75,6 +83,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'CSS3 में रंग Hex (`#2563eb`), RGB/RGBA (`rgba(0,0,0,0.5)`), और HSL (`hsl(217, 91%, 60%)`) में लिखे जा सकते हैं। थीम और डार्क मोड को सरल बनाने हेतु `:root` में **CSS वेरिएबल्स** (Custom Properties) परिभाषित किए जाते हैं और `var(--primary)` से उपयोग होते हैं। इससे पूरे ब्रांड का रंग एक ही लाइन बदलकर अपडेट किया जा सकता है।',
         en: 'Colors can be authored in Hex (`#2563eb`), RGB/RGBA, or HSL. Define design tokens inside `:root` as CSS Custom Properties (e.g., `--color-primary`) and consume them with `var(--color-primary)`. Custom properties make dark-mode theming effortless by overriding token values under a class or media query.',
+        simpleHi: 'मान लीजिए आपने 40 जगह ब्रांड का नीला रंग `#2563eb` लिख दिया और क्लाइंट बोले—"इसे हरा कर दो!" तब **CSS Variables** जान बचाते हैं। `:root` में एक बार `--primary: #2563eb;` सेट करो और हर जगह `var(--primary)` लगाओ। फिर एक ही लाइन बदलते ही पूरी वेबसाइट का रंग (या डार्क मोड!) पलक झपकते बदल जाएगा।',
+        simpleEn: 'Hard-coding `#2563eb` in 40 places is painful the day a client asks for green. Put design tokens in `:root` as CSS Custom Properties like `--primary: #2563eb;`, and reuse `var(--primary)` everywhere. One edit flips your whole brand theme—or switches effortlessly into dark mode.',
       ),
       codeSnippet:
           ':root {\n  --primary: #2563eb;\n  --surface: #f8fafc;\n  --text: #0f172a;\n}\n.btn { background: var(--primary); color: #fff; }',
@@ -89,6 +99,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'निश्चित `px` के बजाय सापेक्ष यूनिट `rem` (रूट `html` फॉन्ट आकार पर आधारित) एक्सेसिबिलिटी और स्केलिंग के लिए श्रेष्ठ है। `em` अपने पैरेंट के फॉन्ट आकार से गुणा होता है, जबकि `vw`/`vh` व्यूपोर्ट चौड़ाई/ऊंचाई के प्रतिशत होते हैं। आधुनिक CSS में `clamp(1.2rem, 3vw, 2.5rem)` बिना मीडिया क्वेरी के फ्लूइड हेडिंग बनाता है।',
         en: 'Relative units adapt far better than fixed pixels. `rem` scales relative to the root `<html>` font size (respecting user browser zoom), `em` scales against the parent element, and `vw`/`vh` track viewport percentage. Fluid typography with `clamp(min, preferred, max)` eliminates abrupt breakpoint jumps.',
+        simpleHi: 'फॉन्ट के लिए फिक्स `px` के बजाय `rem` इस्तेमाल करो—यह यूज़र की ब्राउज़र सेटिंग के हिसाब से खुद एडजस्ट होता है। `em` अपने पैरेंट के हिसाब से चलता है, और `vw`/`vh` स्क्रीन के साइज़ से। और एक मॉडर्न जादू देखो: `clamp(1.2rem, 3vw, 2.5rem)` लिख दो—आपकी हेडिंग मोबाइल से डेस्कटॉप तक बिल्कुल मक्खन जैसी बड़ी-छोटी होगी!',
+        simpleEn: 'Skip rigid `px` for typography and lean on `rem`, which gracefully honors a user\'s browser zoom. `em` scales with its parent, while `vw`/`vh` track screen size. Want headings that glide smoothly from phone to desktop without extra breakpoints? One line of `clamp(1.2rem, 3vw, 2.5rem)` handles it.',
       ),
       keyPoints: [
         BilingualText(hi: 'मुख्य पाठ के लिए `line-height: 1.5` से `1.7` और `max-width: 65ch` पढ़ने में सबसे आरामदायक है।', en: 'Ideal body readability: `line-height: 1.5–1.7` and line length near `60–70ch`.'),
@@ -104,6 +116,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Flexbox एक पंक्ति (Row) या एक स्तंभ (Column)—अर्थात् **एक-आयामी (1D)** लेआउट—के लिए सर्वश्रेष्ठ है, जैसे नेविगेशन बार, टूलबार, या बटन समूह। `display: flex;` लगाने पर दो अक्ष बनते हैं: **Main Axis** (`flex-direction` की दिशा, जिसे `justify-content` नियंत्रित करता है) और **Cross Axis** (लंबवत दिशा, जिसे `align-items` नियंत्रित करता है)।',
         en: 'Flexbox excels at **one-dimensional (1D)** layouts—aligning items along a single row or column (navbars, toolbars, card action bars). Declaring `display: flex;` establishes a **Main Axis** controlled by `justify-content` and a perpendicular **Cross Axis** controlled by `align-items`.',
+        simpleHi: 'जब चीज़ें एक सीधी लाइन में सजाने की बात हो—चाहे एक Row (जैसे नेविगेशन बार) या एक Column—तो **Flexbox** से आसान कुछ नहीं! बस दो अक्ष याद रखो: `justify-content` मुख्य लाइन (Main Axis) पर चीज़ें बांटता है, और `align-items` उसके आर-पार (Cross Axis) सेंटर में लाता है। दोनों को `center` कर दो—कोई भी बॉक्स सेकंडों में एकदम बीचों-बीच!',
+        simpleEn: 'Need items lined up neatly in a single row *or* a single column—like a navbar or button group? Reach for **Flexbox** (1D layout). Two properties do 90% of the work: `justify-content` spaces items along the main axis, and `align-items` aligns them across it. Set both to `center` to perfectly center anything in seconds.',
       ),
       codeSnippet:
           '.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n  flex-wrap: wrap;\n}',
@@ -122,6 +136,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'जहां पंक्तियाँ और स्तंभ दोनों एक साथ नियंत्रित करने हों (जैसे पूरा पेज ढांचा, डैशबोर्ड या प्रोडक्ट गैलरी), वहां **CSS Grid** अद्वितीय है। `fr` (Fraction) यूनिट बचे स्थान को अनुपात में बांटती है। `repeat(auto-fit, minmax(240px, 1fr))` जैसी एक ही पंक्ति बिना किसी मीडिया क्वेरी के पूर्णतः रिस्पॉन्सिव कार्ड ग्रिड बना देती है।',
         en: 'Whenever layouts require simultaneous control over both rows and columns (full page shells, dashboards, product catalogs), **CSS Grid** is ideal. The fractional `fr` unit allocates leftover space proportionally, and `repeat(auto-fit, minmax(240px, 1fr))` creates an automatically responsive card grid without a single media query.',
+        simpleHi: 'जहाँ Rows और Columns दोनों एक साथ संभालने हों—जैसे डैशबोर्ड या शॉपिंग कार्ड गैलरी—वहाँ **CSS Grid** (2D लेआउट) बॉस है! और इसकी सबसे फेमस एक-लाइन ट्रिक ज़रूर याद रखो: `repeat(auto-fit, minmax(240px, 1fr))`। बस इतनी सी लाइन लिख दो—बड़ी स्क्रीन पर 4 कार्ड, टैबलेट पर 2, और फोन पर 1 कार्ड अपने आप सेट हो जाएगा, बिना एक भी Media Query के!',
+        simpleEn: 'When you need rows *and* columns working together—dashboards, full page shells, card galleries—**CSS Grid** (2D) is unstoppable. Memorize this one-line gem: `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))`. It automatically shifts from 4 columns on desktop to 2 on tablet and 1 on phone without writing a single media query.',
       ),
       codeSnippet:
           '.grid-gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.25rem;\n}',
@@ -139,6 +155,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'CSS पांच पोजिशन मोड देता है: `static` (डिफॉल्ट सामान्य प्रवाह), `relative` (मूल स्थान से समायोजन और `absolute` चाइल्ड का एंकर), `absolute` (निकटतम पोजीशन्ड पैरेंट के सापेक्ष), `fixed` (व्यूपोर्ट पर स्थिर—जैसे फ्लोटिंग बटन), और `sticky` (स्क्रॉल पर शीर्ष पर चिपकने वाला हेडर)। ओवरलैप होने वाले तत्वों की परत `z-index` से तय होती है।',
         en: 'CSS provides five positioning modes: `static` (normal flow), `relative` (offset from self and containing block for absolute children), `absolute` (positioned against nearest positioned ancestor), `fixed` (locked to viewport), and `sticky` (hybrid scrolling header). Overlapping layers stack via `z-index`.',
+        simpleHi: 'आसान शब्दों में: `static` नॉर्मल बहाव है; `relative` अपनी जगह से थोड़ा खिसकता है और अंदर वाले `absolute` बच्चे के लिए खूंटा बनता है; `absolute` अपने नज़दीकी पोजीशन्ड पैरेंट से नापकर कहीं भी बैठ जाता है (जैसे कार्ड पर "Sale" बैज); `fixed` पूरी स्क्रीन पर चिपका रहता है (जैसे Chat बटन); और `sticky` स्क्रॉल करते ही ऊपर आकर रुक जाता है। परतें ऊपर-नीचे करनी हों तो `z-index` बढ़ाओ।',
+        simpleEn: 'Quick cheat sheet: `static` goes with the flow; `relative` shifts slightly and anchors `absolute` children inside it; `absolute` floats precisely inside that anchor (great for "NEW" badges); `fixed` pins to the screen (like a WhatsApp button); and `sticky` scrolls along until it hits the top, then sticks. Control overlapping layers with `z-index`.',
       ),
       keyPoints: [
         BilingualText(hi: '`z-index` केवल पोजीशन्ड तत्वों (`static` को छोड़कर) या Flex/Grid आइटम्स पर काम करता है।', en: '`z-index` only applies to positioned elements (non-`static`) or Flex/Grid items.'),
@@ -154,6 +172,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'हल्के माइक्रो-इंटरैक्शन (जैसे होवर पर बटन ऊपर उठना) `transition` और `transform` से स्मूद बनते हैं। सर्वोत्तम 60fps प्रदर्शन के लिए केवल `transform` और `opacity` को एनीमेट करें क्योंकि ये ब्राउज़र GPU द्वारा प्रोसेस होते हैं और बार-बार लेआउट रिकलकुलेशन नहीं करते।',
         en: 'Polished micro-interactions rely on `transition` and `transform` (`translate`, `scale`, `rotate`). For silky 60fps motion, animate strictly GPU-composited properties—`transform` and `opacity`—avoiding expensive layout properties like `width` or `top`.',
+        simpleHi: 'हल्का-सा स्मूद होवर इफेक्ट वेबसाइट को प्रीमियम फील देता है! बस एक परफॉर्मेंस सीक्रेट गांठ बांध लो: एनीमेशन हमेशा `transform` और `opacity` पर ही लगाओ। ये दोनों सीधे GPU पर चलते हैं जिससे 60fps मक्खन जैसा अनुभव मिलता है—जबकि `width` या `top` एनीमेट करने से फोन अटकने लगता है।',
+        simpleEn: 'Subtle hover lifts and fades make an interface feel alive and expensive. Remember this 60fps secret: animate *only* `transform` and `opacity`, because the GPU composites them smoothly. Animating `width`, `height`, or `top` forces expensive layout recalculations that feel sluggish on mobile.',
       ),
       codeSnippet:
           '.card {\n  transition: transform 220ms ease, opacity 220ms ease;\n}\n.card:hover {\n  transform: translateY(-4px);\n}',
@@ -168,6 +188,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: '**मोबाइल-फर्स्ट डिजाइन** में बेस CSS सबसे पहले छोटे मोबाइल स्क्रीन (320px+) के लिए सरल सिंगल-कॉलम लेआउट में लिखा जाता है। फिर बड़ी स्क्रीन के लिए `@media (min-width: ...)` द्वारा अतिरिक्त कॉलम व स्पेसिंग जोड़ी जाती है। यह दृष्टिकोण मोबाइल पर कम CSS ओवरराइड और तेज़ लोडिंग सुनिश्चित करता है।',
         en: 'In **Mobile-First design**, default base styles target small phones (single column, readable touch targets), then progressive enhancements layer upward using `@media (min-width: ...)`. This minimizes style overrides on mobile devices and keeps payloads lean.',
+        simpleHi: 'क्योंकि ज़्यादातर यूज़र पहले मोबाइल पर ही वेबसाइट खोलते हैं, इसलिए असली स्मार्ट तरीका है **Mobile-First**। पहले सबसे छोटी स्क्रीन (1 कॉलम) के लिए सिंपल बेस CSS लिखो। फिर जैसे-जैसे स्क्रीन बड़ी हो, `@media (min-width: 768px)` व `1024px` से धीरे-धीरे 2 और 3 कॉलम जोड़ते जाओ। कोड हल्का, साफ और सुपरफास्ट रहता है!',
+        simpleEn: 'Most web traffic starts on a phone, so **Mobile-First** is just common sense. Write clean single-column base styles for small screens first, then layer extra columns upward with `@media (min-width: 768px)` and `1024px`. Less code fighting itself, faster mobile loads.',
       ),
       codeSnippet:
           '.cols { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n@media (min-width: 768px) { .cols { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 1024px) { .cols { grid-template-columns: repeat(3, 1fr); } }',
@@ -182,6 +204,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'छोटी स्क्रीन पर छवि ओवरफ्लो न हो, इसके लिए बेस नियम `img { max-width: 100%; height: auto; display: block; }` अनिवार्य है। निश्चित कार्ड थंबनेल में चित्र को बिना खींचे/चपटे किए फिट करने के लिए `object-fit: cover;` और `aspect-ratio: 16 / 9;` अद्भुत परिणाम देते हैं।',
         en: 'Prevent overflowing images with the baseline rule `img { max-width: 100%; height: auto; display: block; }`. Combine `aspect-ratio: 16 / 9;` with `object-fit: cover;` to crop thumbnails uniformly without distortion.',
+        simpleHi: 'मोबाइल पर कोई फोटो स्क्रीन से बाहर न निकले, इसके लिए हर प्रोजेक्ट में `img { max-width: 100%; height: auto; display: block; }` डाल ही दो। और अगर अलग-अलग साइज़ की फोटोज़ को कार्ड्स में बिल्कुल बराबर दिखाना हो बिना चेहरे पिचकाए, तो `aspect-ratio: 16 / 9;` और `object-fit: cover;` की जोड़ी कमाल करती है!',
+        simpleEn: 'Never let an image bust out of its card on mobile—add `img { max-width: 100%; height: auto; display: block; }` right in your base reset. Pair `aspect-ratio: 16 / 9;` with `object-fit: cover;` so mixed photos snap into crisp, uniform frames without squishing.',
       ),
     ),
     NoteSection(
@@ -194,6 +218,8 @@ const Chapter adcaCh05 = Chapter(
       content: BilingualText(
         hi: 'कीबोर्ड उपयोगकर्ताओं के लिए `:focus-visible` आउटलाइन कभी भी `outline: none` से बिना विकल्प दिए न हटाएं। सामान्य टेक्स्ट के लिए न्यूनतम WCAG कंट्रास्ट अनुपात **4.5:1** रखें। जो उपयोगकर्ता मोशन सेंसिटिविटी रखते हैं, उनके लिए `@media (prefers-reduced-motion: reduce)` में एनीमेशन अवधि घटाना पेशेवर जिम्मेदारी है।',
         en: 'Never strip keyboard focus rings with `outline: none` without styling a visible `:focus-visible` replacement. Maintain at least a **4.5:1** WCAG text contrast ratio, and respect vestibular sensitivities by disabling heavy motion inside `@media (prefers-reduced-motion: reduce)`.',
+        simpleHi: 'सिर्फ सुंदर दिखने के चक्कर में `outline: none` करके कीबोर्ड का फोकस रिंग कभी मत उड़ाना—उसकी जगह सुंदर `:focus-visible` लगाओ! टेक्स्ट और बैकग्राउंड के बीच कम से कम **4.5:1** का साफ कंट्रास्ट रखें ताकि धूप में या कमजोर नज़र वाले भी आराम से पढ़ें। और जिन्हें एनीमेशन से चक्कर आते हैं, उनके लिए `prefers-reduced-motion: reduce` का सम्मान करना असली प्रोफेशनलिज़्म है।',
+        simpleEn: 'Never nuke keyboard focus outlines with `outline: none` unless you style a crisp `:focus-visible` ring to replace them. Keep text contrast at least **4.5:1** so it stays readable everywhere, and tone down heavy animations inside `@media (prefers-reduced-motion: reduce)`—thoughtful details like these separate pros from hobbyists.',
       ),
     ),
   ],

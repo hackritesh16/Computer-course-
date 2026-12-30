@@ -15,6 +15,8 @@ const Chapter adcaCh12 = Chapter(
   introduction: BilingualText(
     hi: 'ADCA डिप्लोमा पूरा करना केवल प्रमाणपत्र प्राप्त करना नहीं है — यह आपके तकनीकी करियर की लॉन्चपैड है। अंतिम परीक्षा में उत्कृष्ट अंक लाने के साथ-साथ यह समझना भी उतना ही आवश्यक है कि आप अपने Excel, Tally, SQL, HTML/CSS, Photoshop, हार्डवेयर और नेटवर्किंग कौशल को वास्तविक वेतनभोगी नौकरी या सफल फ़्रीलांसिंग व्यवसाय में कैसे बदलें। इस अंतिम अध्याय में आप संपूर्ण पाठ्यक्रम की व्यवस्थित पुनरावृत्ति, चार प्रमुख करियर पथ, ATS-अनुकूल रिज़्यूमे लेखन, तकनीकी साक्षात्कार तैयारी, सुरक्षित फ़्रीलांसिंग सिद्धांत और एक व्यावहारिक 90-दिवसीय रोडमैप प्राप्त करेंगे।',
     en: 'Completing the ADCA diploma is not merely earning a certificate — it is your launchpad into a sustainable digital career. Alongside scoring top marks on the final exam, turning Excel, Tally, SQL, HTML/CSS, Photoshop, hardware, and networking skills into employment or freelance income requires deliberate career strategy. This closing chapter delivers a full-syllabus revision strategy, four targeted role tracks, ATS-friendly resume architecture, technical interview prep, ethical freelancing foundations, and an actionable 90-day career roadmap.',
+    simpleHi: 'ADCA सर्टिफ़िकेट सिर्फ़ दीवार पर टाँगने के लिए नहीं है — यह आपकी पहली असली टेक जॉब या फ़्रीलांस इनकम का टिकट है! इस आखिरी अध्याय में हम बिल्कुल सीधी-सच्ची करियर बात करेंगे: एग्जाम में स्मार्ट तरीक़े से टॉप कैसे करें, कौन-सा करियर ट्रैक आपके लिए बेस्ट है, ATS में पास होने वाला 1-पेज रिज़्यूमे कैसे बनाएँ, इंटरव्यू की STAR ट्रिक, स्कैम से कैसे बचें, और अगले 90 दिनों का पक्का एक्शन प्लान!',
+    simpleEn: 'Your ADCA diploma isn\'t just a framed certificate — it is your launchpad into real paychecks or freelance clients. In this final chapter, we get super practical: how to revise smart and crush the exam, pick the right role track, pass ATS scanners with a sharp 1-page resume, nail interviews using STAR, avoid shady job scams, and run a concrete 90-day launch plan.',
   ),
   durationMinutes: 120,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: '12 अध्यायों की किताब बार-बार चुपचाप पढ़ने से स्मृति मज़बूत नहीं होती। वैज्ञानिक विधि "Active Recall" (बिना देखे प्रश्न हल करना) और "Spaced Repetition" (1, 3, 7 दिन बाद दोहराना) अपनाएँ। अंतिम परीक्षा को चार मुख्य खंडों में बाँटें: Office + Tally/GST, Web + Programming Logic, SQL + Design, तथा Hardware + Networking + Projects।',
         en: 'Passively rereading 12 chapters yields weak exam recall. Replace passive reading with Active Recall (self-testing before peeking) and Spaced Repetition (reviewing weak items after 1, 3, and 7 days). Group revision cleanly into four balanced pillars: Office/Tally, Web/Logic, SQL/Design, and Hardware/Networking/Capstones.',
+        simpleHi: 'नोट्स को बार-बार सिर्फ़ आँखों से पढ़ते रहने से दिमाग सो जाता है! असली जादू है Active Recall (किताब बंद करो और खुद से सवाल पूछो) और Spaced Repetition (आज जो अटका, उसे 1, 3 और 7 दिन बाद फिर दोहराओ)। पूरे 12 अध्यायों को 4 छोटे ब्लॉकों में बाँटकर रोज़ थोड़ा-थोड़ा रिवाइज़ करिए — आखिरी रात का डर गायब!',
+        simpleEn: 'Staring at highlighted notes feels productive, yet your brain barely keeps it. Switch to Active Recall (close the notes and quiz yourself) plus Spaced Repetition (revisit tricky items after 1, 3, and 7 days). Chunk all 12 chapters into four neat pillars and exam stress disappears fast.',
       ),
       keyPoints: [
         BilingualText(hi: 'अंतिम सप्ताह में समय-सीमा के भीतर कम से कम 2 पूर्ण Mock Test हल करें।', en: 'Complete at least two timed full-syllabus mock exams during the final revision week.'),
@@ -44,6 +48,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'लंबे प्रश्नों में लंबे अनुच्छेदों की बजाय शीर्षक, बुलेट पॉइंट, छोटे ASCII/हाथ से बनाए डायग्राम और तुलनात्मक तालिकाएँ लिखने से परीक्षक को स्पष्टता दिखती है। प्रैक्टिकल लैब में पहले फ़ाइल सुरक्षित (Ctrl + S) करें, और वाइवा में न आने पर गलत अनुमान लगाने की बजाय विनम्रता से स्वीकार कर संबंधित अवधारणा स्पष्ट करें।',
         en: 'In written theory exams, structured headings, comparison tables, SQL snippets, and neat diagrams score far higher than dense walls of text. In practical labs, save early and often (Ctrl + S) and double-check formulas before calling the examiner. During viva, stay calm and never bluff — explain closely related fundamentals honestly if unsure.',
+        simpleHi: 'एग्जामिनर भी इंसान है — लंबे-लंबे पैराग्राफ की दीवार देखकर कोई पूरे नंबर नहीं देता! साफ़ हेडिंग, बुलेट पॉइंट, छोटी तुलनात्मक टेबल और हाथ से बना सादा डायग्राम तुरंत नंबर बढ़ा देते हैं। प्रैक्टिकल लैब में Ctrl + S आपका सबसे बड़ा दोस्त है, और वाइवा में कुछ न आए तो हवा में तीर मत मारिए — प्यार से बताकर उससे जुड़ी सही बात समझा दीजिए।',
+        simpleEn: 'Examiners scan dozens of papers — dense walls of text tire them out, while clean headings, short bullets, comparison tables, and neat sketches earn fast marks. In practical labs, hit Ctrl + S like a reflex. During viva, never bluff; staying calm and explaining what you do know earns far more respect.',
       ),
       steps: [
         BilingualText(hi: 'पहले 5 मिनट पूरे प्रश्नपत्र को पढ़कर आसान प्रश्नों पर निशान लगाएँ।', en: 'Spend the first 5 minutes scanning all questions and planning time per mark.'),
@@ -61,6 +67,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'ADCA के तुरंत बाद सबसे अधिक नौकरियाँ डेटा व अकाउंटिंग क्षेत्र में मिलती हैं। MIS (Management Information System) Executive दैनिक बिक्री, स्टॉक व उपस्थिति रिपोर्टिंग Excel (XLOOKUP, PivotTables, Power Query) और SQL से संभालता है। वहीं Tally Prime/GST Accountant वाउचर एंट्री, बैंक मिलान (BRS), GSTR-1/3B और इनवॉइसिंग देखता है।',
         en: 'Two highest-demand entry paths right after ADCA sit in operations and finance. An MIS Executive automates daily sales, attendance, and KPI reports using Advanced Excel (XLOOKUP, PivotTables, Power Query) and SQL. A Tally Prime / GST Accounts Executive handles vouchers, bank reconciliation (BRS), invoicing, and GST return prep.',
+        simpleHi: 'ADCA के बाद सबसे तेज़ ओपनिंग इन दो रोल्स में आती हैं: अगर आपको डेटा और ऑटोमेशन पसंद है, तो MIS Executive (Excel, XLOOKUP, PivotTables, SQL से मैनेजमेंट की डेली रिपोर्ट्स बनाना)। और अगर नंबर व हिसाब-किताब में मज़ा आता है, तो Tally Prime / GST Accountant (वाउचर, BRS मिलान और GST रिटर्न की रीढ़)।',
+        simpleEn: 'Want the fastest hiring lanes right after ADCA? If spreadsheets and smart reports excite you, aim for MIS Executive (automating KPIs with Excel, XLOOKUP, PivotTables, and SQL). If clean books and compliance fit your style, go for Tally Prime / GST Accountant (vouchers, BRS matching, invoicing, and GST returns).',
       ),
       keyPoints: [
         BilingualText(hi: 'MIS की मुख्य ताकत: गति + सटीकता + एक क्लिक में रिफ़्रेश होने वाले डैशबोर्ड।', en: 'MIS differentiator: Speed, accuracy, and automated refreshable executive dashboards.'),
@@ -77,6 +85,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'रचनात्मक रुचि वाले छात्र HTML5/CSS3 + Photoshop/Figma से जूनियर वेब डिज़ाइनर या सोशल मीडिया ग्राफ़िक डिज़ाइनर बन सकते हैं। हार्डवेयर व नेटवर्किंग पसंद करने वाले छात्र Desktop Support / IT Helpdesk Technician के रूप में PC असेंबली, ड्राइवर/OS इंस्टॉल, LAN/Wi-Fi ट्रबलशूटिंग और टिकट प्रबंधन संभाल सकते हैं।',
         en: 'Creative learners can pursue Junior Web Designer or Graphic/Social Media Designer roles combining HTML5/CSS3 with Photoshop and Figma. Hardware-minded graduates fit IT Helpdesk / Desktop Support roles covering PC builds, OS imaging, LAN/DNS troubleshooting, printer setup, and user ticketing.',
+        simpleHi: 'क्रिएटिव दिमाग वाले हैं? तो Junior Web या Graphic Designer बनिए — यहाँ डिग्री से ज़्यादा आपका चमकता Behance या GitHub Pages लिंक बोलता है! और अगर पेचकस, PC बिल्ड, Wi-Fi और ट्रबलशूटिंग में असली थ्रिल आता है, तो IT Helpdesk / Desktop Support में बेहतरीन स्थिर करियर इंतज़ार कर रहा है।',
+        simpleEn: 'More on the creative side? Junior Web or Graphic Designer roles care way more about a killer live portfolio (Behance / GitHub Pages) than paper credentials. Love cracking open PCs, fixing Wi-Fi, and helping users calmly? IT Helpdesk / Desktop Support offers steady, respected demand across every industry.',
       ),
       keyPoints: [
         BilingualText(hi: 'वेब/ग्राफ़िक डिज़ाइनर हेतु 5–6 मजबूत विज़ुअल सैंपल लिंक (Behance/GitHub) अनिवार्य हैं।', en: 'Web/design roles hire off live portfolio links (GitHub Pages / Behance) more than degrees.'),
@@ -93,6 +103,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'अधिकांश कंपनियाँ पहले Applicant Tracking System (ATS) सॉफ्टवेयर से रिज़्यूमे स्कैन करती हैं। फ़ैंसी कॉलम, भारी ग्राफ़िक्स, बार-चार्ट स्किल मीटर और टेक्स्ट-इमेज ATS द्वारा गलत पढ़े जा सकते हैं। एक साफ़ सिंगल-कॉलम, मानक शीर्षक (Summary, Skills, Projects, Education, Certifications) वाला 1-पेज PDF रिज़्यूमे सर्वश्रेष्ठ है।',
         en: 'Modern employers screen applications through Applicant Tracking Systems (ATS) before human eyes ever read them. Heavy graphics, tables, and star-rating skill bars confuse parsers. Build a clean, single-column, 1-page text-selectable PDF matching job-description keywords authentically.',
+        simpleHi: 'इंसान आपका रिज़्यूमे देखे, उससे पहले ATS सॉफ्टवेयर उसे पढ़कर छँटनी करता है! रंग-बिरंगे फ़ोटो, दो कॉलम और "Excel 4/5 स्टार" वाले डिज़ाइन ATS को उलझा देते हैं। जीतता हमेशा सादा, एक-कॉलम 1-पेज PDF है — जहाँ काम गिनाने की बजाय असर लिखो (जैसे "PivotTable से साप्ताहिक रिपोर्ट का समय 60% बचाया")!',
+        simpleEn: 'Before a human recruiter reads your resume, an ATS bot scans it first. Fancy two-column graphics and fake "Excel 4/5 stars" bars often break parsers. Stick to a crisp, single-column 1-page PDF with measurable bullets ("Cut weekly report prep time 60% using PivotTables") and a clean filename like FirstName_LastName_MIS_Resume.pdf.',
       ),
       keyPoints: [
         BilingualText(hi: 'कार्य सूची की बजाय "परिणाम-आधारित" बिंदु लिखें: जैसे "PivotTable डैशबोर्ड से साप्ताहिक रिपोर्ट समय 60% घटाया।"', en: 'Write action + metric bullets: "Automated weekly fee reports with PivotTables, cutting manual prep time by 60%."'),
@@ -109,6 +121,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'LinkedIn आज आपका डिजिटल बिज़नेस कार्ड है। स्पष्ट हेडशॉट फ़ोटो, लक्षित हेडलाइन (जैसे "ADCA Graduate | Advanced Excel, SQL & Tally Prime | MIS & Reporting"), और "Featured" खंड में अपने लाइव कैपस्टोन प्रोजेक्ट्स, डैशबोर्ड स्क्रीनशॉट व GitHub लिंक जोड़ने से भर्तीकर्ताओं का विश्वास तुरंत बढ़ता है।',
         en: 'LinkedIn acts as your always-on professional storefront. Pair a clear photo with a keyword-rich headline (e.g., "ADCA Graduate | Excel Dashboards, SQL & Tally Prime | MIS Executive"), a concise About summary, and Featured links to live GitHub Pages demos and dashboard showcases.',
+        simpleHi: 'LinkedIn आपका 24×7 चलता डिजिटल विज़िटिंग कार्ड है। एक मुस्कुराती साफ़ फ़ोटो लगाइए, हेडलाइन में अपने असली कीवर्ड डालिए ("Excel, SQL & Tally | MIS"), और Featured सेक्शन में अपने लाइव प्रोजेक्ट व डैशबोर्ड स्क्रीनशॉट पिन कर दीजिए। हफ्ते में एक छोटा पोस्ट भी डालेंगे तो रिक्रूटर खुद आपको ढूँढेंगे!',
+        simpleEn: 'LinkedIn works like your 24/7 digital storefront. Use a friendly, clear headshot, load your headline with real role keywords, and pin live demos or dashboard shots in your Featured section. Posting even one quick project breakdown a week puts you right on recruiters\' radar.',
       ),
       keyPoints: [
         BilingualText(hi: 'सप्ताह में 1 बार अपने सीखे प्रोजेक्ट या Excel/SQL टिप साझा करें ताकि दृश्यता बढ़े।', en: 'Share short project breakdowns or Excel/SQL mini-tips weekly to build recruiter visibility.'),
@@ -124,6 +138,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'व्यावहारिक प्रश्नों (जैसे "किसी कठिन समस्या को आपने कैसे हल किया?") का उत्तर STAR विधि से दें: Situation (परिस्थिति), Task (आपका दायित्व), Action (आपने क्या कदम उठाए) और Result (मापने योग्य परिणाम)। तकनीकी राउंड में लाइव Excel VLOOKUP/XLOOKUP, SQL JOIN/GROUP BY या नेटवर्किंग ping/DNS के लिए अभ्यास करके जाएँ।',
         en: 'Structure behavioral stories using STAR: Situation, Task, Action, and measurable Result. For hands-on ADCA technical rounds, rehearse live exercises: Excel XLOOKUP/PivotTable building, SQL LEFT JOIN + GROUP BY queries, GST ledger entries, and CLI ping/nslookup diagnostics.',
+        simpleHi: 'जब इंटरव्यूअर पूछे "कोई मुश्किल काम कैसे संभाला?", तो गोल-मोल कहानी की बजाय STAR फ़ॉर्मूला चलाइए: Situation (क्या हुआ) → Task (आपकी ज़िम्मेदारी) → Action (आपने क्या किया) → Result (नंबर में क्या फायदा हुआ)। और हाँ, लाइव टेस्ट के लिए XLOOKUP, SQL JOIN और ping/nslookup एक बार हाथ से चलाकर ही जाएँ!',
+        simpleEn: 'Whenever an interviewer asks how you handled a tough problem, snap into STAR: Situation -> Task -> Action -> measurable Result. Keep answers tight and concrete, and warm up your hands on live basics — Excel XLOOKUP/PivotTables, SQL JOIN + GROUP BY, GST entries, and ping/nslookup — the evening before!',
       ),
       keyPoints: [
         BilingualText(hi: '"Tell me about yourself" का उत्तर 60–90 सेकंड में वर्तमान कौशल + प्रमुख प्रोजेक्ट + लक्ष्य पर केंद्रित रखें।', en: 'Keep "Tell me about yourself" concise (60–90s): current skills -> capstone proof -> why this role.'),
@@ -140,6 +156,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'यदि आप स्वतंत्र आय चाहते हैं तो स्पष्ट निच (Niche) चुनें — जैसे स्थानीय व्यवसायों के लिए GST Excel टेम्पलेट, सोशल मीडिया पोस्टर पैक, या 3-पेज बिज़नेस वेबसाइट। लिखित स्कोप, माइलस्टोन भुगतान (जैसे 30–50% अग्रिम) और समय पर संवाद एक औसत फ़्रीलांसर को विश्वसनीय सलाहकार बनाते हैं।',
         en: 'Freelancers succeed fastest by picking a sharp service niche: Excel invoice/KPI templates, monthly Photoshop social media packs, SQL data cleanup, or fast local business websites. Always confirm written scope, deliverable count, revision limits, and milestone deposits before beginning.',
+        simpleHi: 'फ़्रीलांसिंग में "मैं सब कुछ कर दूँगा" बोलने वाले को ग्राहक नहीं मिलते — एक खास समस्या चुनिए (जैसे लोकल दुकानों के लिए GST Excel बिलिंग या मंथली सोशल मीडिया पोस्टर पैक)। काम शुरू करने से पहले लिखित शर्तें, कितनी बार बदलाव (revisions) और 30–50% एडवांस पक्का कर लें — और अंतिम पेमेंट तक वॉटरमार्क वाला प्रिव्यू ही भेजें!',
+        simpleEn: 'In freelancing, "I do everything" blends into the crowd. Pick one crisp niche (GST Excel templates, monthly social media packs, or fast local-business sites). Lock written scope, revision caps, and a 30–50% deposit upfront, and send watermarked previews until the final payment clears!',
       ),
       keyPoints: [
         BilingualText(hi: 'संदेहास्पद ऑफ़र (जो नौकरी/प्रोजेक्ट देने के नाम पर आपसे "रजिस्ट्रेशन शुल्क" माँगें) से हमेशा बचें!', en: 'Walk away immediately from scams demanding upfront "registration" or "security" fees to assign work.'),
@@ -156,6 +174,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'तकनीकी कौशल आपको साक्षात्कार दिलाते हैं, पर व्यावसायिक आदतें आपको पदोन्नति दिलाती हैं। पेशेवर ईमेल में स्पष्ट Subject लाइन, संक्षिप्त बिंदु, सही अटैचमेंट जांच और विनम्र समापन रखें। यदि कोई कार्य समय पर पूरा न हो सके, तो अंतिम समय पर चुप रहने की बजाय पहले ही अपडेट देना विश्वसनीयता दर्शाता है।',
         en: 'Technical fluency wins interviews; professional reliability earns promotions. Write crisp workplace emails with informative subject lines, bulleted requests, and verified attachments. Communicate delays proactively before deadlines pass rather than going silent.',
+        simpleHi: 'कोडिंग और Excel आपको कुर्सी तक पहुँचाते हैं, पर भरोसेमंद आदतें आपको प्रमोशन दिलाती हैं! साफ़ ईमेल लिखिए (सही Subject, अटैचमेंट चेक करिए), और अगर किसी काम में देर हो रही हो तो गायब होने के बजाय डेडलाइन से पहले ही बता दीजिए — हर मैनेजर ऐसे इंसान को आँख बंद करके रखता है!',
+        simpleEn: 'Hard skills land you the desk; reliability wins you promotions. Write clean, scannable emails (double-check attachments before hitting Send!), guard company data carefully, and if a deadline looks tight, flag it early instead of going silent — managers treasure teammates they can count on.',
       ),
       keyPoints: [
         BilingualText(hi: 'ईमेल भेजने से पहले To/CC, अटैचमेंट और स्पेलिंग 10 सेकंड अवश्य जाँचें।', en: 'Double-check recipients, attached filenames, and tone before hitting Send.'),
@@ -172,6 +192,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'तकनीकी क्षेत्र निरंतर विकसित होता है। अपने चुने हुए करियर पथ के अनुसार 1–2 अगले कौशल चुनें: MIS/Data के लिए Power BI + Python (Pandas); Web के लिए JavaScript + React/Tailwind; IT Support के लिए Linux प्रशासन + Cloud (AWS/Azure) आधारभूत ज्ञान; और Accounts के लिए एडवांस GST रिटर्न व ERP।',
         en: 'Stay relevant by stacking one complementary skill onto your ADCA foundation: MIS -> Power BI & Python/Pandas; Web -> modern JavaScript & React/Tailwind; Support -> Linux CLI & Cloud fundamentals; Accounts -> automated GST reconciliation & ERP workflows.',
+        simpleHi: 'ADCA एक मज़बूत नींव है — अब इस पर एक सही अगली मंज़िल खड़ी करिए! डेटा पसंद है तो Power BI + Python; वेब पसंद है तो JavaScript + React; IT सपोर्ट पसंद है तो Linux + Cloud; अकाउंट्स में हैं तो एडवांस GST/ERP। बस एक साथ पाँच चीज़ों के पीछे मत भागो — एक स्किल पर 60–90 दिन दिल लगाकर काम करो!',
+        simpleEn: 'ADCA builds a rock-solid foundation — now stack one smart next floor on top! Data/MIS -> Power BI + Python; Web -> JavaScript + React; IT Support -> Linux + Cloud; Accounts -> automated GST & ERP. Resist chasing five shiny trends at once — focus deeply on one high-ROI skill for 60–90 days.',
       ),
       keyPoints: [
         BilingualText(hi: 'एक साथ 5 नए विषय सीखने की बजाय 1 लक्ष्य कौशल पर 60–90 दिन गहराई से काम करें।', en: 'Master one high-impact adjacent skill deeply over 60–90 days instead of scattering focus.'),
@@ -187,6 +209,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'बिना समय-सीमा की योजना केवल इच्छा रह जाती है। इन 90 दिनों को तीन स्पष्ट 30-दिवसीय स्प्रिंट में बाँटें: पहला महीना = पुनरावृत्ति, लक्ष्य रोल चयन और 2 मज़बूत पोर्टफ़ोलियो प्रोजेक्ट; दूसरा महीना = ATS रिज़्यूमे, LinkedIn, मॉक इंटरव्यू व लक्षित आवेदन; तीसरा महीना = इंटरव्यू सुधार, पहला फ्रीलांस कार्य या जॉब ऑफर मूल्यांकन।',
         en: 'Turn ambition into execution across three focused 30-day sprints: Days 1–30 lock your target role, polish 2–3 capstone case studies, and master core tests; Days 31–60 ship your ATS resume, optimize LinkedIn, practice mocks, and apply thoughtfully; Days 61–90 execute technical interviews, refine weak spots, and land your first role or freelance client.',
+        simpleHi: 'बिना डेडलाइन वाला सपना बस एक इच्छा बनकर रह जाता है! अगले 3 महीनों को आसान स्प्रिंट में बाँट लीजिए: महीना 1 (रोल चुनो + 3 बढ़िया प्रोजेक्ट चमकाओ) → महीना 2 (ATS रिज़्यूमे + LinkedIn + रोज़ 3–5 दमदार आवेदन) → महीना 3 (मॉक इंटरव्यू, हर गलती सुधारो और पहला ऑफर या क्लाइंट पक्का करो!)।',
+        simpleEn: 'Goals without a calendar stay wishes. Split the next 90 days into three focused sprints: Month 1 (pick one role track and polish 3 portfolio samples) -> Month 2 (ship your ATS resume, upgrade LinkedIn, send 3–5 tailored apps daily) -> Month 3 (run mock drills, learn from every interview, and close your first offer or client!).',
       ),
       steps: [
         BilingualText(hi: 'दिन 1–30 (निर्माण): एक मुख्य करियर पथ चुनें और GitHub/Excel/Design के 3 सैंपल तैयार करें।', en: 'Days 1–30 (Build): Choose one primary role track and polish 3 verifiable showcase projects.'),
@@ -204,6 +228,8 @@ const Chapter adcaCh12 = Chapter(
       content: BilingualText(
         hi: 'नौकरी खोजते समय सावधान रहें: वास्तविक कंपनियाँ कभी भी इंटरव्यू, यूनिफ़ॉर्म, लैपटॉप या डेटा-एंट्री काम देने के बदले पैसा नहीं माँगतीं। अस्वीकृति (Rejection) को व्यक्तिगत असफलता की बजाय फीडबैक मानें — हर मॉक टेस्ट और हर साक्षात्कार आपको आपकी पहली सफल तकनीकी भूमिका के एक कदम और करीब ले जाता है।',
         en: 'Stay vigilant while applying: legitimate employers NEVER charge fees for interviews, onboarding, laptops, or typing work. Treat rejections as actionable data rather than defeat — consistently improving one project, query, or interview story each week compounds rapidly into your breakthrough role.',
+        simpleHi: 'आखिरी पर सबसे कीमती सलाह: कोई भी असली कंपनी नौकरी, डेटा-एंट्री, लैपटॉप या इंटरव्यू के नाम पर एक रुपया भी नहीं माँगती — जो माँगे, तुरंत ब्लॉक करिए! और अगर कुछ इंटरव्यू में "No" सुनने को मिले तो दिल छोटा मत करिए; हर "No" आपको दिखाता है कि अगली बार कौन-सा सवाल और पैना करना है। लगे रहिए — आपका पहला ब्रेक बस कुछ कदम दूर है!',
+        simpleEn: 'One final rule to protect yourself: legitimate companies never charge fees for interviews, onboarding, laptops, or typing gigs — spot that ask and walk straight away! And when a rejection email lands, treat it as free feedback rather than defeat. Sharpen one project or story each week and your breakthrough offer is only a matter of time.',
       ),
       keyPoints: [
         BilingualText(hi: 'हमेशा कंपनी की आधिकारिक वेबसाइट और ईमेल डोमेन सत्यापित करें (न कि केवल व्यक्तिगत Gmail/WhatsApp)।', en: 'Verify job offers against official company domains rather than generic Gmail/WhatsApp messages.'),

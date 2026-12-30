@@ -15,6 +15,8 @@ const Chapter adcaCh09 = Chapter(
   introduction: BilingualText(
     hi: 'सॉफ्टवेयर कितना भी उन्नत हो, उसकी गति, स्थिरता और विश्वसनीयता अंततः भौतिक हार्डवेयर पर निर्भर करती है। एक दक्ष ADCA तकनीशियन या IT सपोर्ट विशेषज्ञ को कंप्यूटर के हर आंतरिक घटक — मदरबोर्ड, प्रोसेसर, RAM, स्टोरेज, पावर सप्लाई (SMPS/PSU) और कूलिंग सिस्टम — की कार्यप्रणाली व अनुकूलता (Compatibility) समझनी चाहिए। इस अध्याय में आप स्थिर विद्युत सुरक्षा (ESD) के साथ संपूर्ण डेस्कटॉप PC असेंबली, BIOS/UEFI कॉन्फ़िगरेशन, POST बूट क्रम और वास्तविक दुनिया के "No Power" या "No Display" जैसे दोषों का वैज्ञानिक निदान सीखेंगे।',
     en: 'No matter how advanced software becomes, speed, uptime, and thermal stability depend directly on physical hardware. A competent ADCA technician or IT support engineer must understand how motherboards, CPUs, RAM generations, storage buses, PSUs, and cooling systems work together and remain compatible. This chapter covers ESD-safe desktop PC assembly, BIOS/UEFI tuning, POST diagnostics, and methodical troubleshooting for real-world issues like no power, no display, overheating, and storage failures.',
+    simpleHi: 'कैबिनेट के अंदर झाँककर तारों और चिप्स को देखकर घबराइए मत — एक PC असेंबल करना बिल्कुल महँगे Lego सेट जोड़ने जैसा है, बस थोड़ी समझ और सुरक्षा चाहिए! इस अध्याय में हम बिल्कुल प्रैक्टिकल अंदाज़ में जानेंगे कि कौन-सा पुर्जा कहाँ फिट होता है, ESD स्टैटिक करंट से चिप्स को कैसे बचाते हैं, POST और UEFI क्या करते हैं, और "ऑन ही नहीं हो रहा" या "डिस्प्ले नहीं आ रहा" जैसी दिक्कतों को मिनटों में कैसे पकड़ते हैं।',
+    simpleEn: 'Opening a PC cabinet looks intimidating only until you realize it is basically high-tech Lego with a few strict safety rules. In this hands-on chapter, we demystify every part inside — Motherboard, CPU sockets, DDR4/DDR5 RAM, NVMe SSDs, PSU, cooling, BIOS/UEFI, and POST — and teach you calm, step-by-step troubleshooting for real headaches like no power, no display, and overheating.',
   ),
   durationMinutes: 140,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'हमारे शरीर में जमा स्थिर विद्युत (Electrostatic Discharge - ESD) संवेदनशील माइक्रोचिप्स (CPU, RAM, मदरबोर्ड) को एक अदृश्य चिंगारी से स्थायी रूप से खराब कर सकती है। मानव को ESD 3,000V पर महसूस होता है, जबकि चिप केवल 100V में नष्ट हो सकती है। असेंबली से पहले हमेशा बिजली प्लग निकालकर एंटी-स्टैटिक कलाई बैंड (ESD Wrist Strap) का उपयोग करें।',
         en: 'Electrostatic Discharge (ESD) from your hands can permanently damage sensitive silicon inside CPUs, RAM, and motherboards without any visible spark. Humans typically feel ESD around 3,000 volts, whereas MOSFETs inside modern ICs can fail below 100 volts. Always unplug AC mains, discharge residual power, and ground yourself with an ESD wrist strap.',
+        simpleHi: 'सर्दियों में दरवाज़े का हैंडल छूने पर जो हल्का झटका लगता है, वही ESD है! आपको झटका तब महसूस होता है जब वह 3,000V का हो, पर RAM या CPU की नन्ही चिप सिर्फ़ 100V की अनदेखी चिंगारी से खराब हो सकती है। इसलिए केस खोलने से पहले प्लग निकालिए, पावर बटन 10 सेकंड दबाकर बाकी करंट निकालिए, और पुर्जों को हमेशा उनके किनारों से पकड़िए — सुनहरे पिन मत छुइए!',
+        simpleEn: 'That tiny zap you feel touching a doorknob in winter is ESD. You only feel it around 3,000 volts, yet delicate CPU and RAM silicon can die silently from under 100 volts. Before touching anything inside, unplug the AC cord, hold the power button for 10 seconds, ground yourself with an ESD strap, and hold parts strictly by their edges — never by the gold pins.',
       ),
       keyPoints: [
         BilingualText(hi: 'कालीन (Carpet) की बजाय लकड़ी या रबर मैट वाले कार्यस्थल पर काम करें।', en: 'Work on wooden or anti-static bench mats instead of standing on carpet.'),
@@ -45,6 +49,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'मदरबोर्ड (Mainboard) वह मुद्रित सर्किट बोर्ड (PCB) है जो CPU, RAM, स्टोरेज, ग्राफ़िक्स कार्ड और बाहरी पोर्ट्स को विद्युत पथों (Buses) से जोड़ता है। इसके मुख्य आकार ATX (पूर्ण विस्तार), Micro-ATX (संतुलित) और Mini-ITX (कॉम्पैक्ट) हैं। चिपसेट ओवरक्लॉकिंग, USB गति और PCIe लेन वितरण को नियंत्रित करता है।',
         en: 'The motherboard is the primary PCB backbone linking CPU, RAM, storage, GPUs, and external I/O via copper traces and high-speed buses. Standard form factors include ATX (full expansion), Micro-ATX (compact office/mid-tower), and Mini-ITX (small form factor). The chipset determines PCIe lanes, SATA/NVMe ports, USB bandwidth, and tuning capabilities.',
+        simpleHi: 'मदरबोर्ड को पूरे PC का शहर और सड़क नेटवर्क मान लीजिए — CPU, RAM, SSD और GPU इसी की तांबे वाली सड़कों (Buses) पर आपस में बात करते हैं। बस केस खरीदते वक्त साइज़ चेक करिए: बड़ा ATX (ढेर सारे स्लॉट), संतुलित Micro-ATX (ऑफिस/मिड बजट का फेवरेट), और छोटा Mini-ITX (कॉम्पैक्ट बिल्ड)। और VRM वह पावर-रेगुलेटर है जो CPU को बिल्कुल साफ, स्थिर वोल्टेज देता है।',
+        simpleEn: 'Think of the motherboard as the city road network connecting CPU, RAM, storage, and GPU over high-speed copper lanes. Just match the board size to your cabinet: full-size ATX for maximum expansion, balanced Micro-ATX for everyday towers, or tiny Mini-ITX for compact builds. Meanwhile, VRMs act like smooth voltage regulators feeding clean power straight to your CPU.',
       ),
       keyPoints: [
         BilingualText(hi: 'PCIe x16 स्लॉट: समर्पित ग्राफ़िक्स कार्ड (GPU) हेतु सर्वाधिक बैंडविड्थ।', en: 'PCIe x16 slot: Dedicated high-bandwidth lane interface for discrete GPUs.'),
@@ -62,6 +68,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'CPU कंप्यूटर का मस्तिष्क है। आधुनिक प्रोसेसर मल्टी-कोर (कई स्वतंत्र प्रोसेसिंग यूनिट) और मल्टी-थ्रेडिंग (SMT/Hyper-Threading) से एक साथ अनेक कार्य करते हैं। सॉकेट के मुख्य दो प्रकार हैं: LGA (Land Grid Array — पिन मदरबोर्ड पर होती हैं, जैसे Intel Core व आधुनिक AMD AM5) और PGA (Pin Grid Array — पिन CPU के नीचे होती हैं, जैसे पुराने AMD AM4)।',
         en: 'The CPU executes system instructions across multiple cores and threads (SMT / Hyper-Threading). Two socket families dominate: LGA (Land Grid Array, pins live inside the motherboard socket — used by modern Intel Core and AMD AM5) and PGA (Pin Grid Array, pins sit underneath the CPU — used by AMD AM4).',
+        simpleHi: 'CPU खरीदते वक्त सबसे बड़ी गलती होती है गलत सॉकेट वाला मदरबोर्ड ले लेना! बस इतना याद रखिए: LGA (नए Intel और AMD AM5) में नाजुक पिन मदरबोर्ड पर होती हैं, और PGA (पुराने AMD AM4) में पिन CPU के नीचे। लगाते समय सुनहरे त्रिकोण (Pin-1) को मिलाकर हल्के से रख दीजिए — ज़रा भी ज़ोर मत लगाइए, सही CPU अपने आप बैठ जाता है!',
+        simpleEn: 'The costliest rookie mistake when buying parts is mismatching the CPU and motherboard socket. Keep it simple: LGA (modern Intel & AMD AM5) puts the tiny pins inside the motherboard socket, while PGA (older AMD AM4) puts pins on the bottom of the CPU. Line up the golden corner triangle and let gravity drop it in — zero downward force needed!',
       ),
       keyPoints: [
         BilingualText(hi: 'CPU पर बने सुनहरे त्रिकोण (Pin-1 Triangle) को सॉकेट के त्रिकोण से हमेशा मिलाकर रखें।', en: 'Always align the golden Pin-1 triangle on the CPU with the socket arrow before lowering.'),
@@ -79,6 +87,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'RAM (Random Access Memory) एक अस्थायी (Volatile) कार्य मेमोरी है। DDR4 और DDR5 दोनों के नॉच (कट) अलग स्थान पर होते हैं इसलिए वे एक-दूसरे के स्लॉट में फिट नहीं हो सकते। DDR5 उच्च बैंडविड्थ, बेहतर ऊर्जा दक्षता (1.1V) और ऑन-डाई ECC प्रदान करती है। दो समान RAM स्टिक A2/B2 स्लॉट में लगाने से Dual-Channel बैंडविड्थ लगभग दोगुनी हो जाती है।',
         en: 'RAM (Random Access Memory) is high-speed volatile workspace memory. DDR4 and DDR5 modules have physically offset keying notches so they cannot be accidentally cross-installed. DDR5 delivers higher peak bandwidth, lower operating voltage (1.1V vs 1.2V), and on-die ECC. Populating matching sticks in dual-channel slots (commonly A2 & B2) doubles memory throughput.',
+        simpleHi: 'RAM को अपनी वर्किंग डेस्क समझिए — डेस्क जितनी बड़ी, एक साथ उतने ही ऐप बिना अटके खुलते हैं! DDR4 और DDR5 के बीच का कट (Notch) अलग जगह होता है, तो गलती से गलत स्लॉट में जबरन मत ठूँसिए। और एक फ़्री स्पीड बूस्ट टिप: दो एक जैसी स्टिक सही जोड़ी (आमतौर पर A2 और B2) में लगाइए और BIOS में XMP/EXPO ऑन कर दीजिए — स्पीड लगभग डबल!',
+        simpleEn: 'Picture RAM as your physical workbench — the wider it is, the more apps run smoothly side by side. DDR4 and DDR5 put their keying notch in different spots so you can never swap them by mistake. Free performance tip: install a matching pair in dual-channel slots (usually A2 & B2), then flip on XMP/EXPO in BIOS so you actually get the speed you paid for.',
       ),
       keyPoints: [
         BilingualText(hi: 'सामान्य कार्यालय हेतु 8–16GB, ग्राफ़िक डिज़ाइन/वीडियो एडिटिंग हेतु 16–32GB उपयुक्त।', en: '8–16GB suits office productivity; 16–32GB+ suits Photoshop, SQL VMs, and editing workloads.'),
@@ -95,6 +105,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'पारंपरिक HDD चुंबकीय घूमने वाली प्लेटर्स (~100–160 MB/s) का उपयोग करती है जो गिरने पर खराब हो सकती है। SATA SSD फ़्लैश मेमोरी से ~550 MB/s गति देती है। सबसे आधुनिक M.2 NVMe SSD सीधे PCIe लेन से जुड़कर 3,500–7,000+ MB/s गति देती है जिससे Windows कुछ सेकंड में बूट हो जाता है।',
         en: 'Traditional HDDs rely on spinning magnetic platters (~100–160 MB/s) sensitive to physical shock. SATA 2.5-inch SSDs reach ~550 MB/s over the AHCI/SATA III bus. Modern M.2 NVMe SSDs attach straight onto PCIe lanes, hitting 3,500–7,000+ MB/s for near-instant OS boot and heavy project loading.',
+        simpleHi: 'पुराने कंप्यूटर को नया जीवन देने का सबसे सस्ता और असरदार तरीका है SSD अपग्रेड! घूमने वाली HDD साइकिल की तरह धीमी होती है (~120 MB/s), SATA SSD स्कूटर जैसी (~550 MB/s), और M.2 NVMe SSD सीधे PCIe पर बैठकर सुपरकार (3,500–7,000+ MB/s) की रफ़्तार देती है। बजट स्मार्ट रखना हो तो OS और ऐप्स के लिए NVMe, और भारी बैकअप के लिए बड़ी HDD रखिए!',
+        simpleEn: 'The single biggest real-world speed jump for any sluggish PC is moving off a spinning HDD onto an SSD. Think of speeds like vehicles: HDDs pedal along (~120 MB/s), SATA SSDs cruise (~550 MB/s), and M.2 NVMe SSDs bolted straight onto PCIe fly at 3,500–7,000+ MB/s. Budget sweet spot: put Windows and apps on NVMe, and archive big cold backups on an HDD.',
       ),
       keyPoints: [
         BilingualText(hi: 'सर्वश्रेष्ठ बजट संयोजन: OS/सॉफ्टवेयर हेतु NVMe SSD + बड़े बैकअप हेतु HDD।', en: 'Smart hybrid setup: NVMe SSD for OS/apps + high-capacity HDD for cold backups.'),
@@ -111,6 +123,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'SMPS (Switched-Mode Power Supply) दीवार से आने वाली उच्च-वोल्टेज AC बिजली (230V) को कंप्यूटर घटकों के लिए सुरक्षित स्थिर DC वोल्टेज (+12V, +5V, +3.3V) में बदलता है। सस्ता बिना ब्रांड वाला PSU पूरे सिस्टम को नुकसान पहुँचा सकता है; हमेशा 80 PLUS (Bronze/Gold) प्रमाणित PSU चुनें और कभी PSU खोलकर मरम्मत न करें (अंदर घातक कैपेसिटर चार्ज रहता है)।',
         en: 'The PSU (SMPS) converts high-voltage AC mains (230V in India) into regulated DC rails (+12V for CPU/GPU motors, +5V and +3.3V for logic/drives). Cheap uncertified units risk voltage ripple and component damage. Always choose 80 PLUS certified PSUs (Bronze/Gold) with headroom, and NEVER open a PSU casing due to lethal internal capacitor voltages.',
+        simpleHi: 'हज़ारों रुपये के CPU और ग्राफ़िक्स कार्ड पर पैसे खर्च करके ₹800 वाला लोकल PSU लगाना सबसे बड़ी बेवकूफ़ी है — यह ठीक वैसा है जैसे स्पोर्ट्स कार में मिलावटी पेट्रोल भरना! PSU को पूरे सिस्टम का दिल मानिए: हमेशा 80 PLUS (Bronze/Gold) प्रमाणित ब्रांड लें। और एक कड़ी चेतावनी: PSU का डिब्बा कभी मत खोलिए — प्लग निकलने के बाद भी अंदर के कैपेसिटर जानलेवा झटका दे सकते हैं!',
+        simpleEn: 'Never cheap out on your Power Supply — pairing expensive CPUs and GPUs with a flimsy no-name PSU is like putting contaminated fuel in a sports car. Always buy a reputable 80 PLUS (Bronze/Gold) unit with comfortable wattage headroom. And remember one non-negotiable safety rule: never open a PSU casing, because internal capacitors can store lethal charge even unplugged.',
       ),
       keyPoints: [
         BilingualText(hi: '24-pin ATX: मुख्य मदरबोर्ड पावर।', en: '24-pin ATX connector: Primary motherboard power feed.'),
@@ -128,6 +142,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'अत्यधिक गर्मी (Overheating) से प्रोसेसर अपनी गति स्वतः घटा देता है (Thermal Throttling) या PC अचानक बंद हो जाता है। CPU हीटसिंक और मेटल कैप (IHS) के बीच सूक्ष्म हवा के अंतराल भरने के लिए मटर के दाने (Pea-sized) के बराबर थर्मल पेस्ट लगाया जाता है। कैबिनेट में सकारात्मक एयरफ़्लो (आगे/नीचे से ठंडी हवा अंदर — Intake, पीछे/ऊपर से गर्म हवा बाहर — Exhaust) बनाए रखें।',
         en: 'Excess heat triggers Thermal Throttling (sharp performance drops) or emergency thermal shutdowns. A pea-sized dot of thermal paste fills microscopic air gaps between the CPU heatspreader (IHS) and cooler baseplate so heat conducts efficiently. Maintain balanced directional airflow: cool Intake at front/bottom and warm Exhaust at rear/top.',
+        simpleHi: 'गर्मी CPU की स्पीड की सबसे बड़ी दुश्मन है — ज़्यादा गर्म हुआ तो वह खुद को बचाने के लिए स्लो हो जाएगा (Thermal Throttling) या सीधे शटडाउन! थर्मल पेस्ट बस एक मटर के दाने जितना लगाइए ताकि हवा की बारीक दरारें भर जाएँ — ज़्यादा भरने से फायदा नहीं, गंदगी होती है। और हाँ, नए कूलर के नीचे चिपकी पतली प्लास्टिक पन्नी उतारना मत भूलिए — यह गलती अच्छे-अच्छे टेकनीशियन कर बैठते हैं!',
+        simpleEn: 'Heat kills performance fast: when a CPU overheats, it throttles itself down or shuts off abruptly. A simple pea-sized dot of thermal paste fills microscopic air gaps under the cooler — no need to drown it. Build smooth airflow (cool air in the front/bottom, hot air out the back/top), and double-check you peeled the clear plastic sticker off the new cooler baseplate!',
       ),
       keyPoints: [
         BilingualText(hi: 'कूलर की तांबे की बेस प्लेट से पारदर्शी प्लास्टिक सुरक्षा स्टिकर हटाना कभी न भूलें!', en: 'Never forget to peel the clear plastic protective film off a brand-new cooler baseplate!'),
@@ -144,6 +160,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'मदरबोर्ड चिप पर सहेजा गया पहला प्रोग्राम फ़र्मवेयर कहलाता है। पुराना Legacy BIOS 16-bit, कीबोर्ड-आधारित था और MBR डिस्क (अधिकतम 2TB) तक सीमित था। आधुनिक UEFI माउस सपोर्ट, ग्राफ़िकल इंटरफ़ेस, 2TB+ GPT ड्राइव सपोर्ट, तेज़ बूट और Secure Boot सुरक्षा देता है। BIOS/UEFI की तारीख-समय व सेटिंग्स CR2032 कॉइन बैटरी से सुरक्षित रहती हैं।',
         en: 'Firmware initializes hardware immediately after power-on. Legacy BIOS ran in 16-bit text mode and was limited to MBR partitions (max 2TB). Modern UEFI supports graphical mouse-driven menus, GPT partitions exceeding 2TB, faster boot sequences, and Secure Boot signature checks against rootkits. A CR2032 CMOS coin battery preserves clock and settings when AC power is unplugged.',
+        simpleHi: 'Windows जागने से भी पहले जो छोटा मैनेजर उठकर सारे पुर्जें जगाता है, वह फ़र्मवेयर है। पुराना BIOS कीबोर्ड वाला नीला टेक्स्ट स्क्रीन था और 2TB (MBR) से बड़ी ड्राइव नहीं समझता था। नया UEFI मॉडर्न है — माउस चलता है, 2TB+ (GPT) ड्राइव सपोर्ट करता है, तेज़ बूट होता है, और Secure Boot से खतरनाक मैलवेयर रोकता है। और हाँ, अगर बार-बार घड़ी रीसेट हो रही हो तो ₹20 वाली CR2032 CMOS बैटरी बदलने का वक्त आ गया!',
+        simpleEn: 'Before Windows ever wakes up, motherboard firmware wakes the hardware first. Old BIOS meant blue keyboard-only menus capped at 2TB MBR disks. Modern UEFI brings mouse support, 2TB+ GPT drives, faster startup, and Secure Boot protection. Bonus trick: whenever a PC keeps forgetting the date and time after unplugging, swap the tiny CR2032 CMOS coin battery.',
       ),
       keyPoints: [
         BilingualText(hi: 'CMOS बैटरी कमजोर होने पर तारीख/समय रीसेट हो जाता है और "CMOS Checksum Error" दिखता है।', en: 'A dying CR2032 battery resets system clock and triggers CMOS checksum/date errors on boot.'),
@@ -160,6 +178,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'पावर बटन दबाते ही CPU सबसे पहले POST (Power-On Self-Test) चलाकर जाँचता है कि RAM, GPU, कीबोर्ड और स्टोरेज ठीक जुड़े हैं या नहीं। सब सही होने पर एक छोटा बीप (या शांत बूट) सुनाई देता है। यदि कोई दोष हो तो मदरबोर्ड Beep Codes या Debug LED (CPU/DRAM/VGA/BOOT) से ठीक दोषपूर्ण हिस्सा बता देता है।',
         en: 'Immediately after powering on, firmware executes POST (Power-On Self-Test) to validate CPU, RAM, GPU, and boot controllers. A single short beep (or green LED) signals healthy boot handoff to the OS bootloader. Failures trigger audible Beep Codes or onboard EZ Debug LEDs labeled CPU, DRAM, VGA, and BOOT.',
+        simpleHi: 'पावर बटन दबाते ही कंप्यूटर खुद अपना छोटा-सा हेल्थ चेकअप करता है — यही POST है! सब चकाचक हो तो एक छोटी बीप के साथ Windows लोड होने लगता है। लेकिन अगर कुछ गड़बड़ हो, तो मदरबोर्ड बोलकर (Beep Codes) या छोटी बत्तियाँ (CPU / DRAM / VGA / BOOT LEDs) जलाकर खुद इशारा कर देता है कि किस हिस्से पर ध्यान देना है — बस उसे पढ़ना सीख लीजिए!',
+        simpleEn: 'The moment you press Power, your PC runs a rapid self-checkup called POST. Everything healthy? You get a crisp handoff into Windows. Something loose or faulty? Instead of leaving you guessing, the motherboard tells you right where to look using Beep Codes or tiny onboard Debug LEDs labeled CPU, DRAM, VGA, and BOOT.',
       ),
       keyPoints: [
         BilingualText(hi: 'लगातार बार-बार बीप या DRAM LED जलना सामान्यतः ढीली या खराब RAM दर्शाता है।', en: 'Continuous/repeating beeps or a lit DRAM LED usually pinpoint unseated or faulty RAM.'),
@@ -176,6 +196,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'एक साफ PC बिल्ड में धैर्य और सही क्रम सबसे ज़रूरी है। मदरबोर्ड को कैबिनेट के अंदर डालने से पहले उसके ऊपर CPU, RAM, M.2 SSD और CPU कूलर (यदि बड़ा न हो) लगा लेना आसान और सुरक्षित होता है। हमेशा मदरबोर्ड के डिब्बे (एंटी-स्टैटिक कार्डबोर्ड) के ऊपर रखकर काम करें — एंटी-स्टैटिक बैग के बाहर नहीं!',
         en: 'Clean PC assembly follows a deliberate sequence to minimize hand strain and protect components. Always install CPU, RAM, and M.2 SSD onto the motherboard outside the case first using the plain cardboard box top as a safe insulating bench (never set a powered board on the conductive outside of an anti-static bag).',
+        simpleHi: 'प्रो बिल्डरों की सबसे आसान ट्रिक: मदरबोर्ड को तंग कैबिनेट में डालने से पहले उसके अपने कार्डबोर्ड बॉक्स पर रखकर CPU, RAM और M.2 SSD आराम से लगा लीजिए — उँगलियाँ भी नहीं छिलतीं और सब साफ दिखता है! और केस बंद करने से पहले स्क्रू के नीचे Brass Standoffs ज़रूर जाँचें, वरना मदरबोर्ड शॉर्ट हो सकता है।',
+        simpleEn: 'Here is how pros avoid scraped knuckles and bent pins: build your CPU, RAM, and M.2 SSD right on top of the plain motherboard cardboard box before lowering it into the case! (Skip resting it on the shiny outer side of the anti-static bag, which can conduct.) Verify brass standoffs line up before tightening screws, then test your first POST before tidying up the side panel.',
       ),
       steps: [
         BilingualText(hi: 'मदरबोर्ड पर CPU (त्रिकोण मिलाकर), RAM (क्लिक की आवाज़ आने तक) और M.2 SSD स्थापित करें।', en: 'Install CPU (align Pin-1 triangle), RAM (A2/B2 until latches click), and M.2 SSD.'),
@@ -196,6 +218,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'अंदाज़े से पुर्जे बदलने की बजाय वैज्ञानिक विधि अपनाएँ: समस्या पहचानें, संभावित कारणों की सूची बनाएँ, सबसे सरल व सुरक्षित जाँच (केबल, पावर स्विच) पहले करें, और एक समय में केवल एक ही बदलाव करें। "No Display" जैसी समस्या में मॉनिटर केबल को मदरबोर्ड की बजाय GPU पोर्ट में लगी होने की जाँच पहली कड़ी है।',
         en: 'Effective technicians follow a disciplined troubleshooting loop instead of guessing: identify symptoms, list probable causes, check the simplest external items first (wall outlet, PSU I/O switch, cable), and test one change at a time. Document findings cleanly so recurring faults can be prevented.',
+        simpleHi: 'असली टेकनीशियन कभी तुक्के में पुर्जे नहीं बदलते! हमेशा सबसे सस्ता और आसान कारण पहले चेक करो — कितनी बार "PC मर गया" वाला कॉल सिर्फ़ PSU के पीछे का स्विच ऑफ़ होने या HDMI केबल गलत पोर्ट (GPU के बजाय मदरबोर्ड) में लगी होने से ठीक हो जाता है! और हर बार सिर्फ़ एक ही बदलाव टेस्ट करो, ताकि पक्का पता चले असली जड़ क्या थी।',
+        simpleEn: 'Real technicians diagnose like detectives instead of swapping random parts. Always rule out the silly simple stuff first — you would be shocked how many "dead PC" calls turn out to be a flipped PSU switch or an HDMI cable plugged into the motherboard instead of the GPU. Change one thing at a time so you know for sure what actually fixed it.',
       ),
       keyPoints: [
         BilingualText(hi: 'No Power: वॉल सॉकेट → PSU स्विच (I/O) → 24-pin केबल → PWR_SW पिन जाँचें।', en: 'No Power: Check wall socket -> PSU rear switch (I) -> 24-pin cable -> PWR_SW header.'),
@@ -213,6 +237,8 @@ const Chapter adcaCh09 = Chapter(
       content: BilingualText(
         hi: 'धूल गर्मी की सबसे बड़ी दुश्मन है। हर 6 महीने में कैबिनेट के फ़िल्टर व पंखे कंप्रेस्ड एयर से साफ़ करने चाहिए (सफाई के दौरान पंखों को उंगली से रोकें ताकि वे उल्टा घूमकर बियरिंग/बोर्ड खराब न करें)। RAM की खराबी हेतु Windows Memory Diagnostic/MemTest86 और ड्राइव स्वास्थ्य हेतु CrystalDiskInfo जैसे टूल्स का प्रयोग करें।',
         en: 'Dust acts as an insulating blanket that accelerates fan wear and overheating. Blow out dust filters and heatsinks every 6 months using compressed air while holding fan blades still to avoid back-voltage or bearing stress. Pair physical cleaning with software checks like MemTest86 (RAM), CrystalDiskInfo (SMART), and HWInfo (temps/voltages).',
+        simpleHi: 'कंप्यूटर को ज़्यादातर नुकसान अचानक नहीं, बल्कि महीनों जमी हुई धूल से होता है जो कंबल की तरह गर्मी अंदर कैद कर देती है। हर 6 महीने में कंप्रेस्ड एयर से सफ़ाई करें (हाँ, पंखे के ब्लेड उँगली से रोककर रखें, और घर का वैक्यूम क्लीनर बिल्कुल अंदर न डालें — उससे भारी ESD बनता है!)। साथ ही MemTest86 और CrystalDiskInfo से RAM व SSD की सेहत पहले ही पकड़ लें।',
+        simpleEn: 'Dust works like a winter blanket trapping heat around your components until fans scream and drives slow down. Give filters and heatsinks a quick compressed-air clean every 6 months — hold fan blades still, and keep household vacuum nozzles far away (static hazard!). Pair physical care with MemTest86 and CrystalDiskInfo to spot failing RAM or drives before they die.',
       ),
       keyPoints: [
         BilingualText(hi: 'वैक्यूम क्लीनर से बचें क्योंकि वह अत्यधिक स्थैतिक आवेश (ESD) उत्पन्न करता है।', en: 'Avoid household vacuum nozzles inside PC cases — they generate severe ESD charges.'),

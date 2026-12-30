@@ -15,6 +15,8 @@ const Chapter adcaCh04 = Chapter(
   introduction: BilingualText(
     hi: 'हर वेबसाइट, वेब एप्लिकेशन और पोर्टल की संरचना HTML5 (HyperText Markup Language, संस्करण 5) पर आधारित होती है। यह कोई प्रोग्रामिंग भाषा नहीं बल्कि एक मार्कअप भाषा है जो ब्राउज़र, स्क्रीन रीडर और सर्च इंजन को बताती है कि पृष्ठ पर कौन-सा तत्व शीर्षक, अनुच्छेद, तालिका, नेविगेशन या फॉर्म है। इस अध्याय में आप आधुनिक सिमेंटिक वेब की नींव सीखेंगे—`<!DOCTYPE html>`, DOM ट्री, सटीक हेडिंग क्रम, हाइपरलिंक व पाथ, डेटा तालिकाएं, इनबिल्ट HTML5 फॉर्म वैलिडेशन, ऑडियो/वीडियो एम्बेडिंग और ARIA एक्सेसिबिलिटी एवं SEO के सर्वोत्तम अभ्यास।',
     en: 'Every website and web application rests on HTML5 (HyperText Markup Language version 5). Rather than a programming language, HTML is a semantic markup language that tells browsers, screen readers, and search engines the exact meaning of headings, paragraphs, navigation bars, tables, and interactive forms. In this chapter, you will master `<!DOCTYPE html>`, the DOM tree, accessible headings, links and paths, structured tables, native HTML5 form validation, embedded media, accessibility (a11y), and SEO fundamentals.',
+    simpleHi: 'कोई भी वेबसाइट हो—छोटा पोर्टफोलियो हो या Amazon जैसा बड़ा पोर्टल—सबकी असली हड्डी HTML5 ही होती है। यह प्रोग्रामिंग नहीं बल्कि मार्कअप भाषा है, जो ब्राउज़र और Google को साफ बताती है कि कौन-सी लाइन हेडिंग है, कौन-सा मेन्यू है और कौन-सा फॉर्म है। इस अध्याय में हम बिल्कुल प्रो तरीके से सीखेंगे: Semantic टैग्स, DOM ट्री, सुरक्षित लिंक व डेटा टेबल्स, बिना JS वाला HTML5 फॉर्म वैलिडेशन, ऑडियो/वीडियो, और Accessibility व SEO की वे आदतें जो आपको आम शुरुआती से अलग बनाती हैं।',
+    simpleEn: 'From a personal portfolio to Amazon, every website stands on HTML5. It\'s not a programming language—it\'s the semantic blueprint that tells browsers, screen readers, and search engines what every piece of your page actually *means*. In this chapter, we\'ll build clean professional habits: `<!DOCTYPE html>`, the DOM tree, accessible tables and links, zero-JS form validation, responsive media, and real-world a11y/SEO practices.',
   ),
   durationMinutes: 120,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'प्रत्येक आधुनिक HTML5 पेज `<!DOCTYPE html>` से शुरू होता है जो ब्राउज़र को स्टैंडर्ड्स मोड (Standards Mode) में रेंडर करने का निर्देश देता है। इसके अंदर `<html>` रूट तत्व होता है जिसमें `lang` एट्रिब्यूट (जैसे `lang="en"` या `lang="hi"`) एक्सेसिबिलिटी और SEO के लिए आवश्यक है। `<head>` में मेटाडेटा (`charset="UTF-8"`, `viewport`, `<title>`) रहता है, जबकि `<body>` में उपयोगकर्ता को दिखने वाला पूरा कंटेंट होता है।',
         en: 'Every modern HTML5 document begins with `<!DOCTYPE html>`, instructing browsers to render in Standards Mode rather than legacy Quirks Mode. The root `<html>` tag declares `lang` for screen readers and search engines. `<head>` holds metadata (`UTF-8` encoding, responsive `viewport`, `<title>`), while `<body>` contains all visible page elements.',
+        simpleHi: 'हर सही HTML5 फाइल की पहली लाइन हमेशा `<!DOCTYPE html>` होनी चाहिए—यह ब्राउज़र को बोलती है "आज के मॉडर्न नियम लगाओ, पुराने जमाने के नहीं!" इसके बाद `<html>` में `lang="en"` या `lang="hi"` डालें ताकि स्क्रीन रीडर व Google भाषा पहचान सकें। बस एक सीधा फर्क याद रखो: `<head>` में बैकस्टेज की जानकारी (`UTF-8`, मोबाइल `viewport`, `<title>`) रहती है, और `<body>` में वह सब जो यूज़र को स्क्रीन पर दिखता है।',
+        simpleEn: 'Think of `<!DOCTYPE html>` as flipping your browser into modern Standards Mode right on line 1. Add `lang` on `<html>` so screen readers and search engines know your language. Then keep the split simple: `<head>` holds backstage metadata (`UTF-8` for crisp Hindi/English text, `viewport` for phones, and `<title>`), while `<body>` holds everything your visitor actually sees.',
       ),
       codeSnippet:
           '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Student Portal</title>\n</head>\n<body>\n  <h1>Welcome to ADCA Web Lab</h1>\n</body>\n</html>',
@@ -46,6 +50,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'जब ब्राउज़र किसी HTML फाइल को पढ़ता है, तो वह सभी टैग्स को पैरेंट-चाइल्ड नोड्स के एक ट्री स्ट्रक्चर में बदल देता है जिसे **DOM (Document Object Model)** कहते हैं। `html` रूट नोड होता है, `head` और `body` उसके चाइल्ड होते हैं। CSS इसी DOM पर स्टाइल लागू करता है और JavaScript इसे डायनामिक रूप से बदल सकता है।',
         en: 'When parsing an HTML document, the browser converts nested tags into a hierarchical tree of parent and child nodes called the **DOM (Document Object Model)**. `html` sits at the root with `head` and `body` as children. CSS targets DOM nodes for styling, and JavaScript updates them dynamically at runtime.',
+        simpleHi: 'ब्राउज़र आपके HTML कोड को सीधे सीधी लाइन में नहीं रखता—वह उसे एक फैमिली ट्री में बदल देता है जिसे **DOM** कहते हैं! सबसे ऊपर `html` (दादाजी), उसके नीचे `head` और `body` (बच्चे), और उनके अंदर बाकी सारे टैग्स। यही ट्री है जिसे CSS सजाता है और JavaScript लाइव बदलता है। बस नेस्टिंग सही रखना: जो टैग सबसे बाद में खुले, उसे सबसे पहले बंद करो!',
+        simpleEn: 'When your browser reads an HTML file, it builds a live family tree called the **DOM**. `html` is the root, `head` and `body` are its children, and every tag nests beneath them. CSS paints this tree, and JavaScript edits it live without reloading the page. Just keep nesting tidy—always close the innermost tag first.',
       ),
       keyPoints: [
         BilingualText(hi: 'सही नेस्टिंग अनिवार्य है: जो टैग बाद में खुला, वह पहले बंद होगा (`<p><strong>Hi</strong></p>`)।', en: 'Strict nesting matters: close inner tags before outer tags (`<p><strong>Hi</strong></p>`).'),
@@ -62,6 +68,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'HTML में छह स्तर की हेडिंग होती हैं: `<h1>` (मुख्य शीर्षक) से लेकर `<h6>` तक। एक पेज पर सामान्यतः एक ही `<h1>` होना चाहिए और स्तरों को बिना छोड़े (`h1 -> h2 -> h3`) उपयोग करना चाहिए। केवल दृश्य मोटाई/इटैलिक के लिए `<b>`/`<i>` के बजाय अर्थपूर्ण `<strong>` (महत्वपूर्ण) और `<em>` (ज़ोर) का प्रयोग करें।',
         en: 'HTML defines six heading levels from `<h1>` (top-level title) to `<h6>`. Use a single primary `<h1>` per page and never skip heading ranks (`h1 -> h2 -> h3`). Prefer semantic `<strong>` (strong importance) and `<em>` (emphasis) over purely visual `<b>` and `<i>` tags.',
+        simpleHi: 'हेडिंग (`<h1>` से `<h6>`) को सिर्फ अक्षर बड़ा-छोटा करने का औज़ार मत समझिए—यह आपके पेज की किताब जैसी आउटलाइन है। हर पेज पर एक मुख्य `<h1>` रखें और क्रम कभी न तोड़ें (`h1 -> h2 -> h3`)। इसी तरह किसी बात पर असली ज़ोर देना हो तो पुराने `<b>`/`<i>` की जगह `<strong>` और `<em>` लिखें, ताकि स्क्रीन रीडर व Google को भी मतलब समझ आए।',
+        simpleEn: 'Never pick `<h1>`–`<h6>` just because you like the font size—they\'re your page\'s outline. Use one clear `<h1>` per page and step down cleanly (`h1 -> h2 -> h3`). Likewise, swap purely visual `<b>` and `<i>` for meaningful `<strong>` and `<em>` so assistive tools and search engines catch the emphasis too.',
       ),
       keyPoints: [
         BilingualText(hi: 'ब्लॉक तत्व (`div`, `p`, `h1`) पूरी चौड़ाई लेते हैं; इनलाइन तत्व (`span`, `a`, `strong`) केवल आवश्यक जगह।', en: 'Block elements (`div`, `p`, `h1`) start on a new line; inline elements (`span`, `a`, `strong`) flow inline.'),
@@ -77,6 +85,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'वेब की शक्ति एंकर टैग `<a href="...">` से आती है जो एक पेज को दूसरे पेज, ईमेल (`mailto:`), फोन (`tel:`) या उसी पेज के किसी सेक्शन (`#contact`) से जोड़ता है। बाहरी लिंक नए टैब में खोलते समय सुरक्षा हेतु `target="_blank" rel="noopener noreferrer"` जोड़ना सर्वोत्तम अभ्यास है।',
         en: 'Anchor tags (`<a href="...">`) connect web pages, same-page sections (`#about`), email addresses (`mailto:`), and phone numbers (`tel:`). Always pair `target="_blank"` with `rel="noopener noreferrer"` to protect against reverse-tabnabbing security risks.',
+        simpleHi: 'इंटरनेट को "वेब" यानी जाल बनाने वाली चीज़ यही `<a href="...">` टैग है! इससे आप दूसरे पेज, उसी पेज के नीचे वाले हिस्से (`#footer`), ईमेल (`mailto:`), या कॉल (`tel:`) से सीधे जोड़ सकते हैं। एक प्रो सिक्योरिटी हैबिट: जब भी कोई बाहरी लिंक नए टैब (`target="_blank"`) में खोलें, साथ में `rel="noopener noreferrer"` ज़रूर लगाएं।',
+        simpleEn: 'The `<a>` tag is what actually makes the web a *web*—linking pages, jumping to `#sections`, launching emails (`mailto:`), or dialing phones (`tel:`). Relative paths keep your own project files portable, while absolute URLs link outward. Pro security habit: whenever you use `target="_blank"`, pair it with `rel="noopener noreferrer"`.',
       ),
       codeSnippet:
           '<a href="notes.html">Relative Page Link</a>\n<a href="#footer">Jump to Footer</a>\n<a href="https://example.org" target="_blank" rel="noopener noreferrer">External</a>',
@@ -94,6 +104,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'HTML तीन प्रकार की सूचियां देता है: `<ul>` (बुलेट सूची—नेविगेशन मेनू व फीचर्स के लिए), `<ol>` (क्रमांकित सूची—चरणबद्ध निर्देशों के लिए), और `<dl>` (परिभाषा सूची—`<dt>` शब्द व `<dd>` अर्थ के लिए)। सूचियों को एक-दूसरे के भीतर नेस्ट कर सब-मेनू बनाए जा सकते हैं।',
         en: 'HTML supports three list structures: `<ul>` (unordered bullets, great for menus), `<ol>` (ordered steps), and `<dl>` (description lists pairing `<dt>` terms with `<dd>` definitions). Lists nest cleanly to represent hierarchical outlines.',
+        simpleHi: 'बस तीन तरह की लिस्ट और सारा काम सेट! जहां क्रम मायने न रखे (जैसे नेविगेशन मेन्यू या फीचर्स) वहां `<ul>`; जहां स्टेप 1-2-3 ज़रूरी हो वहां `<ol>`; और जहां शब्द व उसकी परिभाषा (`<dt>` + `<dd>`) दिखानी हो वहां `<dl>`।',
+        simpleEn: 'Three simple lists cover almost every scenario: `<ul>` when order doesn\'t matter (nav menus, feature bullets), `<ol>` when steps must stay numbered, and `<dl>` when pairing terms (`<dt>`) with definitions (`<dd>`).',
       ),
       codeSnippet:
           '<dl>\n  <dt>HTML5</dt>\n  <dd>Defines semantic structure of web pages.</dd>\n</dl>',
@@ -108,6 +120,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'सारणीबद्ध डेटा (जैसे फीस चार्ट, टाइमटेबल, मार्कशीट) को `<table>` में दिखाना चाहिए—पेज लेआउट के लिए नहीं। तालिका को `<caption>`, `<thead>`, `<tbody>`, `<tfoot>` में बांटें और हेडर सेल `<th>` में `scope="col"` या `scope="row"` लगाएं ताकि स्क्रीन रीडर पंक्ति व स्तंभ का संबंध पढ़ सके।',
         en: 'Reserve `<table>` strictly for tabular data (timetables, invoices, marksheets)—never page layout. Group rows semantically inside `<caption>`, `<thead>`, `<tbody>`, and `<tfoot>`, and mark headers using `<th>` with `scope="col"` or `scope="row"`.',
+        simpleHi: 'एक सुनहरा नियम: `<table>` सिर्फ असली डेटा (फीस चार्ट, टाइमटेबल, मार्कशीट) के लिए है—पूरा वेब पेज डिज़ाइन करने के लिए कभी नहीं! उसके लिए Flexbox/Grid हैं। और अपनी टेबल को साफ-सुथरे ढंग से `<caption>`, `<thead>`, `<tbody>` व `<tfoot>` में बांटें, तथा हेडर `<th>` पर `scope="col"` लगाएं ताकि हर यूज़र को डेटा आराम से समझ आए।',
+        simpleEn: 'One golden rule: save `<table>` strictly for real tabular data like marksheets or schedules—never for page layout (that\'s what Flexbox and Grid do). Wrap rows cleanly inside `<caption>`, `<thead>`, `<tbody>`, and `<tfoot>`, and put `scope="col"` or `scope="row"` on `<th>` so screen readers connect values to headers effortlessly.',
       ),
       codeSnippet:
           '<table>\n  <caption>ADCA Semester Results</caption>\n  <thead><tr><th scope="col">Subject</th><th scope="col">Marks</th></tr></thead>\n  <tbody><tr><td>Excel</td><td>92</td></tr></tbody>\n  <tfoot><tr><td colspan="2">Pass Division: Distinction</td></tr></tfoot>\n</table>',
@@ -122,6 +136,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'हर जगह `<div class="header">` लिखने के बजाय HTML5 अर्थपूर्ण लैंडमार्क टैग प्रदान करता है: `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`, और `<figure>`। प्रत्येक पेज पर केवल एक मुख्य `<main>` होना चाहिए। ये टैग SEO रैंकिंग, कीबोर्ड नेविगेशन और कोड पठनीयता को काफी बेहतर बनाते हैं।',
         en: 'Instead of generic `<div>` soup, HTML5 offers landmark elements that convey structural meaning: `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`, and `<figure>`. Use exactly one `<main>` landmark per page to improve SEO indexing, accessibility, and maintainability.',
+        simpleHi: 'हर चीज़ में `<div class="box">` ठूंसने को डेवलपर्स मज़ाक में "div soup" कहते हैं। HTML5 के Semantic टैग्स सीधे कमरों पर नेमप्लेट लगाने जैसे हैं: `<header>`, `<nav>`, `<main>` (पेज में बस एक), `<article>`, `<section>`, `<aside>` और `<footer>`। इससे कोड खुद पढ़ने में आसान होता है, Google SEO बेहतर करता है और स्क्रीन रीडर सीधे सही हिस्से पर कूद पाते हैं।',
+        simpleEn: 'Developers joke about wrapping everything in endless `<div>` tags as "div soup." HTML5 semantic landmarks label every room cleanly: `<header>`, `<nav>`, one `<main>` per page, `<article>`, `<section>`, `<aside>`, and `<footer>`. Your code becomes self-explanatory, screen readers navigate smoothly, and search engines love it.',
       ),
       keyPoints: [
         BilingualText(hi: '`<article>`: स्वतंत्र रूप से साझा करने योग्य कंटेंट (ब्लॉग पोस्ट, समाचार कार्ड)।', en: '`<article>`: Self-contained reusable content (blog post, product card, news item).'),
@@ -139,6 +155,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'वेब पर उपयोगकर्ता से डेटा लेने के लिए `<form action="/submit" method="POST">` का उपयोग होता है। हर `<input>` को `<label for="id">` से जोड़ना अनिवार्य है ताकि क्लिक करने पर इनपुट फोकस हो और स्क्रीन रीडर उसे पहचान सके। HTML5 में `email`, `number`, `date`, `url`, `tel`, `range`, `color`, और `search` जैसे विशेष इनपुट टाइप उपलब्ध हैं जो मोबाइल पर उपयुक्त कीबोर्ड खोलते हैं।',
         en: 'Forms collect user submissions via `<form action="/submit" method="POST">`. Always bind every control to a `<label for="...">` matching its `id` for usability and screen-reader clarity. Native HTML5 types—`email`, `number`, `date`, `url`, `tel`, `range`, `color`, and `search`—optimize mobile keyboards automatically.',
+        simpleHi: 'लॉगिन, रजिस्ट्रेशन, या कॉन्टैक्ट फॉर्म—हर जगह `<form>` काम आता है। एक प्रो आदत हमेशा रखो: हर `<input>` को `<label for="id">` से ज़रूर जोड़ो। इससे यूज़र लेबल पर क्लिक करते ही टाइप कर पाएगा। और हमेशा सही HTML5 इनपुट टाइप (`email`, `tel`, `date`, `number`) चुनो—मोबाइल पर अपने आप वही सही कीबोर्ड खुल जाएगा!',
+        simpleEn: 'Forms are how users talk back to your website. Always link every `<input>` with a matching `<label for="...">`—it boosts tap area and helps screen readers announce the field. Use specific HTML5 input types like `email`, `tel`, `date`, and `number` so mobile users automatically get the right keyboard.',
       ),
       codeSnippet:
           '<form action="/register" method="POST">\n  <label for="email">Email Address</label>\n  <input id="email" name="email" type="email" autocomplete="email" required>\n  <button type="submit">Register</button>\n</form>',
@@ -153,6 +171,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'JavaScript लिखे बिना ही HTML5 एट्रिब्यूट्स द्वारा बुनियादी डेटा जांच की जा सकती है: `required` (खाली नहीं छोड़ सकते), `minlength`/`maxlength` (टेक्स्ट लंबाई), `min`/`max`/`step` (संख्या सीमा), और `pattern` (रेगुलर एक्सप्रेशन मिलान)। ध्यान दें कि सुरक्षा हेतु अंतिम सत्यापन हमेशा सर्वर साइड पर भी होना चाहिए।',
         en: 'HTML5 enforces immediate client-side constraints without JavaScript: `required`, `minlength`/`maxlength`, `min`/`max`/`step`, and `pattern` (regex validation). Remember that client-side checks improve UX only—critical validation must always be repeated server-side.',
+        simpleHi: 'छोटी-मोटी जांच के लिए JavaScript लिखने की ज़रूरत ही नहीं! बस HTML टैग में `required`, `minlength`, `maxlength`, `min`/`max` या 6-अंक के PIN जैसा `pattern` जोड़ दो—ब्राउज़र गलत फॉर्म वहीं रोक देगा। पर एक सिक्योरिटी सच याद रखना: यह सिर्फ यूज़र की सुविधा है; असली चेकिंग हमेशा सर्वर साइड पर भी दोबारा करनी पड़ती है।',
+        simpleEn: 'You don\'t need JavaScript for basic form checks. Drop `required`, `minlength`/`maxlength`, `min`/`max`, or a regex `pattern` (like a 6-digit PIN) right onto your input, and the browser blocks sloppy submissions instantly. Just remember the golden security rule: always re-validate on the server too, since browser checks can be bypassed.',
       ),
       codeSnippet:
           '<input type="tel" name="pin" pattern="[0-9]{6}" title="Enter 6-digit PIN" required>',
@@ -167,6 +187,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'चित्र जोड़ते समय `alt` एट्रिब्यूट अनिवार्य है—यह एक्सेसिबिलिटी और इमेज न लोड होने पर वैकल्पिक विवरण देता है। लेआउट शिफ्ट (CLS) रोकने हेतु `width` व `height` और परफॉर्मेंस हेतु `loading="lazy"` जोड़ें। `<video>` और `<audio>` टैग बिना किसी बाहरी प्लगइन के मीडिया चलाते हैं; `<source>` से एकाधिक फॉर्मेट (MP4, WebM) दिए जा सकते हैं।',
         en: 'Every `<img>` needs an `alt` description for accessibility and SEO. Specify `width`/`height` to prevent layout shift (CLS) and add `loading="lazy"` for below-the-fold images. Native `<video>` and `<audio>` tags play media directly in browsers with multiple `<source>` fallbacks and `<track>` captions.',
+        simpleHi: 'हर `<img>` में तीन स्मार्ट चीज़ें डालो: साफ `alt` टेक्स्ट (SEO व स्क्रीन रीडर के लिए), `width`/`height` (ताकि लोड होते वक्त पेज उछले नहीं), और नीचे वाली इमेज पर `loading="lazy"` (ताकि साइट तेज़ खुले)। और ऑडियो/वीडियो के लिए अब कोई प्लगइन नहीं चाहिए—सीधे `<video controls>` और `<audio>` टैग लगाओ, साथ में `<track>` से सबटाइटल भी जोड़ सकते हो।',
+        simpleEn: 'Give every `<img>` the pro trio: descriptive `alt` text (for accessibility and SEO), `width`/`height` (so the layout doesn\'t jump while loading), and `loading="lazy"` for below-the-fold shots. For media, native `<video>` and `<audio>` tags run smoothly with zero plugins—just include `<source>` fallbacks and `<track>` captions.',
       ),
       codeSnippet:
           '<video controls width="640" poster="thumb.jpg">\n  <source src="lesson.mp4" type="video/mp4">\n  <track kind="captions" src="hi.vtt" srclang="hi" label="Hindi">\n</video>',
@@ -181,6 +203,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'एक्सेसिबिलिटी यह सुनिश्चित करती है कि दिव्यांग उपयोगकर्ता (जैसे दृष्टिबाधित या केवल कीबोर्ड चलाने वाले) भी वेबसाइट का समान रूप से उपयोग कर सकें। पहला नियम है: हमेशा मूल सिमेंटिक HTML उपयोग करें (`<button>` बनाम `<div onclick>`). केवल वहीं `aria-label` या `aria-live` लगाएं जहां मूल HTML अर्थ पर्याप्त न हो।',
         en: 'Web accessibility (a11y) ensures users with visual, auditory, motor, or cognitive disabilities can navigate sites effectively. Follow the first rule of ARIA: prefer native semantic HTML (`<button>` over `<div onclick>`) whenever possible. Use attributes like `aria-label` and `aria-expanded` only to supplement missing context.',
+        simpleHi: 'अच्छी वेबसाइट वही है जिसे हर कोई इस्तेमाल कर सके—चाहे वह माउस चलाए, सिर्फ कीबोर्ड का `Tab` दबाए, या स्क्रीन रीडर सुने। Accessibility (a11y) का पहला सीधा नियम: हमेशा असली बटन `<button>` बनाओ, `<div onclick>` कभी नहीं! और जहाँ सिर्फ आइकन दिखे (जैसे क्रॉस `X`), वहाँ `aria-label="Close menu"` लिखना मत भूलना।',
+        simpleEn: 'Great websites work for *everyone*—whether they tap a screen, tab through with a keyboard, or rely on a screen reader. Follow ARIA rule #1: always use native HTML (`<button>`, not `<div onclick>`). Only reach for `aria-label` when visual meaning is missing, like on an icon-only Close button.',
       ),
       keyPoints: [
         BilingualText(hi: 'केवल आइकन वाले बटन पर `aria-label="Close menu"` अवश्य लिखें।', en: 'Label icon-only buttons explicitly using `aria-label="Close menu"`.'),
@@ -197,6 +221,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: 'सर्च इंजन (जैसे Google) आपके पेज का विषय समझने के लिए `<title>`, `<meta name="description">`, `<h1>`–`<h3>` संरचना, सिमेंटिक टैग्स, वर्णनात्मक `alt` टेक्स्ट और स्वच्छ URL पर निर्भर करते हैं। सोशल मीडिया पर सुंदर प्रीव्यू कार्ड दिखाने हेतु Open Graph मेटा टैग्स (`og:title`, `og:description`, `og:image`) जोड़े जाते हैं।',
         en: 'Search engines parse `<title>`, `<meta name="description">`, logical heading outlines, semantic landmarks, descriptive `alt` attributes, and clean link text to rank pages accurately. Add Open Graph meta tags (`og:title`, `og:description`, `og:image`) for rich social sharing previews.',
+        simpleHi: 'Google आपके पेज को आँखों से नहीं, बल्कि आपके HTML टैग्स से पढ़ता है! अच्छा `<title>`, साफ `<meta name="description">`, क्रम वाली हेडिंग और सही `alt` टेक्स्ट—यही असली On-Page SEO की नींव हैं। और अगर चाहते हो कि WhatsApp या LinkedIn पर लिंक शेयर करते ही बढ़िया फोटो और हेडलाइन वाला कार्ड खुले, तो Open Graph टैग्स (`og:title`, `og:image`) ज़रूर लगाओ।',
+        simpleEn: 'Google reads your HTML, not your screenshots. Strong `<title>` tags, clear meta descriptions, logical headings, and descriptive `alt` text form the backbone of On-Page SEO. Want crisp preview cards when someone shares your link on WhatsApp or LinkedIn? Add Open Graph tags (`og:title`, `og:description`, `og:image`).',
       ),
       codeSnippet:
           '<meta name="description" content="Complete ADCA course notes and practical labs.">\n<meta property="og:title" content="ADCA Learning Portal">',
@@ -211,6 +237,8 @@ const Chapter adcaCh04 = Chapter(
       content: BilingualText(
         hi: '`GET` विधि फॉर्म डेटा को URL की क्वेरी स्ट्रिंग (`?q=html5`) में भेजती है, अतः यह केवल सर्च/फिल्टर के लिए उपयुक्त है। `POST` विधि डेटा को HTTP अनुरोध बॉडी में भेजती है—पासवर्ड, लॉगिन और पंजीकरण फॉर्म के लिए हमेशा `POST` चुनें। बाहरी पेज एम्बेड करने वाले `<iframe>` में सुरक्षा हेतु `sandbox` और `title` एट्रिब्यूट लगाएं।',
         en: '`GET` appends form fields to the URL query string (`?q=html5`), making it suitable strictly for non-sensitive searches and filters. `POST` sends payloads inside the HTTP request body—always use `POST` for logins, registrations, and sensitive data. Secure embedded `<iframe>` elements with `title` and `sandbox` attributes.',
+        simpleHi: 'यह गलती कभी मत करना! `GET` फॉर्म का सारा डेटा सीधे URL (`?q=html5`) में खुला दिखा देता है—इसलिए यह सिर्फ सर्च बार या फिल्टर के लिए ठीक है। पासवर्ड, लॉगिन या कोई भी प्राइवेट डेटा भेजने के लिए हमेशा `POST` इस्तेमाल करें। और किसी दूसरी साइट का `<iframe>` लगाएं तो सुरक्षा के लिए `sandbox` व `title` लगाना न भूलें।',
+        simpleEn: 'Keep this rule locked in: `GET` puts form data right in the visible URL (`?q=html5`), so save it strictly for searches and filters. For logins, passwords, or registrations, always use `POST` so data travels inside the request body. Whenever you embed an `<iframe>`, protect your page with `sandbox` and a clear `title`.',
       ),
     ),
   ],

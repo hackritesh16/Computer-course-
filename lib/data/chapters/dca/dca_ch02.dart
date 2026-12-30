@@ -15,6 +15,8 @@ const Chapter dcaCh02 = Chapter(
   introduction: BilingualText(
     hi: 'एक ऑपरेटिंग सिस्टम केवल कंप्यूटर चालू करने और फाइलें खोलने का माध्यम नहीं है, बल्कि यह संपूर्ण सिस्टम की सुरक्षा, प्रदर्शन, हार्डवेयर प्रबंधन और उपयोगकर्ता नियंत्रण की रीढ़ होता है। DCA स्तर पर एक कुशल ऑपरेटर को Windows के ग्राफिकल एडमिनिस्ट्रेशन टूल्स (Control Panel, Task Manager, Computer Management) के साथ-साथ Command Prompt (CMD) के तेज़ और शक्तिशाली कमांड्स का भी व्यावहारिक ज्ञान होना चाहिए। यह अध्याय आपको सिस्टम प्रशासन, ट्रबलशूटिंग और कमांड-लाइन वर्कफ़्लो में दक्ष बनाएगा।',
     en: 'An operating system does far more than boot a computer and open files—it is the backbone of system security, performance tuning, hardware management, and user access control. At the DCA level, a skilled operator must be comfortable with both Windows graphical administration tools (Control Panel, Task Manager, Computer Management) and the speed and precision of the Command Prompt (CMD). This chapter builds practical mastery over OS administration, troubleshooting, and command-line workflows.',
+    simpleHi: 'कंप्यूटर सिर्फ चालू करके फोल्डर खोलना तो हर कोई जानता है, लेकिन असली प्रोफेशनल तब बनते हैं जब कंप्यूटर हैंग हो जाए, ड्राइवर गायब हो या एक साथ 500 फाइलें संभालनी पड़ें और आप घबराए बिना तुरंत ठीक कर दें! इस चैप्टर में हम Windows के असली कंट्रोल रूम से आपकी दोस्ती करवाएँगे—Control Panel, Task Manager, Disk Management, Device Manager और काली स्क्रीन वाला दमदार Command Prompt (CMD)। जहाँ माउस से 10 मिनट लगते हैं, वहाँ एक CMD कमांड से 2 सेकंड में काम हो जाता है।',
+    simpleEn: 'Anyone can turn on a PC and double-click folders, but real competence shines when a system freezes, a driver breaks, or you need to organize 500 files fast. In this chapter, we tour the real control room of Windows: graphical tools like Control Panel, Task Manager, Disk Management, and Device Manager—plus the surprisingly fast Command Prompt (CMD). Once you get comfortable with both mouse-driven tools and quick text commands, troubleshooting becomes second nature.',
   ),
   durationMinutes: 95,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'ऑपरेटिंग सिस्टम (OS) हार्डवेयर और उपयोगकर्ता के बीच एक संसाधन प्रबंधक (Resource Manager) के रूप में काम करता है। यह तय करता है कि किस प्रोग्राम को कितना CPU समय, कितनी RAM और कौन-सा हार्डवेयर डिवाइस मिलेगा। साथ ही यह सुरक्षा नीतियों, फाइल सिस्टम और त्रुटि हैंडलिंग की देखरेख करता है।',
         en: 'An operating system acts as a resource manager bridging hardware and users. It allocates CPU cycles, RAM, and peripheral devices fairly among running programs while enforcing security policies, maintaining the file system, and handling runtime errors.',
+        simpleHi: 'Operating System (OS) को एक बड़े दफ़्तर का समझदार मैनेजर मान लीजिए। आपके पास एक ही CPU, थोड़ी RAM और कुछ हार्डवेयर हैं, लेकिन एक साथ Chrome, Word, गाने और एंटीवायरस सब काम करना चाहते हैं। OS सबको बारी-बारी से सही समय और जगह बाँटता है ताकि कोई आपस में टकराए नहीं, फाइलें सही जगह सेव रहें और कोई बिना इजाज़त सिस्टम की सेटिंग न बिगाड़े।',
+        simpleEn: 'Think of the Operating System as a calm office manager running the show behind the scenes. You have one CPU, limited RAM, and a handful of devices—yet browsers, Word, music, and updates all demand attention at once. The OS decides who gets how much CPU time and memory, keeps files neatly organized, enforces security rules, and steps in cleanly when an app hits an error.',
       ),
       keyPoints: [
         BilingualText(hi: 'Process Management: प्रोग्राम निष्पादन, मल्टीटास्किंग और शेड्यूलिंग।', en: 'Process Management: execution, multitasking, and CPU scheduling.'),
@@ -46,6 +50,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'Control Panel Windows का पारंपरिक केंद्रीय प्रबंधन केंद्र है जहाँ हार्डवेयर, प्रोग्राम इंस्टॉलेशन, नेटवर्क सेटिंग्स, पावर विकल्प और क्षेत्रीय भाषा जैसी सेटिंग्स मिलती हैं। आधुनिक Windows 10/11 में नया Settings ऐप (Win + I) अधिकांश दैनिक नियंत्रण प्रदान करता है, जबकि गहन प्रशासनिक विकल्प अभी भी Control Panel व Administrative Tools में रहते हैं।',
         en: 'Control Panel is Windows\' classic configuration hub housing applets for hardware, software installation, networking, power plans, and regional settings. In Windows 10/11, the modern Settings app (Win + I) handles everyday options, while deeper legacy configuration remains in Control Panel and Administrative Tools.',
+        simpleHi: 'Windows 10 और 11 में सेटिंग्स बदलने के दो रास्ते होते हैं। रोज़ के आसान काम—जैसे वाई-फाई जोड़ना, थीम बदलना या स्क्रीन की ब्राइटनेस—आप नए Settings ऐप (Win + I) से झटपट कर सकते हैं। लेकिन जब प्रोग्राम हटाना हो, पावर प्लान ठीक करना हो या पुरानी गहराई वाली नेटवर्क व हार्डवेयर सेटिंग देखनी हो, तब आज भी पुराना भरोसेमंद Control Panel सबसे काम आता है।',
+        simpleEn: 'In Windows 10 and 11, you effectively have two toolboxes for tuning your PC. The modern Settings app (Win + I) is clean and great for everyday tweaks like Wi-Fi, Bluetooth, and display options. Whenever you need deeper classic controls—like detailed power plans, legacy network adapters, or uninstalling older desktop apps—the trusty Control Panel is still where pros go.',
       ),
       keyPoints: [
         BilingualText(hi: 'Programs and Features (`appwiz.cpl`): सॉफ्टवेयर अनइंस्टॉल या रिपेयर करने के लिए।', en: 'Programs and Features (`appwiz.cpl`): uninstall or repair installed software.'),
@@ -64,6 +70,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'Task Manager (Ctrl + Shift + Esc) किसी भी समय सिस्टम में चल रहे ऐप्स, बैकग्राउंड प्रोसेस और हार्डवेयर उपयोग (CPU, RAM, Disk, Network, GPU) का रीयल-टाइम दृश्य देता है। यदि कोई प्रोग्राम हैंग (Not Responding) हो जाए, तो Task Manager से सुरक्षित रूप से उसे बंद (End Task) किया जा सकता है।',
         en: 'Task Manager (Ctrl + Shift + Esc) provides a live view of active applications, background processes, and hardware utilization across CPU, RAM, Disk, Network, and GPU. When an application freezes ("Not Responding"), administrators use Task Manager to terminate it cleanly.',
+        simpleHi: 'जब कंप्यूटर अचानक धीमा हो जाए या कोई सॉफ्टवेयर "Not Responding" कहकर अटक जाए, तो पावर बटन दबाने से पहले हमेशा Task Manager (Ctrl + Shift + Esc) खोलिए! यह कंप्यूटर के डैशबोर्ड जैसा है—तुरंत दिख जाता है कि कौन-सा ऐप आपकी पूरी CPU या RAM खा रहा है। बस उसे सेलेक्ट करके End Task कीजिए, बाकी काम सुरक्षित रहता है और पूरा PC रीस्टार्ट करने की नौबत नहीं आती।',
+        simpleEn: 'Next time your PC slows to a crawl or an app freezes with "Not Responding," resist hitting the power button—press Ctrl + Shift + Esc to open Task Manager! It acts like a live health monitor showing exactly which app is hogging your CPU, RAM, Disk, or Network. Select the culprit, click End Task, and save yourself a full reboot.',
       ),
       keyPoints: [
         BilingualText(hi: 'Processes टैब: किस ऐप ने कितनी CPU/RAM ली है, देखें और End Task करें।', en: 'Processes tab: inspect resource usage per app and end unresponsive tasks.'),
@@ -82,6 +90,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'एक कंप्यूटर पर कई उपयोगकर्ता सुरक्षित ढंग से काम कर सकें, इसके लिए Windows में अलग-अलग User Accounts बनाए जाते हैं। प्रत्येक अकाउंट का अपना Desktop, Documents, Downloads और निजी सेटिंग्स प्रोफाइल होता है। सुरक्षा का स्वर्णिम नियम है: दैनिक कार्य के लिए Standard यूज़र का उपयोग करें और सिस्टम बदलाव हेतु ही Administrator अधिकार अपनाएँ।',
         en: 'User accounts let multiple people share one PC securely, each with an isolated profile containing private Desktop, Documents, and settings. Under the Principle of Least Privilege, everyday work should use a Standard account while reserving Administrator privileges strictly for system configuration and software installation.',
+        simpleHi: 'अगर घर या ऑफिस में एक ही कंप्यूटर कई लोग चलाते हैं, तो सबका अलग-अलग User Account बनाना समझदारी है—सबको अपना निजी Desktop और Documents मिलता है ताकि किसी की फाइल कोई गलती से न डिलीट करे। एक सुनहरा सुरक्षा नियम (Least Privilege) भी याद रखिए: रोज़ के काम के लिए Standard अकाउंट काफी है। Administrator वाला बड़ा अधिकार सिर्फ तभी इस्तेमाल करें जब कोई नया सॉफ्टवेयर डालना या बड़ी सेटिंग बदलनी हो—इससे वायरस भी आसानी से नुकसान नहीं पहुँचा पाता।',
+        simpleEn: 'When multiple people share one computer, separate User Accounts give everyone their own private Desktop, Downloads, and settings—no accidental deletions! Follow the golden rule called Least Privilege: use a Standard account for everyday browsing and typing, and save the powerful Administrator account only for installing software or changing system settings. That way, even a sneaky virus cannot freely mess with your whole PC.',
       ),
       keyPoints: [
         BilingualText(hi: 'Administrator Account: पूर्ण नियंत्रण—सॉफ्टवेयर इंस्टॉल, यूज़र बनाना और सुरक्षा नीति बदलना।', en: 'Administrator Account: full control over software installs, users, and security settings.'),
@@ -99,6 +109,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'Disk Management (`diskmgmt.msc`) हार्ड डिस्क या SSD को अलग-अलग ड्राइव (C:, D:, E:) में विभाजित (Partition), फॉर्मेट और ड्राइव लेटर बदलने का काम करता है। Windows का मुख्य फाइल सिस्टम NTFS (New Technology File System) है जो फ़ाइल परमिशन, एन्क्रिप्शन, कम्प्रेशन और बड़ी फाइलों को सपोर्ट करता है।',
         en: 'Disk Management (`diskmgmt.msc`) enables administrators to create, shrink, extend, format partitions, and assign drive letters (C:, D:, E:). Windows primarily relies on NTFS (New Technology File System), which supports file-level permissions, journaling, encryption, compression, and very large files.',
+        simpleHi: 'एक बड़ी हार्ड डिस्क या SSD को एक ही कमरे की तरह छोड़ने के बजाय हम उसे C:, D:, E: जैसे अलग कमरों (Partitions) में बाँट देते हैं—ताकि Windows की फाइलें C: में रहें और आपका निजी डेटा D: में सुरक्षित रहे! यह काम Disk Management (`diskmgmt.msc`) करता है। रही बात NTFS बनाम FAT32 की: Windows की ड्राइव्स NTFS पर चलती हैं क्योंकि इसमें सुरक्षा परमिशन, बड़ी फाइलें (4 GB से ऊपर!) और डेटा रिकवरी सब मिलता है, जबकि पुराना FAT32 सिर्फ छोटी पेन ड्राइव के लिए ठीक है जहाँ हर डिवाइस उसे पढ़ सके।',
+        simpleEn: 'Instead of leaving your entire SSD as one giant room, Disk Management (`diskmgmt.msc`) lets you put up neat partitions—like C: for Windows and D: for your personal files—and even rename drive letters or format drives. Windows uses NTFS under the hood because it handles huge files, folder permissions, encryption, and crash recovery. Older FAT32 still pops up on small USB drives for compatibility, but it cannot even hold a single file larger than 4 GB.',
       ),
       keyPoints: [
         BilingualText(hi: 'FAT32 में अधिकतम एकल फाइल आकार 4 GB से कम होना आवश्यक है।', en: 'FAT32 limits individual file sizes to a maximum of just under 4 GB.'),
@@ -116,6 +128,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'Device Manager (`devmgmt.msc`) कंप्यूटर से जुड़े सभी हार्डवेयर (डिस्प्ले, ऑडियो, नेटवर्क, USB, प्रिंटर) की स्थिति दिखाता है। किसी डिवाइस के सामने पीला त्रिकोण ड्राइवर त्रुटि या अनुपलब्धता दर्शाता है। Services (`services.msc`) बैकग्राउंड प्रोग्रामों को नियंत्रित करता है जैसे Print Spooler या Windows Update।',
         en: 'Device Manager (`devmgmt.msc`) displays all connected hardware components such as display adapters, audio, network cards, USB controllers, and printers. A yellow warning icon signals a missing or malfunctioning driver. Services (`services.msc`) manages persistent background processes like Print Spooler and Windows Update.',
+        simpleHi: 'आवाज़ नहीं आ रही या वाई-फाई गायब हो गया? तुरंत Device Manager (`devmgmt.msc`) खोलकर देखिए। अगर किसी हार्डवेयर के आगे पीला त्रिकोण दिखे, तो समझ जाइए कि उसका Driver (जो Windows को हार्डवेयर से बात करना सिखाता है) गायब है या खराब हो गया है—यहीं से आप उसे Update या Reinstall कर सकते हैं। वहीं Services (`services.msc`) उन चुपचाप पीछे चलने वाले प्रोग्रामों की लिस्ट है, जैसे Print Spooler—प्रिंट अटक जाए तो बस इस सर्विस को Restart कर दीजिए!',
+        simpleEn: 'No sound, blurry screen, or dead Wi-Fi? Open Device Manager (`devmgmt.msc`) first. Every piece of hardware is listed there, and a tiny yellow warning triangle instantly flags a missing or broken driver—the translator Windows needs to talk to that part. Next door is Services (`services.msc`), which manages quiet background helpers like Print Spooler. When print jobs get stuck, restarting that single service often fixes it in seconds.',
       ),
       keyPoints: [
         BilingualText(hi: 'Driver Rollback: अपडेट के बाद हार्डवेयर खराब होने पर पिछला स्थिर ड्राइवर लौटाता है।', en: 'Driver Rollback: reverts a faulty driver update back to the previous working version.'),
@@ -132,6 +146,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'CLI (Command Line Interface) में उपयोगकर्ता माउस क्लिक करने के बजाय टेक्स्ट कमांड टाइप करके OS को सीधे निर्देश देता है। Windows में `cmd.exe` (Command Prompt) और आधुनिक `PowerShell` दो प्रमुख शेल हैं। प्रशासनिक कार्यों को तेज़ करने और बैच फाइल (.bat) से ऑटोमेट करने के लिए CLI अनिवार्य है।',
         en: 'In a CLI (Command Line Interface), users issue text commands instead of clicking menus and icons. Windows provides `cmd.exe` (Command Prompt) and the newer `PowerShell`. CLI excels at bulk operations, remote administration, troubleshooting, and automation via batch scripts (.bat).',
+        simpleHi: 'GUI (माउस से आइकन क्लिक करना) सीखने में आसान है, लेकिन CLI (Command Prompt में लिखकर आदेश देना) सुपर-फास्ट होता है! जैसे एक रेस्टोरेंट में फोटो वाला मेन्यू देखकर एक-एक चीज़ चुनने के बजाय सीधे वेटर को पूरा ऑर्डर बोल देना। Windows में इसके लिए पुराना लोकप्रिय `cmd.exe` और ज्यादा एडवांस `PowerShell` मिलते हैं। एक बार चार-पाँच कमांड याद हो गए, तो आप दोहराए जाने वाले काम `.bat` फाइल बनाकर अपने आप भी करवा सकेंगे।',
+        simpleEn: 'Clicking buttons in a GUI feels friendly, but typing directly in a CLI (Command Line Interface) feels like having superpowers for bulky tasks. Think of GUI as tapping through pictures on a menu, while CLI is telling the kitchen exactly what you want in one crisp line. Windows gives you classic Command Prompt (`cmd.exe`) and the more advanced `PowerShell`. Even better, you can stack commands inside a `.bat` file to automate boring chores.',
       ),
       advantages: [
         BilingualText(hi: 'कम मेमोरी व CPU उपयोग, अत्यधिक तेज़ निष्पादन।', en: 'Minimal resource overhead and rapid command execution.'),
@@ -152,6 +168,8 @@ const Chapter dcaCh02 = Chapter(
       content: BilingualText(
         hi: 'CMD खोलते समय आप जिस फोल्डर में होते हैं उसे Current Working Directory कहते हैं। इन मूलभूत कमांड्स से आप पूरे ड्राइव में घूम सकते हैं, नए फोल्डर बना सकते हैं और सामग्री देख सकते हैं। किसी कमांड की सहायता के लिए उसके आगे `/?` जोड़ें (जैसे `dir /?`)।',
         en: 'When CMD opens, you start inside the Current Working Directory. These core commands navigate drives, inspect contents, create folders, and remove directories. Append `/?` to any command (for example `dir /?`) to inspect its built-in syntax help.',
+        simpleHi: 'CMD खुलते ही जो रास्ता स्क्रीन पर लिखा दिखता है (जैसे `C:\\Users\\Raj>`), वह बस यह बताता है कि आप अभी किस फोल्डर के अंदर खड़े हैं। यहाँ माउस की जगह चार-पाँच छोटे शब्द आपको पूरा घूमने देते हैं: `dir` से देखो अंदर क्या है, `cd` से दूसरे फोल्डर में जाओ, `md` से नया फोल्डर बनाओ, और `rd` से खाली फोल्डर हटाओ। और अगर किसी कमांड का स्विच या flag भूल जाओ, तो घबराना मत—बस उसके आगे `/?` लगाकर एंटर दबाओ (जैसे `dir /?`), CMD खुद अपनी पूरी गाइड दिखा देता है!',
+        simpleEn: 'When CMD opens, the path shown on the prompt tells you which folder you are currently standing in—your Current Working Directory. From there, a handful of tiny commands let you walk around: `dir` peeks inside, `cd` steps into another folder, `md` creates a folder, and `rd` removes one. Ever forget a command\'s flags (switches like `/s` or `/p`)? Just tack on `/?` (for example `dir /?`) and CMD prints its own built-in cheat sheet!',
       ),
       codeSnippet: '''C:\\> D:                 (Switch to D: drive)
 D:\\> cd DCA_Lab         (Change directory into DCA_Lab)
@@ -172,6 +190,8 @@ D:\\DCA_Lab> cls         (Clear the CMD screen)''',
       content: BilingualText(
         hi: 'CMD से सैकड़ों फाइलों को वाइल्डकार्ड (`*` और `?`) की मदद से एक ही कमांड में प्रबंधित किया जा सकता है। उदाहरण के लिए `*.pdf` का अर्थ सभी PDF फाइलें होता है। ध्यान रहे कि `del` कमांड फाइलों को Recycle Bin में भेजे बिना सीधे हटाता है।',
         en: 'Using wildcards (`*` for any string and `?` for any single character), CMD manages hundreds of files in one command—for example, `*.pdf` matches every PDF file. Note that `del` permanently removes files without sending them to the Recycle Bin.',
+        simpleHi: 'मान लीजिए एक फोल्डर में 300 फोटो और PDF मिली हुई हैं और आपको सिर्फ PDF कॉपी करनी हैं। माउस से एक-एक चुनने के बजाय CMD में सिर्फ `*.pdf` लिखिए—यहाँ `*` का मतलब "कुछ भी कितने भी अक्षर" है (और `?` का मतलब ठीक एक अक्षर)! `copy`, `move`, `ren` और `attrib` से पूरा ढेर एक सेकंड में सेट हो जाता है। बस एक बड़ी सावधानी रखिए: CMD वाला `del` कमांड फाइल को Recycle Bin में नहीं भेजता, वह उसे सीधे हमेशा के लिए उड़ा देता है!',
+        simpleEn: 'Imagine a messy folder stuffed with 300 mixed files and you only want the PDFs. Instead of clicking endlessly, CMD wildcards do the heavy lifting: `*` stands for any number of characters (so `*.pdf` grabs every PDF), and `?` matches exactly one character. Commands like `copy`, `move`, `ren`, and `attrib` handle whole batches in a blink. Just be careful with `del`—it skips the Recycle Bin and wipes files permanently!',
       ),
       codeSnippet: '''copy report.txt D:\\Backup\\        (Copy single file)
 xcopy D:\\Work E:\\Backup /s /e     (Copy folders & subfolders)
@@ -191,6 +211,8 @@ attrib +h +r secret.txt           (Set Hidden and Read-only attributes)''',
       content: BilingualText(
         hi: 'इंटरनेट कनेक्टिविटी या सिस्टम त्रुटि जाँचने के लिए CMD में अंतर्निर्मित डायग्नोस्टिक कमांड्स मिलते हैं। ये किसी भी कंप्यूटर टेक्नीशियन के सबसे अधिक उपयोग होने वाले उपकरण हैं।',
         en: 'CMD includes powerful built-in utilities for diagnosing network connectivity, inspecting hardware/OS configuration, and repairing corrupted system files.',
+        simpleHi: 'हर अच्छे कंप्यूटर टेक्नीशियन की जेब में ये जादुई CMD औज़ार ज़रूर रहते हैं! इंटरनेट न चले तो `ipconfig` से अपना पता (IP address) देखिए और `ping` से चेक कीजिए कि सामने वाला सर्वर जवाब दे रहा है या नहीं। Windows में अजीब दिक्कत आने लगे तो `sfc /scannow` खुद टूटी हुई सिस्टम फाइलें ढूँढकर मरम्मत कर देता है। और `systeminfo` एक सेकंड में पूरे PC की कुंडली सामने रख देता है।',
+        simpleEn: 'Every IT technician relies on these built-in CMD diagnostic tools. When Wi-Fi acts up, `ipconfig` shows your network address and `ping` checks if you can actually reach another server. If Windows itself starts glitching, `sfc /scannow` scans and repairs corrupted system files automatically. And `systeminfo` gives you a full hardware and OS snapshot without hunting through menus.',
       ),
       keyPoints: [
         BilingualText(hi: '`ipconfig /all`: IP एड्रेस, सबनेट मास्क, डिफ़ॉल्ट गेटवे, DNS और MAC एड्रेस दिखाता है।', en: '`ipconfig /all`: displays IP address, subnet mask, gateway, DNS, and MAC address.'),
@@ -211,6 +233,8 @@ attrib +h +r secret.txt           (Set Hidden and Read-only attributes)''',
       content: BilingualText(
         hi: 'CMD में `>` ऑपरेटर किसी कमांड के आउटपुट को नई टेक्स्ट फाइल में सहेजता है, जबकि `>>` पुरानी फाइल के अंत में जोड़ता है। `|` (Pipe) एक कमांड के आउटपुट को दूसरे कमांड का इनपुट बनाता है। एकाधिक CMD कमांड्स को `.bat` फाइल में सहेजकर डबल-क्लिक से ऑटोमेट चलाया जा सकता है।',
         en: 'The `>` operator redirects command output into a file (overwriting it), while `>>` appends to an existing file. The pipe `|` feeds one command\'s output directly into another. Saving sequences of commands in a `.bat` file creates a runnable automation script.',
+        simpleHi: 'तीनों निशानों को पानी की पाइपलाइन जैसा समझिए! `>` स्क्रीन पर दिखने वाला रिज़ल्ट सीधे एक फाइल में सेव कर देता है (पुरानी फाइल हो तो उसे मिटाकर नया लिख देता है)। `>>` बड़ा शरीफ है—पुरानी बात मिटाए बिना उसके नीचे नई लाइन जोड़ देता है। और `|` (Pipe) एक कमांड का जवाब उठाकर तुरंत दूसरे कमांड को दे देता है (जैसे `dir | find "pdf"`)। जब आप ऐसे कई कमांड एक नोटपैड फाइल में लिखकर `.bat` नाम से सेव कर देते हैं, तो डबल-क्लिक करते ही सारा काम अपने आप चल पड़ता है!',
+        simpleEn: 'Think of these three symbols as simple plumbing for text output. A single `>` redirects a command\'s output straight into a file (overwriting whatever was there), while double `>>` politely adds it to the bottom without erasing old lines. The pipe `|` feeds the output of one command right into the next—handy for filtering results like `dir | find "pdf"`. Save a routine list of commands in a `.bat` file and one double-click runs the whole job automatically.',
       ),
       codeSnippet: '''@echo off
 title Daily Backup Check
@@ -229,6 +253,8 @@ pause''',
       content: BilingualText(
         hi: 'कंप्यूटर को सुरक्षित व तेज़ रखने के लिए नियमित रखरखाव आवश्यक है। Disk Cleanup (`cleanmgr`) अस्थायी फाइलें हटाता है, Defragment/Optimize Drives (`dfrgui`) HDD को व्यवस्थित और SSD को TRIM करता है। System Restore किसी खराब अपडेट या ड्राइवर से पहले के सुरक्षित रिस्टोर पॉइंट पर सिस्टम को वापस लौटाता है—व्यक्तिगत फाइलें बिना हटाए।',
         en: 'Routine maintenance keeps Windows reliable and responsive. Disk Cleanup (`cleanmgr`) removes temporary junk, Optimize Drives (`dfrgui`) defragments HDDs and TRIMs SSDs, and System Restore rolls system files and registry settings back to an earlier healthy restore point without deleting personal documents.',
+        simpleHi: 'जैसे बाइक या कार की टाइम पर सर्विसिंग ज़रूरी है, वैसे ही कंप्यूटर को भी थोड़ी देखभाल चाहिए। `cleanmgr` (Disk Cleanup) पुरानी कचरा टेम्परेरी फाइलें साफ कर देता है। `dfrgui` पुरानी हार्ड डिस्क (HDD) की बिखरी फाइलें सलीके से जमाता है और SSD में तेज़ी बनाए रखने के लिए TRIM चलाता है (SSD को कभी Defragment नहीं किया जाता!)। और अगर किसी गलत अपडेट से Windows गड़बड़ हो जाए, तो System Restore बिल्कुल टाइम मशीन जैसा है—आपकी फोटो-फाइलें छुए बिना कंप्यूटर को वापस सही तारीख़ वाले हाल में ले आता है।',
+        simpleEn: 'Just like servicing a bike keeps it smooth, Windows loves light maintenance. Disk Cleanup (`cleanmgr`) sweeps out temporary junk hogging space. Optimize Drives (`dfrgui`) neatly reorganizes scattered files on older HDDs while running safe TRIM upkeep on modern SSDs. And System Restore works like a tiny time machine—if a bad driver or update breaks Windows, it rewinds system settings back to a healthy day without touching your personal documents or photos.',
       ),
       keyPoints: [
         BilingualText(hi: '3-2-1 बैकअप नियम: 3 प्रतियाँ, 2 अलग मीडिया और 1 ऑफ-साइट/क्लाउड कॉपी।', en: '3-2-1 Backup Rule: 3 copies of data, on 2 different media, with 1 off-site/cloud copy.'),

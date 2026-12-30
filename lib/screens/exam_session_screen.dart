@@ -279,7 +279,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                             ),
                             const SizedBox(height: 14),
                             Text(
-                              q.prompt.resolve(hindi),
+                              q.prompt.resolve(hindi, style: c.learningStyle),
                               style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
@@ -353,7 +353,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                                     const SizedBox(width: 12),
                                     Expanded(
                                       child: Text(
-                                        opt.value.resolve(hindi),
+                                        opt.value.resolve(hindi, style: c.learningStyle),
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
@@ -643,6 +643,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
       questions: widget.questions,
       answers: _answers,
       hindi: c.hindi,
+      style: c.learningStyle,
     );
     c.saveExamResult(result);
 

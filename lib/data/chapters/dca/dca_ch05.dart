@@ -15,6 +15,8 @@ const Chapter dcaCh05 = Chapter(
   introduction: BilingualText(
     hi: 'प्रभावशाली विचार भी कमजोर प्रस्तुति के कारण श्रोताओं का ध्यान खो सकते हैं। MS PowerPoint विचारों को दृश्य कहानी (Visual Storytelling), स्पष्ट संरचना, SmartArt आरेखों, चार्ट्स और सुगम एनीमेशन के माध्यम से प्रस्तुत करने का अग्रणी सॉफ्टवेयर है। इस अध्याय में आप पेशेवर Slide Master प्रबंधन, सही Layout व Theme चयन, Transition व Animation में सटीक अंतर, Presenter View, हैंडआउट्स तथा विश्व-स्तरीय स्लाइड डिज़ाइन के सुनहरे नियम सीखेंगे।',
     en: 'Even brilliant ideas lose impact when delivered through cluttered slides. MS PowerPoint transforms raw concepts into clear visual stories using structured layouts, SmartArt diagrams, data charts, multimedia, and purposeful motion. In this chapter, you will master Slide Master branding, layouts and themes, Transitions vs Animations, hyperlinks and action buttons, Presenter View, handouts, and proven visual design principles.',
+    simpleHi: 'अच्छे से अच्छा आइडिया भी बोरिंग और टेक्स्ट से भरी स्लाइड्स की वजह से फेल हो सकता है! PowerPoint का असली काम पन्नों पर पैराग्राफ चिपकाना नहीं, बल्कि अपनी बात को एक साफ-सुथरी विज़ुअल कहानी की तरह सामने वाले के दिमाग में उतारना है। इस चैप्टर में हम प्रोफेशनल टूल्स सीखेंगे—Slide Master से एक साथ पूरी 50 स्लाइड्स की ब्रांडिंग, SmartArt और लिंक्ड चार्ट्स, Transition व Animation का सही इस्तेमाल, Presenter View और हैंडआउट/वीडियो एक्सपोर्ट।',
+    simpleEn: 'Even a great idea falls flat when buried inside crowded, messy slides. MS PowerPoint is not about pasting paragraphs onto rectangles—it is about telling a sharp visual story people actually remember. In this chapter, you will learn how pros build consistent decks with Slide Master, SmartArt, linked Excel charts, tasteful Transitions and Animations, interactive Action Buttons, Presenter View, and crisp PDF/video exports.',
   ),
   durationMinutes: 85,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'MS PowerPoint (`.pptx`) में प्रत्येक पृष्ठ को Slide कहते हैं। कार्य के अनुसार इसमें पाँच प्रमुख दृश्य (Views) होते हैं: Normal View (निर्माण व संपादन), Slide Sorter View (सभी स्लाइड्स के थंबनेल पुनर्व्यवस्थित करने हेतु), Notes Page, Reading View और Slide Show View (F5)।',
         en: 'Each page inside a PowerPoint deck (`.pptx`) is a Slide. Five core views support distinct stages: Normal View (editing), Slide Sorter View (reordering thumbnails and timing), Notes Page (speaker scripts), Reading View, and Slide Show View (F5 full-screen delivery).',
+        simpleHi: 'PowerPoint फाइल (`.pptx`) के हर पन्ने को Slide कहते हैं। काम के अलग-अलग पड़ाव पर इसके 5 Views बड़े काम आते हैं: नॉर्मल एडिटिंग के लिए Normal View, सारी स्लाइड्स का क्रम आगे-पीछे जमाने के लिए Slide Sorter View (सारे छोटे थंबनेल एक साथ दिखते हैं!), अपने बोलने वाले नोट्स लिखने के लिए Notes Page, आराम से पढ़ने के लिए Reading View, और स्टेज पर फुल-स्क्रीन चलाने के लिए Slide Show (`F5`)।',
+        simpleEn: 'Each page in a PowerPoint file (`.pptx`) is a Slide, and switching Views makes every stage smoother: Normal View is your workbench for building slides; Slide Sorter lays every thumbnail out like cards on a table so reordering is effortless; Notes Page holds your speaking script; Reading View previews inside a window; and `F5` launches full-screen Slide Show mode when it is showtime.',
       ),
       keyPoints: [
         BilingualText(hi: 'आधुनिक डिस्प्ले हेतु 16:9 Widescreen अनुपात मानक है (4:3 पुराना मानक)।', en: '16:9 Widescreen is the modern standard aspect ratio (4:3 is legacy).'),
@@ -44,6 +48,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Slide Master (View -> Slide Master) प्रेजेंटेशन का शीर्ष-स्तरीय ब्लूप्रिंट है। जब आप शीर्ष मास्टर स्लाइड पर कंपनी का लोगो, फॉन्ट जोड़ी, रंग, फुटर या पृष्ठभूमि जोड़ते हैं, तो वे सभी 50–100 स्लाइड्स पर एक साथ स्वतः लागू हो जाते हैं—अलग-अलग हर स्लाइड को संपादित करने की आवश्यकता नहीं पड़ती।',
         en: 'Slide Master (View -> Slide Master) is the top-level blueprint controlling an entire deck. Adding a logo, brand font, footer, background graphic, or color rule on the master slide applies instantly across every slide in the presentation, saving hours of repetitive editing.',
+        simpleHi: 'सोचिए आपके पास 60 स्लाइड्स हैं और कंपनी का लोगो हर स्लाइड के कोने में लगाना है। क्या आप 60 बार कॉपी-पेस्ट करेंगे? बिल्कुल नहीं! सीधे View -> Slide Master खोलिए और सबसे ऊपर वाली मुख्य मास्टर स्लाइड पर लोगो, फॉन्ट या फुटर एक बार लगा दीजिए। जैसे ही आप मास्टर व्यू बंद करेंगे, सभी 60 स्लाइड्स पर वह एक साथ बिल्कुल एक ही जगह लग जाएगा—बाद में बदलना हो तो भी बस एक जगह बदलिए!',
+        simpleEn: 'Need your company logo, brand font, and footer sitting cleanly on all 60 slides? Please do not paste them 60 times! Open View -> Slide Master and edit the single top master slide once. Close Master View and every slide in the entire deck inherits those exact changes automatically—and if the logo changes next month, you update it in one spot instead of sixty.',
       ),
       advantages: [
         BilingualText(hi: 'पूरी प्रस्तुति में एकरूप ब्रांडिंग व लोगो स्थिति सुनिश्चित होती है।', en: 'Guarantees unified branding and identical logo placement deck-wide.'),
@@ -60,6 +66,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Slide Layout तय करता है कि स्लाइड पर शीर्षक, बुलेट, चित्र या चार्ट बॉक्स कहाँ स्थित होंगे—जैसे Title Slide, Title and Content, Two Content, Comparison और Blank। Design टैब की Themes एक क्लिक में रंग पैलेट, फॉन्ट और इफेक्ट सेट बदलती हैं, जबकि Variants उसी थीम के अलग रंग संयोजन देते हैं।',
         en: 'Slide Layouts define structured content boxes—such as Title Slide, Title and Content, Two Content, Comparison, Section Header, and Blank. Themes on the Design tab swap colors, fonts, and effects coherently, while Variants supply alternate palettes for the same theme.',
+        simpleHi: 'Slide Layout एक बने-बनाए ढाँचे जैसा है—आपको खुद बॉक्स खींचकर एलाइन करने की ज़रूरत नहीं, बस तय कीजिए कि Title Slide चाहिए, दो चीज़ों की तुलना के लिए Comparison, या खाली स्लाइड के लिए Blank। ऊपर से Design टैब की Theme एक क्लिक में पूरी प्रेजेंटेशन का मूड (रंग, फॉन्ट, लुक) सजा देती है, और Variants उसी थीम के अलग कलर ऑप्शन देता है।',
+        simpleEn: 'Slide Layouts act like clean pre-measured templates—pick Title Slide, Two Content, Comparison, or Blank instead of dragging text boxes around awkwardly. On top of that, a Theme on the Design tab coordinates fonts, colors, and effects across every slide in one click, while Variants let you audition fresh color palettes without losing that unified look.',
       ),
     ),
     NoteSection(
@@ -72,6 +80,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'दर्शक स्लाइड पढ़ने नहीं, वक्ता को सुनने आते हैं। इसलिए स्लाइड्स को टेक्स्ट पैराग्राफ से भरने के बजाय संक्षिप्त, उच्च-कंट्रास्ट और दृश्य-प्रधान बनाना चाहिए। Whitespace (खाली स्थान) आँखों को आराम देता है और मुख्य संदेश पर ध्यान केंद्रित करता है।',
         en: 'Audiences come to listen to the speaker, not read walls of text. High-impact slides favor brevity, strong visual contrast, readable typography, and generous whitespace so every slide communicates one clear idea at a glance.',
+        simpleHi: 'एक सीधी बात हमेशा याद रखिए—ऑडियंस आपको सुनने आई है, स्क्रीन पर निबंध पढ़ने नहीं! अगर स्लाइड पर लंबे पैराग्राफ लिख देंगे, तो लोग पढ़ते रह जाएँगे और आपकी बात मिस कर देंगे। छोटे-छोटे पॉइंट्स लिखिए (6×6 रूल जैसी सादगी), साफ रंग चुनिए (गहरे पर हल्का या हल्के पर गहरा टेक्स्ट), और स्लाइड पर थोड़ी खुली खाली जगह (Whitespace) ज़रूर छोड़िए ताकि मुख्य बात एक सेकंड में आँखों को पकड़ में आ जाए।',
+        simpleEn: 'Never forget why people are in the room: they came to hear you speak, not read a textbook off the wall! Keep text punchy (roughly the 6×6 rule as a guide), pick high-contrast colors that stay readable from the back row, and embrace generous empty space (whitespace). Clean, uncluttered slides make you look instantly more confident.',
       ),
       keyPoints: [
         BilingualText(hi: '6×6 नियम: प्रति स्लाइड लगभग 6 बुलेट और प्रति बुलेट 6–8 शब्दों से अधिक न रखें।', en: '6×6 Rule: aim for at most ~6 concise bullets per slide and ~6–8 words per bullet.'),
@@ -90,6 +100,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'SmartArt (Insert -> SmartArt) साधारण बुलेट सूची को तुरंत आकर्षक आरेखों में बदल देता है। इसकी श्रेणियों में List, Process (चरणबद्ध प्रवाह), Cycle (दोहराए जाने वाले चक्र), Hierarchy (संगठन चार्ट), Relationship और Pyramid शामिल हैं।',
         en: 'SmartArt (Insert -> SmartArt) converts plain bullet lists into structured diagrams instantly. Key families include List, Process (step sequences), Cycle (recurring loops), Hierarchy (org charts), Relationship, and Pyramid.',
+        simpleHi: 'जब स्लाइड पर 4–5 बुलेट पॉइंट बोरिंग लगने लगें, तो SmartArt जादू कर देता है! पहले से लिखे पॉइंट्स पर राइट-क्लिक करके "Convert to SmartArt" दबाइए या Insert -> SmartArt चुनिए। स्टेप्स दिखाने के लिए Process, गोल घूमने वाले चक्र के लिए Cycle, और कंपनी के बॉस-से-टीम स्ट्रक्चर के लिए Hierarchy—कुछ ही सेकंड में स्लाइड किसी ग्राफिक डिज़ाइनर जैसी दिखने लगती है।',
+        simpleEn: 'Plain bullet lists get sleepy fast. SmartArt turns those same bullets into crisp visual diagrams in two clicks! Show step-by-step workflows with Process, looping lifecycles with Cycle, team structures with Hierarchy, or layered priorities with Pyramid—instant designer polish with zero drawing skills needed.',
       ),
       example: BilingualText(
         hi: 'आप Home -> Convert to SmartArt द्वारा पहले से लिखी बुलेट सूची को एक क्लिक में Process या Cycle आरेख बना सकते हैं।',
@@ -106,6 +118,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Insert -> Chart द्वारा आप सीधे PowerPoint में Column, Line या Pie चार्ट जोड़ सकते हैं। यदि डेटा पहले से Excel में है, तो Paste Special -> Link का उपयोग करके दोनों को जोड़ा जा सकता है जिससे Excel बदलते ही स्लाइड का चार्ट स्वतः अपडेट हो।',
         en: 'Use Insert -> Chart to place clean charts directly on slides, or paste an existing Excel chart using Link Data so updates inside the Excel workbook automatically refresh inside your presentation.',
+        simpleHi: 'अगर आपका बिक्री डेटा पहले से Excel में बना हुआ है, तो उसका स्क्रीनशॉट चिपकाने की गलती मत कीजिए! बल्कि कॉपी करके PowerPoint में "Link Data" के साथ पेस्ट कीजिए। इसका बड़ा फायदा ये है कि अगर मीटिंग से 5 मिनट पहले भी Excel में एक नंबर बदल गया, तो आपकी स्लाइड का चार्ट भी अपने आप अपडेट हो जाएगा!',
+        simpleEn: 'Please do not paste static screenshots of Excel charts! Insert a live chart directly—or paste your existing Excel chart using Link Data. That way, even if finance updates a number ten minutes before your meeting, one refresh updates your presentation chart automatically with zero rework.',
       ),
     ),
     NoteSection(
@@ -118,6 +132,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'उच्च-रिज़ॉल्यूशन चित्र, वेक्टर आइकन, छोटे डेमो वीडियो और ऑडियो स्लाइड को जीवंत बनाते हैं। Insert -> Video से क्लिप डालकर Trim Video, Start Automatically/On Click और Playback विकल्प सेट किए जा सकते हैं। Insert -> Screen Recording सॉफ्टवेयर ट्यूटोरियल दिखाने के लिए बहुत उपयोगी है।',
         en: 'High-resolution visuals, vector icons, and concise audio/video clips boost audience retention. Configure Playback options (Start On Click vs Automatically, Loop, Trim Video) carefully. Insert -> Screen Recording captures software demos directly onto a slide.',
+        simpleHi: 'साफ-सुथरी फोटो, छोटे वेक्टर आइकन और सटीक वीडियो क्लिप स्लाइड में जान डाल देते हैं। बस वीडियो डालकर Playback टैब से पहले से सेट कर लीजिए कि वह क्लिक पर चलेगा या अपने आप, और फालतू हिस्सा Trim Video से काट दीजिए ताकि स्टेज पर गड़बड़ न हो। और अगर किसी सॉफ्टवेयर का लाइव डेमो दिखाना हो, तो इंटरनेट पर भरोसा करने की बजाय Insert -> Screen Recording से पहले ही छोटा डेमो रिकॉर्ड कर लीजिए!',
+        simpleEn: 'Crisp images, sharp icons, and brief video clips keep audiences awake. Whenever you drop in a video, take ten seconds inside the Playback tab to trim dead air and pick Start On Click or Automatically so there are no awkward pauses live. For software demos, Insert -> Screen Recording lets you bake a reliable backup demo right onto the slide.',
       ),
       keyPoints: [
         BilingualText(hi: 'चित्र खींचते समय हमेशा कोने (Corner handle) से रिसाइज़ करें ताकि अनुपात (Aspect Ratio) न बिगड़े।', en: 'Always resize images from corner handles to prevent distortion.'),
@@ -134,6 +150,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Transition वह दृश्य प्रभाव है जो एक पूरी स्लाइड से अगली स्लाइड पर जाते समय दिखाई देता है—जैसे Fade, Push, Wipe या Morph। पेशेवर प्रस्तुतियों में पूरे डेक के लिए एक ही सूक्ष्म ट्रांजिशन (जैसे Fade या Morph) रखना सर्वोत्तम होता है।',
         en: 'A Transition controls the visual effect occurring as you move from one whole slide to the next—such as Fade, Push, Wipe, or Morph. Professional decks stay consistent with one subtle transition (like Fade or Morph) throughout.',
+        simpleHi: 'Transition और Animation में सबसे आसान फर्क याद रखिए: Transition पूरी स्लाइड बदलते समय दिखने वाला असर है—जैसे नाटक का एक पर्दा हटकर दूसरा सीन आना (Fade, Push या शानदार Morph)। लेकिन हर स्लाइड पर अलग-अलग चमकदार उड़ने वाला इफेक्ट लगाना नौसिखियापन लगता है! प्रोफेशनल लोग पूरी प्रेजेंटेशन में सिर्फ एक हल्का और स्मूद ट्रांजिशन (जैसे Fade या Morph) रखते हैं।',
+        simpleEn: 'Here is the easiest way to tell Transitions from Animations: a Transition happens between two whole slides—like a smooth scene change in a movie. Avoid turning your deck into a circus with ten flashy wipes and origami folds; real pros stick to one calm, consistent transition like Fade or the sleek Morph effect from start to finish.',
       ),
       keyPoints: [
         BilingualText(hi: 'Duration से गति और "Advance Slide: On Mouse Click / After XX sec" से समय तय होता है।', en: 'Adjust Duration for speed and Advance Slide settings for manual click or automated kiosk timing.'),
@@ -150,6 +168,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Animation किसी एकल स्लाइड ऑब्जेक्ट (शीर्षक, बुलेट, चित्र, चार्ट) पर लागू गति प्रभाव होता है। Animation Pane क्रम, अवधि (Duration), विलंब (Delay) और ट्रिगर (On Click, With Previous, After Previous) नियंत्रित करता है।',
         en: 'Animations apply motion to individual objects inside a slide (titles, bullets, images, charts). The Animation Pane fine-tunes sequence order, duration, delay, and triggers (On Click, With Previous, After Previous).',
+        simpleHi: 'जहाँ Transition पूरी स्लाइड पर लगता है, वहीं Animation स्लाइड के अंदर मौजूद किसी एक चीज़ (जैसे एक बुलेट पॉइंट, फोटो या चार्ट) को चलाने के लिए होता है—इसके 4 टाइप हैं: Entrance (आना), Emphasis (ध्यान खींचना), Exit (जाना) और Motion Path (रास्ते पर चलना)। Animation Pane खोलकर आप आराम से तय कर सकते हैं कि कौन पहले आएगा और कौन किसके साथ या बाद में।',
+        simpleEn: 'Animations move individual objects inside a slide—a heading, a photo, or one bullet at a time. They come in four flavors: Entrance (appearing), Emphasis (calling attention), Exit (leaving), and Motion Path (moving along a track). Open the Animation Pane to choreograph the exact order, speed, and triggers (`On Click`, `With Previous`, or `After Previous`).',
       ),
       keyPoints: [
         BilingualText(hi: 'Entrance (हरा): ऑब्जेक्ट स्लाइड पर कैसे प्रवेश करे (जैसे Appear, Fade, Fly In)।', en: 'Entrance (Green): how an object appears on the slide.'),
@@ -168,6 +188,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'Ctrl + K से किसी टेक्स्ट या आकृति को वेब URL, दूसरी स्लाइड (जैसे Summary स्लाइड), अन्य फाइल या ईमेल से जोड़ा जा सकता है। Insert -> Shapes -> Action Buttons से क्लिक करने योग्य Home, Next, Back और Sound बटन तैयार कर कियोस्क या इंटरएक्टिव क्विज़ प्रस्तुतियाँ बनाई जाती हैं।',
         en: 'Hyperlinks (Ctrl + K) jump to websites, specific slides, external documents, or email links. Action Buttons (Home, Next, Previous, Back) under Insert -> Shapes make interactive navigation decks, training modules, and quizzes effortless.',
+        simpleHi: 'PowerPoint हमेशा एक सीधी लाइन में ही नहीं चलता—आप इसे किसी ऐप या वेबसाइट की तरह इंटरएक्टिव भी बना सकते हैं! `Ctrl + K` से किसी बटन या शब्द को सीधे किसी खास स्लाइड, PDF फाइल या वेबसाइट से जोड़ दीजिए। और Shapes में सबसे नीचे Action Buttons (Home, Next, Back) मिलते हैं—इनकी मदद से आप शानदार क्विज़ गेम या सेल्फ-लर्निंग कियोस्क डेक बना सकते हैं।',
+        simpleEn: 'Your presentation does not have to march strictly from Slide 1 to Slide 20! Press `Ctrl + K` to link any word or shape straight to a website, another slide, or a supporting PDF. Pair that with built-in Action Buttons (`Home`, `Next`, `Back`) under Insert -> Shapes, and suddenly you can build clickable training modules, menus, or interactive classroom quizzes.',
       ),
     ),
     NoteSection(
@@ -180,6 +202,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'दो स्क्रीन (लैपटॉप + प्रोजेक्टर) होने पर Presenter View वक्ता को वर्तमान स्लाइड, अगली स्लाइड का प्रीव्यू, Speaker Notes और टाइमर दिखाता है, जबकि दर्शकों को केवल साफ वर्तमान स्लाइड दिखाई देती है। Rehearse Timings पूरे डेक का समय अभ्यास कर स्वचालित स्लाइड अवधि रिकॉर्ड करता है।',
         en: 'With dual displays (laptop + projector), Presenter View shows the speaker current slide, next slide preview, Speaker Notes, and a timer—while audiences see only the active slide. Rehearse Timings records custom speaking durations per slide.',
+        simpleHi: 'स्टेज पर बोलते वक्त सबसे बड़ा हथियार है Presenter View! जब लैपटॉप प्रोजेक्टर से जुड़ा हो, तो दर्शकों को सिर्फ साफ-सुथरी स्लाइड दिखती है, लेकिन आपकी अपनी लैपटॉप स्क्रीन पर अगली स्लाइड का प्रीव्यू, आपके सीक्रेट Speaker Notes और चलता हुआ टाइमर सब दिखता है! स्टेज से पहले Rehearse Timings से एक बार समय के साथ अभ्यास भी कर लीजिए ताकि तय मिनट में बात पूरी हो सके। (लाइव चलते वक्त `B` दबाने से स्क्रीन काली और `W` दबाने से सफेद हो जाती है!)',
+        simpleEn: 'Presenter View feels like having a teleprompter nobody else can see! With a laptop hooked to a projector, the audience sees only your clean slide—while your laptop shows the next slide preview, your private Speaker Notes, and a running timer. Practice once with Rehearse Timings so you hit your exact time limit, and keep `B` (blank black screen) or `W` (white screen) handy whenever you want all eyes back on you.',
       ),
       keyPoints: [
         BilingualText(hi: 'शो के दौरान `B` से स्क्रीन काली (Black) और `W` से सफेद (White) हो जाती है ताकि ध्यान वक्ता पर रहे।', en: 'Press `B` to blank the screen to black or `W` for white during live Q&A.'),
@@ -196,6 +220,8 @@ const Chapter dcaCh05 = Chapter(
       content: BilingualText(
         hi: 'File -> Print के अंतर्गत Handouts विकल्प एक ही पृष्ठ पर 2, 3, 4 या 6 स्लाइड्स छापने देता है (3 Slides/Page में नोट्स लिखने की लाइनें भी होती हैं)। `.ppsx` (PowerPoint Show) फाइल डबल-क्लिक करते ही संपादन मोड की बजाय सीधे फुल-स्क्रीन स्लाइड शो में खुलती है। साथ ही डेक को PDF या MP4 वीडियो में एक्सपोर्ट किया जा सकता है।',
         en: 'Handouts under File -> Print place 2, 3, 4, or 6 slides per sheet (3-slide handouts include lined note areas). Saving as `.ppsx` (PowerPoint Show) launches straight into full-screen playback on double-click. Decks can also export cleanly to PDF or MP4 video.',
+        simpleHi: 'प्रेजेंटेशन खत्म होने पर उसे सही रूप में शेयर करना भी एक कला है! कागज़ बचाने के लिए Print में Handouts चुनकर एक पन्ने पर 3 या 6 स्लाइड्स छापिए (3 वाले ऑप्शन में ऑडियंस के नोट्स लिखने की लाइनें भी मुफ्त मिलती हैं!)। अगर किसी को ऐसी फाइल भेजनी हो जो डबल-क्लिक करते ही सीधे फुल-स्क्रीन शो की तरह खुले, तो उसे `.ppsx` (PowerPoint Show) में सेव करें। वरना बिना किसी झंझट के PDF या MP4 वीडियो बनाकर भेज दीजिए!',
+        simpleEn: 'How you share your finished deck matters just as much as how you build it. When printing for an audience, choose Handouts (3 slides per page even adds neat note lines beside each slide!). Want to send a deck that launches straight into full-screen playback on double-click? Save it as `.ppsx` (PowerPoint Show). And for universal sharing anywhere, export straight to PDF or MP4 video.',
       ),
     ),
   ],

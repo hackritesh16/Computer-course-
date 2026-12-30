@@ -78,6 +78,7 @@ class ExamEngine {
     required List<ExamQuestion> questions,
     required Map<String, dynamic> answers,
     required bool hindi,
+    LearningStyle style = LearningStyle.simple,
   }) {
     int correctCount = 0;
     int wrongCount = 0;
@@ -98,7 +99,7 @@ class ExamEngine {
       } else if (q.isChoiceQuestion && rawAnswer is int) {
         userAnswerText =
             (rawAnswer >= 0 && rawAnswer < q.options.length)
-                ? q.options[rawAnswer].resolve(hindi)
+                ? q.options[rawAnswer].resolve(hindi, style: style)
                 : '';
       } else {
         userAnswerText = rawAnswer.toString().trim();
@@ -119,12 +120,12 @@ class ExamEngine {
       details.add(
         ExamAnswerDetail(
           questionId: q.id,
-          promptHi: q.prompt.hi,
-          promptEn: q.prompt.en,
+          promptHi: q.prompt.resolve(true, style: style),
+          promptEn: q.prompt.resolve(false, style: style),
           userAnswer: userAnswerText,
-          correctAnswer: q.formattedCorrectAnswer(hindi),
-          explanationHi: q.explanation.hi,
-          explanationEn: q.explanation.en,
+          correctAnswer: q.formattedCorrectAnswer(hindi, style: style),
+          explanationHi: q.explanation.resolve(true, style: style),
+          explanationEn: q.explanation.resolve(false, style: style),
           correct: correct,
           skipped: isSkipped,
           marksAwarded: awarded,

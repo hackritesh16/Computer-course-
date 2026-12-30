@@ -128,7 +128,12 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const Spacer(),
                     LiquidPillBadge(
-                      label: hindi ? 'हिं / EN' : 'EN / हिं',
+                      label: controller.isSimpleStyle
+                          ? controller.tr('आसान भाषा', 'Simple')
+                          : controller.tr('किताबी भाषा', 'Textbook'),
+                      icon: controller.isSimpleStyle
+                          ? Icons.record_voice_over_rounded
+                          : Icons.menu_book_rounded,
                       color: AppColors.goldLight,
                     ),
                   ],

@@ -15,6 +15,8 @@ const Chapter adcaCh06 = Chapter(
   introduction: BilingualText(
     hi: 'कोडिंग केवल किसी भाषा का सिंटैक्स याद करना नहीं है, बल्कि किसी वास्तविक समस्या को तार्किक और चरणबद्ध हल में बदलने की कला है। ADCA के इस अध्याय में हम प्रोग्रामिंग की सार्वभौमिक नींव सीखेंगे जो Python, C, Java और JavaScript सभी पर समान रूप से लागू होती है। हम एल्गोरिदम और फ्लोचार्ट से शुरुआत करके वेरिएबल्स, डेटा टाइप्स, ऑपरेटर्स, कंडीशनल स्टेटमेंट्स, लूप्स, मॉड्यूलर फंक्शन्स और एरे/लिस्ट का अध्ययन करेंगे। साथ ही कंपाइलर बनाम इंटरप्रेटर की कार्यप्रणाली, त्रुटियों के प्रकार और प्रभावी डिबगिंग तकनीकों को Python एवं C के वास्तविक कोड उदाहरणों के माध्यम से समझेंगे।',
     en: 'Programming is fundamentally the craft of breaking real-world problems into unambiguous, logical steps—not merely memorizing syntax. This chapter builds universal programming foundations transferable across Python, C, Java, and JavaScript. Starting from algorithms and flowcharts, you will progress through variables, data types, operators, conditionals, loops, reusable functions, and arrays/lists. You will also compare compilers versus interpreters, categorize software bugs, and practice structured debugging using side-by-side Python and C examples.',
+    simpleHi: 'सच बताएं तो कोडिंग का मतलब अंग्रेज़ी जैसा सिंटैक्स रटना बिल्कुल नहीं है—असली खेल दिमाग से प्रॉब्लम को छोटे-छोटे साफ स्टेप्स में तोड़ना है! एक बार यह लॉजिक समझ आ जाए, फिर Python हो, C हो, Java या JavaScript—सब आसान लगने लगती हैं। इस अध्याय में हम एल्गोरिदम, फ्लोचार्ट, वेरिएबल, लूप्स, फंक्शन, एरे/लिस्ट से लेकर Compiler vs Interpreter और स्मार्ट डिबगिंग तक सब साथ-साथ Python और C के आसान उदाहरणों से समझेंगे।',
+    simpleEn: 'Real talk: coding isn\'t about memorizing punctuation—it\'s about thinking clearly and breaking messy problems into crisp logical steps. Once those fundamentals click, moving between Python, C, Java, or JavaScript feels natural. We\'ll walk through algorithms, flowcharts, variables, conditionals, loops, functions, arrays/lists, compilers vs interpreters, and smart debugging using side-by-side Python and C snippets.',
   ),
   durationMinutes: 145,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'किसी समस्या को हल करने के लिए लिखे गए स्पष्ट, सीमित और क्रमबद्ध निर्देशों के समूह को **एल्गोरिदम** कहते हैं। अच्छा एल्गोरिदम किसी एक भाषा पर निर्भर नहीं होता (Language-Independent)। इसमें पांच अनिवार्य गुण होते हैं: Input (0 या अधिक), Output (कम से कम 1), Definiteness (हर चरण बिल्कुल स्पष्ट), Finiteness (सीमित चरणों में समाप्त होना), और Effectiveness (सरलता से निष्पादित करने योग्य)।',
         en: 'An **algorithm** is a finite, ordered sequence of unambiguous steps that solves a problem. Good algorithms are language-independent and satisfy five classic traits: Input (zero or more), Output (at least one), Definiteness (clear instructions), Finiteness (terminates in finite steps), and Effectiveness (feasible operations).',
+        simpleHi: 'एल्गोरिदम से डरने की ज़रूरत नहीं—यह बस किसी काम को करने की साफ-सुथरी रेसिपी है! जैसे चाय बनाने के स्टेप्स। एक अच्छे एल्गोरिदम में पांच सीधी बातें होती हैं: कुछ Input ले, कम से कम एक Output दे, हर स्टेप बिल्कुल साफ हो, अनंत तक न खिंचे (Finiteness), और असल में करना मुमकिन हो। यह किसी भी भाषा में लिखो, लॉजिक वही रहता है।',
+        simpleEn: 'Don\'t let the fancy word intimidate you—an **algorithm** is just a crystal-clear recipe for solving a problem. A great one has five traits: optional Input, at least one Output, crystal-clear steps (Definiteness), a guaranteed finish line (Finiteness), and realistic actions (Effectiveness). Write it once, then implement it in any language.',
       ),
       steps: [
         BilingualText(hi: 'Start -> दो संख्याएं A और B इनपुट लें।', en: 'Start -> Read two numbers A and B.'),
@@ -45,6 +49,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'एल्गोरिदम के चित्रमय (Graphical) निरूपण को **फ्लोचार्ट** कहते हैं। इसमें मानक आकृतियां प्रयुक्त होती हैं: **Oval** (Start/Stop टर्मिनल), **Parallelogram** (Input/Output), **Rectangle** (Process/गणना), **Diamond** (Decision—हाँ/नहीं शाखा), और **Arrows** (प्रवाह की दिशा)। कोडिंग से पहले फ्लोचार्ट बनाने से तार्किक गलतियाँ पहले ही पकड़ी जाती हैं।',
         en: 'A **flowchart** visually maps an algorithm using standardized shapes: **Oval** (Start/Stop terminator), **Parallelogram** (Input/Output), **Rectangle** (Processing/assignment), **Diamond** (Decision branch Yes/No), and **Arrows** (flow direction). Sketching flowcharts prevents structural bugs before writing code.',
+        simpleHi: 'एल्गोरिदम को तस्वीर में उतार दो तो वही **फ्लोचार्ट** है! बस 5 शेप दिमाग में रखो: Oval (Start/Stop), Parallelogram (Input/Output), Rectangle (कैलकुलेशन/प्रोसेस), Diamond (हाँ/नहीं वाला फैसला), और Arrows (दिशा)। कोड लिखने से पहले 2 मिनट का फ्लोचार्ट बना लोगे, तो बाद में घंटे भर की गलती ढूंढने से बच जाओगे।',
+        simpleEn: 'Draw your algorithm out with shapes, and you\'ve got a **flowchart**. Just know the five standard symbols: Oval (Start/Stop), Parallelogram (Input/Output), Rectangle (Process), Diamond (Yes/No Decision), and Arrows (flow). A two-minute sketch before coding catches logic mistakes before they cost you an hour of debugging.',
       ),
     ),
     NoteSection(
@@ -57,6 +63,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'वेरिएबल कंप्यूटर मेमोरी का एक नामित स्थान है जो प्रोग्राम के दौरान मान संग्रहीत करता है। **C** एक स्टैटिकली टाइप्ड भाषा है जहां वेरिएबल से पहले टाइप (`int`, `float`, `char`) लिखना अनिवार्य है, जबकि **Python** डायनामिकली टाइप्ड है जो मान के आधार पर टाइप स्वतः पहचान लेती है। प्रमुख डेटा टाइप: Integer (पूर्णांक), Float/Double (दशमलव), String/Char (टेक्स्ट), और Boolean (`True`/`False`)।',
         en: 'A variable names a memory slot storing data during execution. **C** is statically typed (requiring explicit declarations like `int age = 20;`), whereas **Python** is dynamically typed (inferring types from assigned values). Core primitive types include Integer, Float/Double, Char/String, and Boolean.',
+        simpleHi: 'वेरिएबल को मेमोरी का लेबल लगा हुआ डिब्बा समझिए, जिसमें डेटा रखते हैं। **C** थोड़ा सख़्त है (Static Typing)—डिब्बा बनाते वक्त बताना पड़ता है कि अंदर `int` आएगा, `float` या `char`। **Python** ज़्यादा चिल है (Dynamic Typing)—बस वैल्यू डालो, वह खुद समझ लेती है कि नंबर है, टेक्स्ट है या `True`/`False` (Boolean)।',
+        simpleEn: 'Picture a variable as a labeled storage box inside RAM. **C** is strict (statically typed)—you label the box upfront (`int`, `float`, `char`). **Python** is relaxed (dynamically typed)—just drop a value inside and it figures out the type automatically, whether it\'s a number, text, or a `True`/`False` Boolean.',
       ),
       codeSnippet:
           '# Python (Dynamic Typing)\nage = 20\nscore = 88.5\nname = "Aarav"\npassed = True\n\n// C (Static Typing)\nint age = 20;\nfloat score = 88.5f;\nchar grade = \'A\';',
@@ -71,6 +79,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'ऑपरेटर्स डेटा पर गणना और तुलना करते हैं: **अंकगणितीय** (`+`, `-`, `*`, `/`, `%` शेषफल), **रिलेशनल/तुलनात्मक** (`==`, `!=`, `<`, `>`, `<=`, `>=`), **लॉजिकल** (`and`/`&&`, `or`/`||`, `not`/`!`), और **असाइनमेंट** (`=`, `+=`, `-=`)। ध्यान रखें कि `=` मान असाइन करता है जबकि `==` दो मानों की समानता जांचता है।',
         en: 'Operators manipulate and compare values: **Arithmetic** (`+`, `-`, `*`, `/`, `%` modulo), **Relational** (`==`, `!=`, `<`, `>`, `<=`, `>=`), **Logical** (`and`/`&&`, `or`/`||`, `not`/`!`), and **Assignment** (`=`, `+=`). Always distinguish `=` (assignment) from `==` (equality test).',
+        simpleHi: 'ऑपरेटर्स बस आपके कोड के कैलकुलेटर और जज हैं—मैथ (`+`, `-`, `*`, `/`, और `%` यानी शेषफल), तुलना (`==`, `!=`, `<`, `>`), और लॉजिक (`and`/`&&`, `or`/`||`, `not`/`!`)। शुरुआती कोडिंग की सबसे बड़ी गलती हमेशा याद रखो: सिंगल `=` का मतलब "वैल्यू भरना", और डबल `==` का मतलब "चेक करना कि बराबर हैं या नहीं"!',
+        simpleEn: 'Operators do the math and comparisons in your code: arithmetic (`+`, `-`, `*`, `/`, plus `%` for remainder), relational checks (`==`, `!=`, `<`, `>`), and logic (`and`/`&&`, `or`/`||`, `not`/`!`). Burn this beginner lifesaver into your memory: single `=` *assigns* a value, while double `==` *asks* if two values match.',
       ),
       keyPoints: [
         BilingualText(hi: 'Python में `//` फ्लोर डिवीजन (`7 // 2 = 3`) और `**` घात (`2 ** 3 = 8`) देता है।', en: 'In Python, `//` performs floor division (`7 // 2 == 3`) and `**` computes exponentiation (`2 ** 3 == 8`).'),
@@ -87,6 +97,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'कंडीशनल स्टेटमेंट्स प्रोग्राम को शर्त के आधार पर अलग-अलग रास्ते चुनने की क्षमता देते हैं। Python में ब्लॉक `{}` के बजाय **इंडेंटेशन (4 स्पेस)** से बनते हैं, जबकि C में कर्ली ब्रैकेट `{}` अनिवार्य होते हैं।',
         en: 'Conditionals steer execution down different paths depending on Boolean expressions. Python delimits blocks strictly via **indentation (4 spaces)**, whereas C uses explicit braces `{}`.',
+        simpleHi: 'यहीं से प्रोग्राम "दिमाग लगाना" शुरू करता है—बिल्कुल चौराहे पर फैसला लेने जैसा: "अगर नंबर 60+ हैं तो First Division, वरना Second या Retry!" बस लिखने का तरीका अलग है: C अपना ब्लॉक `{}` ब्रैकेट से घेरती है, जबकि Python साफ-सुथरे **4 स्पेस की Indentation** पर चलती है।',
+        simpleEn: 'Conditionals are how code makes decisions—just like a fork in the road: "If marks are 60+, print First Division; otherwise try another branch." The only style twist between the two languages: C wraps each block in braces `{}`, while Python relies on clean **4-space indentation**.',
       ),
       codeSnippet:
           '# Python\nif marks >= 60:\n    print("First Division")\nelif marks >= 45:\n    print("Second Division")\nelse:\n    print("Needs Improvement")\n\n// C\nif (marks >= 60) {\n    printf("First Division");\n} else {\n    printf("Retry");\n}',
@@ -101,6 +113,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'एक ही कार्य को बार-बार दोहराने के लिए लूप प्रयुक्त होते हैं। `for` लूप तब श्रेष्ठ है जब पुनरावृत्तियों की संख्या ज्ञात हो; `while` लूप तब जब शर्त सत्य रहने तक दोहराना हो। `break` पूरे लूप को तुरंत समाप्त करता है जबकि `continue` केवल वर्तमान पुनरावृत्ति छोड़कर अगले चक्कर पर जाता है।',
         en: 'Loops execute blocks repeatedly without duplicating code. Use `for` when iteration counts are known and `while` when repeating until a condition turns false. `break` exits the loop immediately, whereas `continue` skips the rest of the current iteration.',
+        simpleHi: 'अगर एक ही लाइन 1,000 बार चलानी हो, तो कॉपी-पेस्ट नहीं बल्कि **Loop** लगाओ! सीधी पसंद: जब पता हो कितनी बार चलाना है (जैसे 1 से 100) तो `for` लूप; जब किसी शर्त के खत्म होने तक चलाना हो तो `while` लूप (बस काउंटर बढ़ाना मत भूलना, वरना Infinite Loop बन जाएगा!)। `break` तुरंत बाहर निकालता है, और `continue` बस उस एक राउंड को स्किप करता है।',
+        simpleEn: 'Never copy-paste code to repeat a task—use a **loop**. Pick `for` when you know how many rounds you need, and `while` when you want to keep going until a condition changes (just update your counter so it doesn\'t spin forever!). `break` jumps out of the loop completely; `continue` skips just the current lap.',
       ),
       codeSnippet:
           '# Python: Sum 1 to 5\ntotal = 0\nfor i in range(1, 6):\n    total += i\nprint(total)  # 15\n\n// C: Sum 1 to 5\nint total = 0;\nfor (int i = 1; i <= 5; i++) {\n    total += i;\n}\nprintf("%d", total);',
@@ -118,6 +132,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'बड़े प्रोग्राम को छोटे, पुनः उपयोग योग्य (Reusable) भागों में बांटना फंक्शन कहलाता है। Python में `def` कीवर्ड से फंक्शन परिभाषित होते हैं और C में रिटर्न टाइप के साथ। **पैरामीटर** वे नाम हैं जो फंक्शन परिभाषा में लिखे जाते हैं, और **आर्गुमेंट** वे वास्तविक मान हैं जो कॉल करते समय भेजे जाते हैं।',
         en: 'Functions decompose complex programs into focused, reusable modules (DRY principle). Python declares them with `def`, while C specifies an explicit return type. **Parameters** are named inputs declared in the function signature; **arguments** are concrete values supplied during the call.',
+        simpleHi: 'फंक्शन को एक छोटी-सी "रेडीमेड मशीन" समझो—एक बार `add(a, b)` बना दो, फिर जहाँ मन करे कॉल करके जोड़ निकाल लो! एक मस्त फर्क याद रखो जो इंटरव्यू में अक्सर पूछा जाता है: डेफिनिशन में लिखे नाम (`a, b`) **Parameters** कहलाते हैं, और कॉल करते वक्त भेजे गए असली नंबर (`12, 8`) **Arguments** होते हैं।',
+        simpleEn: 'Think of a function as a reusable mini-machine: write `add(a, b)` once, call it anywhere you need. Quick interview distinction: the placeholder names in the definition (`a, b`) are **parameters**, while the real values you pass when calling it (`12, 8`) are **arguments**.',
       ),
       codeSnippet:
           '# Python\ndef add(a, b):\n    return a + b\n\nprint(add(12, 8))  # 20\n\n// C\nint add(int a, int b) {\n    return a + b;\n}',
@@ -132,6 +148,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'अनेक मानों को एक ही नाम के नीचे क्रमबद्ध रखने के लिए **C में Array** (निश्चित आकार, केवल समान डेटा टाइप) और **Python में List** (लचीला आकार, मिश्रित डेटा टाइप संभव) प्रयुक्त होते हैं। दोनों में इंडेक्सिंग **0 से शुरू** होती है—पांच तत्वों के संग्रह के इंडेक्स `0, 1, 2, 3, 4` होते हैं।',
         en: 'To store ordered collections under one name, C uses fixed-size homogeneous **Arrays**, while Python uses dynamic heterogeneous **Lists**. Both follow **zero-based indexing**—a 5-element collection uses indices `0` through `4`.',
+        simpleHi: '100 छात्रों के मार्क्स के लिए 100 अलग वेरिएबल कौन बनाएगा? सब एक ही लाइन में रख दो! **C का Array** थोड़ा सख्त है (फिक्स साइज़ और एक ही टाइप का डेटा), जबकि **Python की List** काफी लचीली है (बढ़ती-घटती रहती है और मिक्स डेटा भी रख लेती है)। सबसे ज़रूरी बात: कोडिंग में गिनती हमेशा **0 से शुरू** होती है—यानी पहला नंबर `scores[0]` पर बैठा है!',
+        simpleEn: 'Nobody wants 100 separate variables for 100 student marks—pack them into one collection! **C Arrays** are fixed-size and hold one data type; **Python Lists** grow freely and can mix types. Just never forget **zero-based indexing**: the very first item sits at index `0`, not `1`!',
       ),
       codeSnippet:
           '# Python List\nscores = [78, 85, 92]\nscores.append(95)\nprint(scores[0])  # 78\n\n// C Array\nint scores[3] = {78, 85, 92};\nprintf("%d", scores[0]);  // 78',
@@ -146,6 +164,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर केवल मशीन कोड (0 और 1) समझता है। **Compiler** (जैसे C में `gcc`) पूरे सोर्स कोड को एक साथ मशीन कोड फाइल में बदलता है—एकत्रित त्रुटियां अंत में दिखाता है और परिणामी प्रोग्राम बहुत तेज़ चलता है। **Interpreter** (जैसे Python) कोड को पंक्ति-दर-पंक्ति पढ़कर निष्पादित करता है—डिबगिंग आसान होती है, पर निष्पादन गति अपेक्षाकृत धीमी होती है।',
         en: 'CPUs execute only binary machine code. A **Compiler** (e.g., `gcc` for C) translates the entire source file ahead of time into a standalone executable—fast at runtime and listing all compile errors together. An **Interpreter** (e.g., Python) executes instructions line by line (via bytecode), offering rapid testing and cross-platform ease at slightly slower runtime speed.',
+        simpleHi: 'कंप्यूटर को हमारी अंग्रेज़ी जैसी भाषा समझ नहीं आती, सिर्फ `0` और `1` समझ आता है। अब ट्रांसलेटर दो तरह के हैं: **Compiler** (जैसे C का `gcc`) पूरी किताब एक बार में ट्रांसलेट करके पक्की फाइल बना देता है—रन होने पर बहुत तेज़! **Interpreter** (जैसे Python) एक-एक लाइन पढ़कर तुरंत सुनाता है—गलती ढूंढना और टेस्ट करना बेहद आसान, पर गति थोड़ी कम।',
+        simpleEn: 'CPUs only speak binary (`0`s and `1`s), so your code needs a translator. A **Compiler** (like `gcc` for C) translates the whole book upfront into a blazing-fast executable and lists errors together. An **Interpreter** (like Python) translates and runs line by line—super quick to test and debug, just a touch slower at runtime.',
       ),
     ),
     NoteSection(
@@ -158,6 +178,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: '1) **Syntax Error**: व्याकरण की गलती (जैसे C में सेमीकॉलन `;` या Python में कोलोन `:` छूटना)—प्रोग्राम शुरू ही नहीं होता। 2) **Runtime Error**: चलते समय होने वाला क्रैश (जैसे शून्य से विभाजन या अमान्य इंडेक्स)। 3) **Logical Error**: प्रोग्राम बिना क्रैश हुए चलता है पर गलत उत्तर देता है (जैसे औसत में `a + b / 2` लिख देना)।',
         en: '1) **Syntax Errors** violate grammar rules (missing `;` or `:`) and halt translation. 2) **Runtime Errors** crash execution mid-flight (division by zero, out-of-bounds index). 3) **Logical Errors** run silently yet produce wrong answers (e.g., `a + b / 2` instead of `(a + b) / 2`).',
+        simpleHi: 'हर कोडर इन तीन बग्स से रोज़ मिलता है: **Syntax Error** (स्पेलिंग/व्याकरण की गलती जैसे `;` या `:` भूलना)—कोड स्टार्ट ही नहीं होगा। **Runtime Error** (चलते-चलते क्रैश होना जैसे `10 / 0`)। और सबसे चालाक है **Logical Error**—कोई एरर नहीं आता, पर जवाब गलत मिलता है, जैसे `(a + b) / 2` की जगह `a + b / 2` लिख देना!',
+        simpleEn: 'Every coder bumps into three flavors of bugs: **Syntax Errors** (grammar typos like missing `;` or `:`) stop code before it even runs. **Runtime Errors** blow up mid-run (like dividing by zero). **Logical Errors** are the sneakiest—no crash at all, just quietly wrong answers, like writing `a + b / 2` instead of `(a + b) / 2`.',
       ),
     ),
     NoteSection(
@@ -170,6 +192,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'बग खोजने और ठीक करने की व्यवस्थित प्रक्रिया को **डिबगिंग (Debugging)** कहते हैं। प्रमुख तकनीकों में शामिल हैं: कागज पर **Dry Run** (ट्रेस टेबल बनाना), त्रुटि संदेश (Traceback) को नीचे से पढ़ना, अस्थायी `print` लॉगिंग, और IDE डीबगर में **Breakpoints** लगाकर वेरिएबल मान स्टेप-बाय-स्टेप (`Step Over`/`Step Into`) देखना।',
         en: '**Debugging** is the systematic hunt and repair of software defects. Proven techniques include manual **Dry Runs** (trace tables), reading stack tracebacks carefully, targeted log prints, and setting IDE **Breakpoints** to step through variable state line by line.',
+        simpleHi: 'कोड फटने पर घबराकर अंधेरे में बदलाव मत करो—**डिबगिंग** एक जासूस जैसा काम है! पहले लाल एरर मैसेज (Traceback) को शांत दिमाग से नीचे से पढ़ो, फिर कागज़ पर छोटा Dry Run करो या दो-तीन जगह `print` लगाकर वैल्यू देखो। सबसे प्रो टूल है IDE का **Breakpoint**—कोड को वहीं पॉज़ करो और एक-एक लाइन चलाकर खुद देखो कि गलती कहां हो रही है।',
+        simpleEn: 'When code misbehaves, don\'t randomly guess—play detective. Read the error traceback from the bottom up, do a quick paper **Dry Run**, sprinkle targeted `print` checks, or drop an IDE **Breakpoint** to pause execution and watch every variable change step by step.',
       ),
     ),
     NoteSection(
@@ -182,6 +206,8 @@ const Chapter adcaCh06 = Chapter(
       content: BilingualText(
         hi: 'पठनीय कोड लिखना उतना ही आवश्यक है जितना काम करने वाला कोड। अर्थपूर्ण नाम (`total_marks` बनाम `x`), **DRY (Don\'t Repeat Yourself)** नियम द्वारा दोहरा कोड फंक्शन में रखना, और छोटे स्पष्ट कमेंट्स जो "क्यों" (Why) समझाएं—ये आदतें एक साधारण छात्र को पेशेवर डेवलपर बनाती हैं।',
         en: 'Readable code accelerates teamwork and debugging. Pick descriptive identifiers (`total_marks` over `x`), apply **DRY (Don\'t Repeat Yourself)** using functions, and write concise comments explaining *why* a non-obvious decision exists rather than restating *what* the code already shows.',
+        simpleHi: 'असली सच: कोड कंप्यूटर के लिए कम और इंसानों (खुद आपके 3 महीने बाद वाले रूप!) के लिए ज़्यादा लिखा जाता है। इसलिए `x` या `temp` के बजाय `total_marks` जैसे साफ नाम रखो, दोहराए गए कोड को **DRY** नियम से फंक्शन में डालो, और छोटे कमेंट्स में यह लिखो कि वह लाइन *क्यों* लिखी गई है—*क्या* कर रही है यह साफ कोड खुद बता देता है।',
+        simpleEn: 'Secret of great devs: you write code for humans first (including future-you three months from now!). Choose honest names like `total_marks` over `x`, follow **DRY** by turning repeated logic into functions, and use short comments to explain *why* you made a tricky choice—clean code already shows *what* it does.',
       ),
     ),
   ],

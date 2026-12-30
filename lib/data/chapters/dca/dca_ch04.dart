@@ -15,6 +15,8 @@ const Chapter dcaCh04 = Chapter(
   introduction: BilingualText(
     hi: 'MS Excel केवल संख्याएँ लिखने की एक ग्रिड नहीं है, बल्कि यह लेखांकन, व्यावसायिक विश्लेषण, वेतन-पत्रक (Payroll), इन्वेंटरी प्रबंधन और निर्णय लेने के लिए विश्व का सबसे लोकप्रिय स्प्रेडशीट उपकरण है। सही सेल रेफरेंस और शक्तिशाली फॉर्मूला के उपयोग से हजारों पंक्तियों के डेटा का विश्लेषण कुछ ही सेकंड में सटीकता से हो सकता है। इस अध्याय में आप Relative/Absolute/Mixed रेफरेंस, तार्किक व लुकअप फंक्शन्स, पेशेवर चार्ट्स, Conditional Formatting, Sorting/Filtering तथा सामान्य फॉर्मूला त्रुटियों का निदान सीखेंगे।',
     en: 'MS Excel is far more than a simple grid of cells—it is the world\'s most widely adopted spreadsheet engine for accounting, payroll, inventory tracking, reporting, and business analysis. Combining proper cell referencing with lookup and conditional formulas lets you analyze thousands of rows accurately in seconds. In this chapter, you will master Relative, Absolute, and Mixed references, statistical/logical/lookup functions, data visualization charts, Conditional Formatting, Sort & Filter workflows, and formula error diagnostics.',
+    simpleHi: 'Excel को सिर्फ डिब्बों में नंबर भरने की शीट मत समझिए—यह ऑफिस का सबसे दमदार हिसाब-किताब और डेटा एनालिसिस औज़ार है! जहाँ कैलकुलेटर पर घंटों लगते हैं, वहाँ एक सही फॉर्मूला लगाकर हजारों लाइन का सैलरी बिल, स्टॉक या मार्कशीट सेकंडों में तैयार हो जाती है। इस चैप्टर में हम वही ज़रूरी मास्टर ट्रिक्स सीखेंगे—`\$A\$1` जैसे सेल लॉक करना, `IF`, `SUMIF`, `VLOOKUP`, चार्ट्स, रंगीन Conditional Formatting, Sort/Filter और एरर पहचानकर ठीक करना।',
+    simpleEn: 'Do not think of Excel as just a grid for typing numbers—it is the office powerhouse behind payrolls, budgets, inventory sheets, and smart business decisions. With the right cell references and formulas, thousands of rows analyze themselves in seconds. In this chapter, you will get hands-on with locking cells like `\$A\$1`, writing smart `IF` and `VLOOKUP` formulas, designing crisp charts, spotting patterns with Conditional Formatting, filtering data cleanly, and fixing annoying formula errors.',
   ),
   durationMinutes: 120,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: 'एक Excel फाइल को Workbook (`.xlsx`) कहते हैं जिसमें एक या अधिक Worksheets होती हैं। प्रत्येक पंक्ति (Row) संख्या से और कॉलम (Column) अक्षर से पहचाना जाता है; इनके मिलन बिंदु को Cell कहते हैं (जैसे B5)। Excel का हर फॉर्मूला या फंक्शन सदैव बराबर के चिह्न (`=`) से शुरू होता है और गणितीय गणनाएँ BODMAS/PEMDAS क्रम में चलती हैं।',
         en: 'An Excel file is a Workbook (`.xlsx`) containing one or more Worksheets. Rows are numbered, columns are lettered, and their intersection forms a Cell identified by its address (e.g., B5). Every formula or function MUST begin with an equals sign (`=`) and follows standard operator precedence (PEMDAS/BODMAS).',
+        simpleHi: 'पूरी Excel फाइल (`.xlsx`) एक कॉपी जैसी है जिसे Workbook कहते हैं, और उसके अंदर के पन्ने Worksheets कहलाते हैं। हर डिब्बे (Cell) का अपना पक्का पता होता है—पहले कॉलम का अक्षर, फिर रो का नंबर (जैसे B5)। और एक बात गाँठ बाँध लो: Excel में कोई भी फॉर्मूला हमेशा बराबर (`=`) के निशान से शुरू होता है, वरना Excel उसे सिर्फ सामान्य टेक्स्ट समझकर छोड़ देता है! गुणा-भाग स्कूल वाले BODMAS नियम से ही होते हैं।',
+        simpleEn: 'Picture an Excel file (`.xlsx`) as a notebook called a Workbook, filled with individual tabs called Worksheets. Every box (Cell) has a street address made of its column letter and row number, like B5. And remember Excel\'s #1 golden rule: every formula MUST start with `=`. Forget the equals sign, and Excel treats your math like plain text. Once you press Enter, Excel follows the exact BODMAS/PEMDAS order you learned in school.',
       ),
       keyPoints: [
         BilingualText(hi: 'आधुनिक `.xlsx` शीट में 1,048,576 पंक्तियाँ और 16,384 कॉलम (A से XFD तक) होते हैं।', en: 'Each modern `.xlsx` sheet provides 1,048,576 rows and 16,384 columns (A to XFD).'),
@@ -44,6 +48,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: 'जब आप किसी फॉर्मूला को एक सेल से दूसरी सेल में कॉपी या ऑटोफिल करते हैं, तो सेल रेफरेंस का व्यवहार उसके प्रकार पर निर्भर करता है। `\$` चिह्न कॉलम या रो को लॉक (fix) करने के काम आता है, और F4 कुंजी दबाकर आप तीनों मोड में तेज़ी से बदल सकते हैं।',
         en: 'When copying or autofilling a formula across cells, its cell references adjust according to reference type. The dollar sign (`\$`) locks a column letter, a row number, or both. Pressing F4 in edit mode cycles rapidly through all three styles.',
+        simpleHi: 'ज़्यादातर Excel की गलतियाँ यहीं होती हैं, पर आज इसे हमेशा के लिए पक्का समझ लीजिए! `\$` (Dollar sign) एक ताले जैसा है। अगर आप सामान्य `A1` (Relative) लिखकर नीचे खींचते हैं, तो वह खुद `A2, A3` बनता जाता है। लेकिन मान लो GST की दर सिर्फ एक ही सेल `A1` में रखी है—तब उसे `\$A\$1` (Absolute) लिखकर दोनों तरफ ताला लगा दो, ताकि फॉर्मूला खींचने पर भी `A1` कहीं न भागे! और Mixed (`\$A1` या `A\$1`) में सिर्फ कॉलम या सिर्फ रो लॉक होती है। कीबोर्ड पर `F4` दबाते जाइए, ये ताले अपने आप लग-हट जाते हैं।',
+        simpleEn: 'Think of the dollar sign (`\$`) as a tiny padlock you snap onto a cell address before dragging a formula down a column. A normal `A1` (Relative) glides along automatically—becoming `A2`, `A3`, `A4` as you drag. Now suppose your tax rate sits in one fixed cell, `A1`: snap two padlocks on it as `\$A\$1` (Absolute) so it never shifts when copied! Mixed references like `\$A1` or `A\$1` lock just one side (either column or row). Pro shortcut: click inside the reference and tap `F4` to cycle through all locks instantly.',
       ),
       keyPoints: [
         BilingualText(hi: 'Relative (`A1`): कॉपी करने पर रो व कॉलम दोनों सापेक्ष रूप से बदलते हैं।', en: 'Relative (`A1`): both column and row shift relative to the formula\'s new position.'),
@@ -65,6 +71,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: 'Excel के अंतर्निर्मित फंक्शन जटिल गणनाओं को एक पंक्ति में समेट देते हैं। `SUM`, `AVERAGE`, `MAX`, `MIN`, `COUNT` और `COUNTA` किसी भी मार्कशीट, बजट या बिक्री रिपोर्ट की बुनियाद हैं।',
         en: 'Built-in functions simplify repetitive calculations into concise expressions. `SUM`, `AVERAGE`, `MAX`, `MIN`, `COUNT`, and `COUNTA` form the foundation of every marksheet, budget, and sales sheet.',
+        simpleHi: 'ये 6 फंक्शन Excel की ABCD हैं—हर मार्कशीट, बजट और ऑफिस रिपोर्ट में इन्हीं से शुरुआत होती है! `SUM` सबको जोड़ता है, `AVERAGE` औसत निकालता है, `MAX` सबसे बड़ा नंबर और `MIN` सबसे छोटा नंबर पकड़ता है। बस `COUNT` और `COUNTA` का एक छोटा फर्क याद रखना: `COUNT` सिर्फ नंबर वाले सेल गिनता है, जबकि `COUNTA` (A = All) टेक्स्ट और नंबर—दोनों भरे हुए सेल गिन लेता है!',
+        simpleEn: 'These six functions are the bread and butter of almost every spreadsheet. `SUM` adds values, `AVERAGE` finds the mean, `MAX` spots the highest number, and `MIN` finds the lowest. Keep this classic exam distinction handy: `COUNT` counts only cells holding numbers, whereas `COUNTA` (think "Count All") counts every non-empty cell—names, codes, and numbers alike.',
       ),
       codeSnippet: '''=SUM(B2:B10)       // Total of numeric values
 =AVERAGE(B2:B10)   // Arithmetic mean
@@ -84,6 +92,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: '`IF` फंक्शन किसी शर्त (Condition) की जाँच करता है और सत्य होने पर पहला मान तथा असत्य होने पर दूसरा मान लौटाता है। एक से अधिक शर्तों को जाँचने के लिए `AND` (सभी शर्तें सही), `OR` (कम से कम एक सही) या Nested IF (IF के अंदर IF) का उपयोग ग्रेडिंग व बोनस नियम तय करने में किया जाता है।',
         en: 'The `IF` function tests a logical condition and returns one value if TRUE and another if FALSE. Combine it with `AND` (all conditions true), `OR` (at least one true), or Nested `IF` formulas to automate pass/fail results, grades, and bonus slabs.',
+        simpleHi: '`IF` बिल्कुल रोज़मर्रा के फैसले जैसा है: "अगर नंबर 33 या उससे ज़्यादा हों तो Pass दिखाओ, वरना Fail!" बस यही तीन हिस्से होते हैं—शर्त, सही होने का जवाब, गलत होने का जवाब। जब शर्तें ज़्यादा हों, तो `AND` (सारी शर्तें पूरी हों) या `OR` (कोई एक भी चलेगी) जोड़ दीजिए। और A/B/C जैसे कई ग्रेड तय करने के लिए एक `IF` के अंदर दूसरा `IF` रख दीजिए—इसे Nested IF कहते हैं।',
+        simpleEn: '`IF` works just like a smart everyday rule: "If marks are 33 or higher, show Pass; otherwise show Fail." It always takes three parts: the test, what to return if TRUE, and what to return if FALSE. Need multiple rules? Pair it with `AND` (every condition must pass) or `OR` (any one passes). For tiered grades like A, B, and C, nest one `IF` inside another.',
       ),
       codeSnippet: '''=IF(D2>=40, "Pass", "Fail")
 =IF(AND(B2>=40, C2>=40), "Pass", "Fail")
@@ -99,6 +109,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: 'जब आपको पूरे डेटा में से केवल किसी विशिष्ट श्रेणी (जैसे केवल "Delhi" शहर की बिक्री या "Pass" छात्रों की संख्या) को गिनना या जोड़ना हो, तब `COUNTIF` और `SUMIF` बेहद उपयोगी होते हैं। एकाधिक शर्तों के लिए इनके बहुवचन रूप `COUNTIFS` व `SUMIFS` उपलब्ध हैं।',
         en: 'When aggregating only rows matching specific criteria—such as total sales for "Delhi" or count of "Pass" students—use `COUNTIF`, `SUMIF`, and `AVERAGEIF`. For multiple criteria simultaneously, use `COUNTIFS` and `SUMIFS`.',
+        simpleHi: 'सोचिए आपके पास पूरे देश की बिक्री की लंबी लिस्ट है और बॉस पूछें—"सिर्फ Jaipur की कुल बिक्री कितनी हुई?" फ़िल्टर लगाकर जोड़ने की बजाय बस `SUMIF` लगाइए! `COUNTIF` शर्त मानकर गिनता है (जैसे कितने बच्चे Pass हुए), `SUMIF` शर्त मानकर जोड़ता है, और `AVERAGEIF` शर्त मानकर औसत निकालता है। अगर शर्तें एक से ज़्यादा हों (जैसे शहर = Jaipur AND महीना = मार्च), तो बस आखिर में "S" लगा दीजिए—`COUNTIFS` और `SUMIFS`!',
+        simpleEn: 'Suppose you have a huge sales sheet covering ten cities and your manager asks, "What were total sales just for Jaipur?" Skip manual filtering and drop in `SUMIF`! `COUNTIF` counts rows matching a condition, `SUMIF` totals them, and `AVERAGEIF` averages them. Have two or more conditions (like City = Jaipur AND Month = March)? Simply add an `S` at the end and use `COUNTIFS` or `SUMIFS`.',
       ),
       codeSnippet: '''=COUNTIF(E2:E50, "Pass")                // Count passed students
 =COUNTIF(D2:D50, ">=60")                // Count scores 60 or higher
@@ -115,6 +127,8 @@ const Chapter dcaCh04 = Chapter(
       content: BilingualText(
         hi: '`VLOOKUP` (Vertical Lookup) किसी टेबल के सबसे बाएँ कॉलम में एक मान ढूँढकर उसी पंक्ति में निर्दिष्ट कॉलम का संबंधित मान लौटाता है। इसका चौथा तर्क `FALSE` (या `0`) सटीक मिलान (Exact Match) सुनिश्चित करता है। `HLOOKUP` यही कार्य क्षैतिज रूप से सबसे ऊपरी पंक्ति में करता है।',
         en: '`VLOOKUP` (Vertical Lookup) searches for a key down the leftmost column of a table range and returns a corresponding value from another column in the same row. Passing `FALSE` (or `0`) enforces an Exact Match. `HLOOKUP` performs the same search horizontally across the top row.',
+        simpleHi: '`VLOOKUP` से कई लोग डरते हैं, लेकिन इसे फोन की कॉन्टैक्ट लिस्ट जैसा समझो! आप ऊपर से नीचे किसी की Roll ID या Product Code ढूँढते हैं (हमेशा टेबल के सबसे बाएँ कॉलम में), और उसी लाइन में दाईं ओर जाकर उसका नाम या कीमत उठा लाते हैं। इसमें 4 चीज़ें बतानी होती हैं: क्या ढूँढना है, किस टेबल में ढूँढना है, किस नंबर के कॉलम से जवाब लाना है, और आखिर में `FALSE` (या `0`) ताकि बिल्कुल सटीक मैच मिले! जब टेबल खड़ी नहीं बल्कि आड़ी (rows में) हो, तब यही काम `HLOOKUP` करता है।',
+        simpleEn: '`VLOOKUP` sounds scary until you compare it to looking up a price on a menu! You scan vertically down the leftmost column to find the item ID, then slide straight across that same row to grab the price. It asks four simple questions: what to look for, where the table is (lock it with `\$`!), which column number holds the answer, and `FALSE` (or `0`) for an exact match—always use `FALSE` for IDs and names so Excel never guesses wrong! When your table headers run sideways across the top row instead, use `HLOOKUP`.',
       ),
       codeSnippet: '''=VLOOKUP(lookup_value, table_array, col_index_num, FALSE)
 Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
@@ -135,6 +149,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'कच्चे डेटा की सफाई के लिए `TRIM` (अतिरिक्त स्पेस हटाना), `UPPER`/`LOWER`/`PROPER`, `LEFT`/`RIGHT`/`MID` और `CONCAT` या `&` ऑपरेटर अनिवार्य हैं। दिनांक कार्यों हेतु `TODAY()` वर्तमान तिथि और `NOW()` तिथि+समय देता है।',
         en: 'Data cleaning relies heavily on text functions: `TRIM` strips extra spaces, `UPPER`/`LOWER`/`PROPER` standardize casing, `LEFT`/`RIGHT`/`MID` slice substrings, and `&` or `CONCAT` joins text. For dates, `TODAY()` returns the current date and `NOW()` includes the current time.',
+        simpleHi: 'जब कहीं से कॉपी किया हुआ गंदा डेटा हाथ में आता है, तो ये टेक्स्ट फंक्शन बिल्कुल झाड़ू-पोंछे की तरह सफाई करते हैं! `TRIM` फालतू स्पेस उड़ाता है, `PROPER` नाम के पहले अक्षर को बड़ा (जैसे `Raj Kumar`) कर देता है, `LEFT`/`RIGHT`/`MID` किसी कोड या नाम का छोटा टुकड़ा काटकर निकालते हैं, और `&` से दो नाम (First + Last Name) जुड़ जाते हैं। तारीख के लिए `TODAY()` आज की डेट और `NOW()` डेट के साथ टाइम भी दिखाता है।',
+        simpleEn: 'Imported office data is almost always messy—extra spaces, weird capitalization, split names. These text functions act like a quick cleanup crew: `TRIM` scrubs extra spaces, `UPPER`/`LOWER`/`PROPER` fix letter casing, `LEFT`/`RIGHT`/`MID` snip out pieces of a code, and `&` or `CONCAT` stitches first and last names back together. For live timestamps, `TODAY()` drops in today\'s date while `NOW()` adds the current clock time.',
       ),
       codeSnippet: '''=TRIM(A2)                // Remove leading/trailing/double spaces
 =PROPER(A2)              // "ravi sharma" -> "Ravi Sharma"
@@ -152,6 +168,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'संख्याओं की लंबी तालिका से तुलना या रुझान समझना कठिन होता है, इसलिए Insert टैब के Charts विकल्प उन्हें दृश्य रूप में बदलते हैं। सही प्रश्न के लिए सही चार्ट चुनना एक कुशल विश्लेषक की पहचान है।',
         en: 'Trends and comparisons stand out far faster visually than in raw numeric tables. Selecting the right chart type from the Insert tab communicates insights clearly and accurately.',
+        simpleHi: 'सौ नंबरों की टेबल देखकर किसी का सिर घूम सकता है, पर वही नंबर एक अच्छे चार्ट में दिखें तो बात एक नज़र में समझ आ जाती है! बस सही काम के लिए सही चार्ट चुनिए: दो चीज़ों की तुलना के लिए Column/Bar chart, समय के साथ चढ़ाव-उतार देखने के लिए Line chart, और पूरे 100% का हिस्सा दिखाने (जैसे बजट शेयर) के लिए Pie chart।',
+        simpleEn: 'Nobody enjoys squinting at a wall of 200 raw numbers—a single chart tells the story in two seconds. The real skill is picking the right chart for the job: Column or Bar charts compare categories side by side, Line charts track trends smoothly over time, and Pie charts show how pieces divide up a single whole (100%).',
       ),
       keyPoints: [
         BilingualText(hi: 'Column/Bar Chart: अलग-अलग श्रेणियों की सीधी तुलना (जैसे मासिक या क्षेत्रीय बिक्री)।', en: 'Column/Bar Chart: compares values across distinct categories.'),
@@ -170,6 +188,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'Conditional Formatting (Home टैब) किसी सेल के मान या फॉर्मूला नियम के आधार पर उसका रंग, फॉन्ट या आइकन स्वतः बदल देता है। उदाहरण के लिए 40 से कम अंक अपने आप लाल, शीर्ष 10% हरे और डुप्लीकेट रोल नंबर पीले हो जाते हैं।',
         en: 'Conditional Formatting (Home tab) automatically styles cells—fills, font colors, data bars, color scales, or icon sets—based on rules or formulas. Failed scores below 40 can instantly turn red while duplicate IDs stand out in yellow.',
+        simpleHi: 'हाथ से चुन-चुनकर सेल को लाल या हरा रंगने के बजाय Conditional Formatting से नियम सेट कर दीजिए! फिर डेटा जैसे ही बदलेगा, रंग अपने आप बदलता रहेगा—जैसे 40 से कम नंबर तुरंत लाल हो जाएँ, टॉप 10% बिक्री हरी चमक उठे, या गलती से दोबारा लिखा हुआ रोल नंबर पीले रंग में खुद चिल्लाकर बता दे। इससे गलती पकड़ना बेहद आसान हो जाता है।',
+        simpleEn: 'Stop painting cells red or green by hand—let Conditional Formatting watch your numbers for you! Set a rule once (like "under 40 turns red" or "highlight duplicate IDs in yellow"), and Excel automatically repaints cells the instant data changes. You can even drop mini progress bars or traffic-light icons right inside cells so problems pop off the screen.',
       ),
       keyPoints: [
         BilingualText(hi: 'Highlight Cells Rules: Greater Than, Less Than, Between, Text That Contains, Duplicate Values।', en: 'Highlight Cells Rules: thresholds, text matches, and Duplicate Values detection.'),
@@ -186,6 +206,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'Sorting डेटा को आरोही (A–Z / छोटा से बड़ा) या अवरोही क्रम में सजाती है, और Custom Sort से कई स्तरों पर (जैसे पहले City, फिर Sales) क्रम तय होता है। AutoFilter (Ctrl + Shift + L) अवांछित पंक्तियों को बिना हटाए अस्थायी रूप से छिपा देता है। बड़े डेटा में हेडर पंक्ति को स्क्रॉल करते समय स्थिर रखने हेतु View -> Freeze Panes का उपयोग करें।',
         en: 'Sorting arranges records ascending or descending (including multi-level Custom Sort). AutoFilter (Ctrl + Shift + L) temporarily hides non-matching rows without deleting data. Freeze Panes (View tab) keeps header rows visible while scrolling deep lists. Converting raw ranges into an Excel Table (Ctrl + T) adds automatic styling, filters, and dynamic expansion.',
+        simpleHi: 'बड़ी लिस्ट संभालने के ये चार सबसे प्यारे टूल्स हैं: Sort डेटा को A–Z या छोटे-से-बड़े क्रम में जमाता है; Filter (`Ctrl + Shift + L`) सिर्फ आपकी काम की लाइनें दिखाकर बाकी को बिना डिलीट किए छुपा देता है; Freeze Panes से नीचे स्क्रॉल करते वक्त भी ऊपर वाली हेडिंग चिपकी रहती है ताकि आप भूल न जाएँ कि कौन-सा कॉलम क्या है! और `Ctrl + T` दबाकर सामान्य रेंज को Excel Table बनाते ही डिज़ाइन, फ़िल्टर और ऑटो-विस्तार सब एक साथ मिल जाता है।',
+        simpleEn: 'These four features keep massive spreadsheets calm and readable. Sort orders rows neatly (even multi-level, like City first and Sales second). Filter (`Ctrl + Shift + L`) hides rows you do not need right now without deleting a single byte. Freeze Panes pins your header row to the top so you never lose track of columns while scrolling. And turning your data into a real Excel Table (`Ctrl + T`) adds clean styling, instant filters, and auto-expanding formulas in one keystroke.',
       ),
     ),
     NoteSection(
@@ -198,6 +220,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'Data टैब का Data Validation गलत डेटा प्रविष्टि को पहले ही रोक देता है। आप अंकों को 0–100 की सीमा में बाँध सकते हैं, केवल सही दिनांक स्वीकार कर सकते हैं या एक साफ ड्रॉप-डाउन सूची (List) बनाकर टाइपो त्रुटियाँ समाप्त कर सकते हैं।',
         en: 'Data Validation (Data tab) prevents invalid entries before they pollute formulas. Restrict cells to numeric bounds (0–100), valid dates, text length limits, or clean drop-down lists to eliminate spelling inconsistencies.',
+        simpleHi: 'गलत डेटा घुसने के बाद ठीक करने से अच्छा है उसे दरवाज़े पर ही रोक देना! Data Validation बिल्कुल चौकीदार की तरह काम करता है। आप नियम लगा सकते हैं कि इस कॉलम में 0 से 100 के बीच ही नंबर भरे जाएँ (कोई गलती से 150 न लिख दे), या शहर के लिए ड्रॉप-डाउन लिस्ट बना दो ताकि कोई "Jaipur", "Jaypur" और "JPR" अलग-अलग लिखकर आपकी `SUMIF` रिपोर्ट न बिगाड़ दे।',
+        simpleEn: 'The easiest typo to fix is the one you never let into the sheet. Data Validation acts like a polite bouncer at each cell: lock exam marks strictly between 0 and 100, demand real dates, or build a clean drop-down list for cities so nobody types "Jaipur", "Jaypur", and "JPR" and silently breaks your `SUMIF` totals.',
       ),
     ),
     NoteSection(
@@ -210,6 +234,8 @@ Example: =VLOOKUP(A2, \$F\$2:\$H\$20, 2, FALSE)
       content: BilingualText(
         hi: 'फॉर्मूला लिखते समय दिखने वाले त्रुटि कोड समस्या का सटीक कारण बताते हैं। रिपोर्ट को साफ-सुथरा दिखाने के लिए `IFERROR(formula, "Not Found")` लगाकर त्रुटि कोड को उपयोगी संदेश से बदला जा सकता है।',
         en: 'Excel error codes immediately point to what went wrong inside a formula. Wrap lookups or divisions inside `IFERROR(formula, "Not Found")` to replace raw error tags with clean, reader-friendly fallbacks.',
+        simpleHi: 'Excel के अजीब `#REF!`, `#DIV/0!` या `#N/A` जैसे एरर देखकर डरिए मत—ये असल में आपकी मदद कर रहे हैं! जैसे `#DIV/0!` का मतलब किसी संख्या को शून्य से भाग दिया गया है, और `#N/A` मतलब `VLOOKUP` को वह नाम मिला ही नहीं। जब बॉस को सुंदर रिपोर्ट दिखानी हो, तो अपने फॉर्मूला को `IFERROR(..., "Not Found")` के अंदर लपेट दीजिए—फिर गंदा एरर दिखने की बजाय साफ-सुथरा संदेश दिखेगा!',
+        simpleEn: 'When Excel shouts `#DIV/0!`, `#N/A`, or `#REF!`, it is actually handing you a clue instead of failing silently. `#DIV/0!` means you divided by zero; `#N/A` means `VLOOKUP` could not find that key; `#REF!` means a referenced cell was deleted. Once you know the cause, wrap delicate formulas inside `IFERROR(your_formula, "Not Found")` so your final report displays polite messages instead of ugly error codes.',
       ),
       keyPoints: [
         BilingualText(hi: '`####`: कॉलम की चौड़ाई संख्या दिखाने हेतु कम है।', en: '`####`: column is too narrow to display the numeric/date value.'),

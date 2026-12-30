@@ -15,6 +15,8 @@ const Chapter adcaCh10 = Chapter(
   introduction: BilingualText(
     hi: 'आज कोई भी कंप्यूटर अकेला काम नहीं करता — हर ईमेल, क्लाउड फ़ाइल, UPI भुगतान, वीडियो कॉल और वेबसाइट नेटवर्किंग के अदृश्य ढाँचे पर चलती है। कंप्यूटर नेटवर्किंग यह तय करती है कि डेटा पैकेट्स कैसे पते (IP/MAC) पाते हैं, केबल या Wi-Fi से कैसे यात्रा करते हैं, और सुरक्षित रूप से गंतव्य तक कैसे पहुँचते हैं। इस अध्याय में आप OSI 7-लेयर मॉडल, TCP/IP, Subnetting गणना, DNS/DHCP सेवाएँ, प्रमुख पोर्ट नंबर, Cat6 व ऑप्टिकल फ़ाइबर केबल और फ़ायरवॉल/WPA3 जैसी आवश्यक सुरक्षा तकनीकों में दक्षता हासिल करेंगे।',
     en: 'Modern computing is inherently networked — every email, cloud sync, instant payment, video call, and webpage travels across interconnected packets. Networking governs how devices obtain logical (IP) and physical (MAC) addresses, move across copper/fiber/wireless links, and stay protected against interception. In this chapter, you will master the OSI 7-layer and TCP/IP models, TCP vs UDP, IPv4/IPv6 subnetting, DHCP, DNS, common service ports, Cat6/fiber cabling, switches/routers/APs, and core network security controls.',
+    simpleHi: 'जब आप किसी दोस्त को WhatsApp फ़ोटो भेजते हैं या UPI पेमेंट करते हैं, तो पर्दे के पीछे सेकंड के सौवें हिस्से में डेटा कई रास्तों से होकर सही फ़ोन पर पहुँचता है — यही नेटवर्किंग का जादू है! इस अध्याय में OSI मॉडल, CIDR/Subnetting, DHCP, DNS, पोर्ट नंबर और नेटवर्क सुरक्षा जैसे भारी लगने वाले टॉपिक हम बिल्कुल आसान उदाहरणों के साथ समझेंगे, ताकि आप इंटरनेट का असली नक्शा अपनी आँखों से देख सकें।',
+    simpleEn: 'Every time you send a WhatsApp photo or tap UPI Pay, tiny packets race across switches, routers, cables, and wireless signals to land on the exact right device in milliseconds. In this chapter, we strip the intimidation out of OSI layers, TCP/UDP, CIDR subnetting, DHCP, DNS, service ports, and Wi-Fi security so real-world networking finally clicks.',
   ),
   durationMinutes: 150,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'भौगोलिक दायरे के अनुसार नेटवर्क LAN (एक ऑफिस/कंप्यूटर लैब), MAN (पूरा शहर, जैसे केबल टीवी या मेट्रो फ़ाइबर) और WAN (देश या दुनिया भर में, सबसे बड़ा उदाहरण इंटरनेट) में बँटे होते हैं। आधुनिक ऑफिसों में Star Topology सर्वाधिक प्रचलित है क्योंकि सभी सिस्टम एक केंद्रीय स्विच से जुड़ते हैं और एक केबल टूटने पर बाकी नेटवर्क चलता रहता है।',
         en: 'Networks scale geographically from LAN (single room, lab, or office), to MAN (city-wide campus or fiber ring), to WAN (inter-city or global, exemplified by the Internet). Star topology dominates modern Ethernet offices because every host connects to a central switch — isolating individual cable failures.',
+        simpleHi: 'नेटवर्क को बस दायरे के हिसाब से नापिए: एक कमरे या ऑफिस तक LAN, पूरे शहर में फैला MAN, और पूरी दुनिया को जोड़ने वाला इंटरनेट सबसे बड़ा WAN! और आजकल ऑफिसों में Star Topology इसलिए पसंद की जाती है क्योंकि सब एक केंद्रीय स्विच से जुड़े होते हैं — किसी एक कर्मचारी की केबल कट जाए तो बाकी सारा ऑफिस आराम से काम करता रहता है।',
+        simpleEn: 'Classify networks simply by reach: LAN covers one office or lab, MAN spans a city, and WAN connects countries — with the Internet being the giant WAN we use daily. Modern offices love Star Topology because every desk runs its own cable into a central switch; if one cable fails, nobody else gets knocked offline.',
       ),
       keyPoints: [
         BilingualText(hi: 'PAN (Personal Area Network): Bluetooth/Hotspot जैसे कुछ मीटर के निजी कनेक्शन।', en: 'PAN: Short-range personal links such as Bluetooth peripherals or phone hotspots.'),
@@ -44,6 +48,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'ISO द्वारा प्रस्तावित OSI (Open Systems Interconnection) मॉडल नेटवर्क संचार को सात तार्किक स्तरों में बाँटता है ताकि अलग-अलग कंपनियों के उपकरण आपस में संवाद कर सकें। भेजते समय ऊपर से नीचे हर लेयर अपना हेडर जोड़ती है (Encapsulation): Data → Segment → Packet → Frame → Bits।',
         en: 'Developed by ISO, the OSI 7-layer model standardizes network communication into modular layers so multi-vendor hardware interoperates cleanly. Outgoing data undergoes Encapsulation down the stack: Data -> Segment -> Packet -> Frame -> Bits.',
+        simpleHi: 'OSI के 7 लेयर को ऑनलाइन पार्सल पैकिंग की तरह समझिए! आप चिट्ठी लिखते हैं (Application), फिर वह पोर्ट नंबर वाले लिफ़ाफ़े (Transport/Segment), IP पते वाले डिब्बे (Network/Packet), MAC एड्रेस वाले ट्रक (Data Link/Frame) और आखिर में सड़क (Physical/Bits) से जाती है। इससे ट्रबलशूटिंग भी आसान हो जाती है — "क्या तार (L1) निकला है या DNS (L7) अटका है?"',
+        simpleEn: 'Picture the 7 OSI layers like packing and shipping a courier parcel. Your app creates the message (Application), wraps it with port numbers (Transport/Segment), stamps IP addresses (Network/Packet), labels local MAC addresses (Data Link/Frame), and shoots raw signals over the wire (Physical/Bits). Even better, it gives engineers a common language: "Is this a Layer 1 cable issue or a Layer 7 DNS issue?"',
       ),
       keyPoints: [
         BilingualText(hi: 'L7 Application (HTTP, DNS, SMTP) | L6 Presentation (TLS/SSL, JPEG) | L5 Session (सत्र नियंत्रण)।', en: 'L7 Application (HTTP, DNS) | L6 Presentation (TLS/Encryption, format) | L5 Session (session sync).'),
@@ -65,6 +71,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'वास्तविक इंटरनेट 4-लेयर TCP/IP सूट (Link, Internet, Transport, Application) पर काम करता है। ट्रांसपोर्ट लेयर पर TCP विश्वसनीय, कनेक्शन-आधारित प्रोटोकॉल है जो 3-Way Handshake (SYN → SYN-ACK → ACK) से डेटा की गारंटी लेता है। वहीं UDP बिना हैंडशेक का अत्यंत तेज़ प्रोटोकॉल है जो लाइव वीडियो कॉल, गेमिंग और DNS में प्रयुक्त होता है।',
         en: 'The live Internet operates on the pragmatic 4-layer TCP/IP suite (Link, Internet, Transport, Application). TCP guarantees ordered, lossless delivery using a 3-Way Handshake (SYN -> SYN-ACK -> ACK) and retransmissions. UDP skips handshakes for ultra-low latency in voice/video calls, online gaming, and DNS lookups.',
+        simpleHi: 'TCP बनाम UDP को दो तरीकों से डाक भेजने जैसा समझिए: TCP रजिस्टर्ड स्पीड पोस्ट है — पहले फ़ोन पर कन्फ़र्मेशन (3-Way Handshake: SYN → SYN-ACK → ACK), फिर हर पैकेट की रसीद; एक भी खोया तो दोबारा भेजेगा (बैंकिंग व वेबसाइट के लिए बेस्ट)। UDP तेज़ बुलेट की तरह है — बिना इंतज़ार किए लगातार भेजता जाता है; लाइव वीडियो कॉल या ऑनलाइन गेमिंग में एक फ़्रेम छूटे तो चलेगा, पर लैग नहीं चलेगा!',
+        simpleEn: 'TCP vs UDP is easy once you compare them to shipping styles. TCP is certified mail: it shakes hands first (SYN -> SYN-ACK -> ACK), tracks every packet, and resends anything missing — perfect for web pages, files, and bank transfers. UDP skips the pleasantries for pure speed — on a live video call or shooter game, dropping one tiny frame beats freezing the whole stream!',
       ),
       keyPoints: [
         BilingualText(hi: 'TCP उदाहरण: वेबसाइट (HTTP/HTTPS), ईमेल (SMTP/IMAP), फ़ाइल ट्रांसफ़र (SSH/FTP)।', en: 'TCP examples: Web browsing (HTTPS), email (SMTP/IMAP), file transfers (SFTP/SSH).'),
@@ -81,6 +89,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'IPv4 32-bit पते (जैसे 192.168.1.10) प्रदान करता है जो कुल लगभग 4.3 अरब हैं। इस कमी से निपटने हेतु NAT और IPv6 (128-bit हेक्साडेसिमल पते, जैसे 2001:db8::1) लाए गए। किसी भी घर या ऑफिस LAN के भीतर RFC 1918 प्राइवेट IP रेंज निःशुल्क उपयोग की जाती हैं, जो इंटरनेट पर सीधे रूट नहीं होतीं।',
         en: 'IPv4 uses 32-bit dotted-decimal addresses (e.g., 192.168.1.10), yielding ~4.3 billion unique values. Exhaustion spurred NAT and 128-bit IPv6 (hexadecimal groups like 2001:db8::1). Internal LANs rely on non-routable RFC 1918 private address ranges behind a gateway router.',
+        simpleHi: 'IPv4 के पास कुल 4.3 अरब ही पते थे — आजकल तो दुनिया में फ़ोन, स्मार्ट टीवी और फ्रिज ही उससे ज़्यादा हो गए! इसी कमी के दो समाधान निकले: ऑफिस/घर के अंदर प्राइवेट IP (192.168.x.x, 10.x.x.x) चलाकर राउटर पर NAT लगा देना, और भविष्य के लिए लगभग अनंत पतों वाला IPv6। और हाँ, अगर PC पर अचानक 169.254.x.x (APIPA) दिखे तो समझ जाइए राउटर/DHCP सर्वर से कनेक्शन नहीं मिल पा रहा!',
+        simpleEn: 'With ~4.3 billion addresses, IPv4 ran out fast once phones, laptops, TVs, and smart bulbs exploded. The world solved it two ways: reusing free private LAN ranges (192.168.x.x, 10.x.x.x, 172.16.x.x) behind NAT, and rolling out practically limitless 128-bit IPv6. Quick debug clue: if your PC shows 169.254.x.x (APIPA), it simply failed to reach your DHCP router!',
       ),
       keyPoints: [
         BilingualText(hi: 'प्राइवेट रेंज: 10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16।', en: 'Private IPv4 ranges: 10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16.'),
@@ -98,6 +108,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'सबनेट मास्क यह बताता है कि IP पते का कौन-सा भाग Network ID है और कौन-सा Host ID। आधुनिक नेटवर्किंग में स्लैश (CIDR) नोटेशन जैसे /24 (255.255.255.0) प्रयुक्त होता है। उपयोगी होस्ट निकालने का मानक सूत्र है: Usable Hosts = 2^(हॉस्ट बिट्स) − 2 (नेटवर्क पता और ब्रॉडकास्ट पता छोड़कर)।',
         en: 'A subnet mask splits an IP address into its Network prefix and Host portion. Modern networking expresses prefix length in CIDR slash notation, e.g., /24 = 255.255.255.0. Usable hosts per IPv4 subnet equal 2^(host bits) − 2 (reserving the all-zeros network ID and all-ones broadcast address).',
+        simpleHi: 'Subnetting का नाम सुनकर बच्चे डरते हैं, पर यह बस एक बिल्डिंग का पता पढ़ने जैसा है: गली का नाम = Network ID, और मकान नंबर = Host ID! /24 का मतलब है पहले 24 बिट गली के नाम के लिए, और बाकी 8 बिट मकानों के लिए — यानी 2^8 − 2 = 254 डिवाइस। बस हमेशा 2 घटाना मत भूलिए (एक पूरा नेटवर्क बताने के लिए, एक सबको ब्रॉडकास्ट करने के लिए)।',
+        simpleEn: 'Subnetting sounds scary only until you compare an IP to a street address: street name = Network ID, house number = Host ID. CIDR /24 reserves 24 bits for the street, leaving 8 bits for houses — that gives 2^8 − 2 = 254 usable devices (you always subtract 2 for the network ID itself and the broadcast address). Practice /24, /25, /26, and /30 once and you\'ve basically mastered job-level subnetting!',
       ),
       keyPoints: [
         BilingualText(hi: '/24 (255.255.255.0): 8 हॉस्ट बिट्स → 2^8 − 2 = 254 उपयोगी डिवाइस।', en: '/24 (255.255.255.0): 8 host bits -> 254 usable host addresses.'),
@@ -115,6 +127,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'DHCP प्रत्येक नए डिवाइस को स्वतः IP, Subnet Mask, Default Gateway और DNS सर्वर प्रदान करता है। यह चार चरणों वाली DORA प्रक्रिया (Discover → Offer → Request → Acknowledge) का उपयोग करता है। DNS इंटरनेट की फ़ोनबुक है जो मानव-पठनीय डोमेन नाम (जैसे google.com) को IP पते में अनुवादित करती है।',
         en: 'DHCP automates IP assignment (IP, mask, default gateway, DNS servers) via the four-step DORA handshake: Discover -> Offer -> Request -> Acknowledge. DNS acts as the Internet\'s directory, resolving human-readable domain names (like example.org) into routable IP addresses.',
+        simpleHi: 'कैफ़े में Wi-Fi से जुड़ते ही बिना कुछ टाइप किए आपका फ़ोन ऑनलाइन कैसे हो जाता है? DHCP की बदौलत! वह 4 स्टेप DORA बातचीत में खुद IP, गेटवे और DNS दे देता है (Discover → Offer → Request → Acknowledge)। और DNS तो इंटरनेट की फ़ोनबुक है — आपको 142.250.193.78 याद नहीं रखना पड़ता, आप बस google.com लिखते हैं और DNS असली नंबर ढूँढ लाता है।',
+        simpleEn: 'Ever wonder how your phone joins café Wi-Fi and just works without typing a single number? DHCP greets it with the 4-step DORA chat (Discover -> Offer -> Request -> Acknowledge) and hands over an IP, gateway, and DNS server automatically. DNS then plays the Internet\'s contact list, translating friendly names like google.com into raw IP addresses.',
       ),
       keyPoints: [
         BilingualText(hi: 'प्रमुख DNS रिकॉर्ड: A (IPv4), AAAA (IPv6), CNAME (उपनाम), MX (ईमेल सर्वर)।', en: 'Key DNS records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail exchange).'),
@@ -131,6 +145,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'IP पता सही कंप्यूटर तक पहुँचाता है, जबकि पोर्ट नंबर (0–65535) यह तय करता है कि उसी कंप्यूटर पर चल रहे किस सॉफ्टवेयर/सेवा को डेटा देना है। 0–1023 के पोर्ट "Well-Known Ports" कहलाते हैं। सिस्टम एडमिन और परीक्षाओं के लिए प्रमुख पोर्ट याद रखना अनिवार्य है।',
         en: 'An IP address identifies the target machine, while a 16-bit port number (0–65535) identifies the exact service or application listening on that machine. Ports 0–1023 are Well-Known Ports reserved for standard protocols.',
+        simpleHi: 'अगर IP पता किसी अपार्टमेंट बिल्डिंग का एड्रेस है, तो Port Number उस बिल्डिंग का फ़्लैट नंबर है! एक ही सर्वर पर वेबसाइट, ईमेल और MySQL डेटाबेस तीनों साथ चल सकते हैं — पोर्ट नंबर बताता है कि कौन-सी चिट्ठी किस दरवाज़े पर देनी है। एग्जाम और इंटरव्यू के लिए टॉप पोर्ट्स रट लीजिए: 22 (SSH), 53 (DNS), 80 (HTTP), 443 (HTTPS), 3306 (MySQL), 3389 (RDP)।',
+        simpleEn: 'Think of an IP address as an office building\'s street address, and the Port number as the exact room inside! One server can run a website, email, and database at the same time — ports route every packet to the right app. Lock in the interview MVPs: 22 (SSH), 53 (DNS), 80 (HTTP), 443 (HTTPS), 3306 (MySQL), and 3389 (RDP).',
       ),
       keyPoints: [
         BilingualText(hi: '22: SSH (सुरक्षित रिमोट लॉगिन) | 21: FTP | 23: Telnet (असुरक्षित)।', en: '22: SSH (encrypted remote shell) | 21: FTP | 23: Telnet (cleartext — avoid!).'),
@@ -148,6 +164,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'MAC एड्रेस (48-bit हेक्साडेसिमल, जैसे A4:5E:60:C2:11:09) प्रत्येक नेटवर्क कार्ड (NIC) पर निर्माता द्वारा स्थायी रूप से अंकित भौतिक पता है। एक ही LAN के भीतर स्विच MAC एड्रेस देखकर फ़्रेम भेजता है। किसी ज्ञात IP पते का संगत MAC पता खोजने के लिए ARP प्रोटोकॉल ब्रॉडकास्ट करता है।',
         en: 'A MAC address is a 48-bit hexadecimal hardware identifier (e.g., A4:5E:60:C2:11:09) burned into every Network Interface Card (NIC). Within a LAN segment, switches forward frames purely by MAC address. ARP (Address Resolution Protocol) maps a known local IPv4 address to its destination MAC address.',
+        simpleHi: 'IP एड्रेस आपके किराए के पते जैसा है (घर बदलो तो बदल जाता है), जबकि MAC Address आपके लैपटॉप के नेटवर्क कार्ड का स्थायी आधार नंबर जैसा है! ऑफिस के लोकल नेटवर्क में स्विच इसी MAC से डिवाइस को पहचानता है। और जब उसे IP तो पता हो पर MAC न पता हो, तो वह ARP से कमरे में आवाज़ लगाकर पूछता है: "भाई, यह IP किसके पास है?"',
+        simpleEn: 'An IP is like your current mailing address (changes whenever you join a new Wi-Fi), whereas a MAC address is like your network card\'s permanent fingerprint. Inside a local LAN, switches deliver frames strictly by MAC. When a device knows a neighbor\'s IP but not its MAC yet, ARP simply shouts out locally: "Who owns this IP?"',
       ),
       keyPoints: [
         BilingualText(hi: 'प्रथम 24 बिट्स निर्माता (OUI) की पहचान करते हैं; अंतिम 24 बिट्स डिवाइस सीरियल होते हैं।', en: 'The first 24 bits (OUI) identify the vendor; the remaining 24 bits identify the NIC.'),
@@ -164,6 +182,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'स्थानीय नेटवर्क के लिए RJ-45 कनेक्टर वाली ट्विस्टेड-पेयर कॉपर केबल प्रयुक्त होती है (अधिकतम मानक लंबाई 100 मीटर)। Cat6 केबल 1 Gbps (कम दूरी पर 10 Gbps तक) देती है। लंबी दूरी, इमारतों के बीच और विद्युत व्यवधान (EMI) से मुक्त उच्च गति लिंक हेतु कांच/प्लास्टिक के पतले तंतुओं वाली ऑप्टिकल फ़ाइबर केबल (प्रकाश संकेतों पर आधारित) सर्वश्रेष्ठ है।',
         en: 'Office LAN drops use twisted-pair copper cables terminated with RJ-45 plugs (max 100-meter horizontal run). Cat6 reliably delivers 1 Gbps (10 Gbps up to 55m). For campus backbones, multi-kilometer ISP trunks, and electromagnetic immunity, fiber-optic cable carries modulated laser/LED light pulses at multi-gigabit speeds.',
+        simpleHi: 'कमरे से कमरे तक ऑफिस के लिए Cat6 कॉपर केबल (RJ-45 प्लग) बढ़िया है — 100 मीटर तक 1 Gbps की मस्त स्पीड देती है (क्रिंपिंग करते वक्त T568B क्रम ध्यान रखें)। लेकिन जब बात कई किलोमीटर दूर डेटा भेजने या हाई-वोल्टेज बिजली की लाइनों से बेअसर रहने की हो, तो कांच के बाल जितने पतले तंतुओं में लाइट की रफ़्तार से डेटा भेजने वाला Optical Fiber बेजोड़ है!',
+        simpleEn: 'For running cables across an office floor, Cat6 copper with RJ-45 plugs is the everyday champ (reliable up to 100 meters, crimped in the T568B order). Once you need multi-kilometer campus links or total immunity to electrical interference, Optical Fiber wins easily by shooting laser light pulses straight down hair-thin glass strands.',
       ),
       keyPoints: [
         BilingualText(hi: 'T568B क्रिंपिंग मानक सबसे प्रचलित है (सफ़ेद-नारंगी, नारंगी, सफ़ेद-हरा, नीला...)।', en: 'T568B pinout is the dominant Ethernet crimping standard for straight-through patch cords.'),
@@ -180,6 +200,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'Switch (Layer 2) MAC एड्रेस के आधार पर एक ही LAN में डेटा अग्रेषित करता है। Router (Layer 3) IP एड्रेस देखकर अलग-अलग नेटवर्कों (जैसे ऑफिस LAN को इंटरनेट से) को जोड़ता है। Wireless Access Point (AP) वायर्ड नेटवर्क को Wi-Fi सिग्नल देता है। VLAN एक ही फिजिकल स्विच पर विभागों (HR, Accounts, Guest) को सुरक्षात्मक रूप से अलग लॉजिकल नेटवर्क में बाँटता है।',
         en: 'A Switch (Layer 2) forwards frames inside a LAN via MAC tables. A Router (Layer 3) interconnects separate subnets and handles NAT/WAN routing. Wireless Access Points (APs) bridge Wi-Fi clients onto the wired switch fabric. Managed switches support VLANs to segment departments (Accounts, Staff, Guest) cleanly without extra physical cabling.',
+        simpleHi: 'इन तीनों का फ़र्क़ सेकंडों में समझें: Switch एक ही ऑफिस के कंप्यूटरों को MAC देखकर आपस में जोड़ता है (Layer 2); Router दो अलग नेटवर्कों — जैसे आपके ऑफिस LAN और इंटरनेट — के बीच चौराहे के ट्रैफ़िक पुलिस जैसा है (Layer 3); और Access Point उसी तार वाले नेटवर्क को Wi-Fi में फैला देता है। और हाँ, VLAN से एक ही स्विच पर ऑफिस और Guest Wi-Fi को सुरक्षित दीवार के पीछे अलग रखा जा सकता है!',
+        simpleEn: 'Here is the cleanest split: a Switch connects devices inside one LAN using MAC addresses (Layer 2); a Router bridges separate networks like your office LAN and the Internet using IPs (Layer 3); and an Access Point simply broadcasts that wired network over Wi-Fi. Bonus: VLANs let one physical switch split Accounts, Staff, and Guest Wi-Fi into separate secure lanes.',
       ),
       keyPoints: [
         BilingualText(hi: 'पुराने Hub सभी पोर्ट्स पर डेटा प्रसारित करते थे; आधुनिक Switch केवल लक्षित पोर्ट पर भेजते हैं।', en: 'Unlike legacy Hubs that broadcast everywhere, Switches send traffic only to the target port.'),
@@ -196,6 +218,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'फ़ायरवॉल अनधिकृत इनबाउंड/आउटबाउंड ट्रैफ़िक को नियमों के आधार पर रोकता है। Wi-Fi पर पुराने WEP/WPA असुरक्षित हैं — हमेशा WPA2-AES या आधुनिक WPA3 का प्रयोग करें। सार्वजनिक Wi-Fi पर गोपनीयता हेतु VPN (Virtual Private Network) एन्क्रिप्टेड टनल बनाता है। सबसे कमज़ोर कड़ी मानवीय त्रुटि (Phishing) होती है, अतः MFA अनिवार्य करें।',
         en: 'Firewalls filter inbound and outbound packets against strict allow/deny rules. Never deploy obsolete WEP on Wi-Fi; enforce WPA2-AES or WPA3 with strong passphrases. Over untrusted public networks, a VPN wraps traffic inside an encrypted tunnel. Always pair technical controls with MFA and staff phishing awareness.',
+        simpleHi: 'नेटवर्क सुरक्षा की तीन बुनियादी ढालें हैं: Firewall (गेट का गार्ड जो अनचाहे ट्रैफ़िक को रोकता है), WPA2/WPA3 (मज़बूत Wi-Fi ताला — पुराना WEP तो मिनटों में टूट जाता है!), और VPN (पब्लिक Wi-Fi पर आपके डेटा के चारों तरफ़ सुरक्षित एन्क्रिप्टेड सुरंग)। फिर भी याद रखिए — ज़्यादातर हैकिंग तकनीकी कमज़ोरी से नहीं, बल्कि नकली Phishing लिंक पर क्लिक करने से होती है, इसलिए MFA हमेशा चालू रखें!',
+        simpleEn: 'Think of network defense as three essential shields: a Firewall (the bouncer enforcing allow/deny rules), WPA2/WPA3 (real Wi-Fi encryption — ditch legacy WEP immediately), and a VPN (a private encrypted tunnel when stuck on public café Wi-Fi). Still, humans remain the easiest target via Phishing links — turning on MFA everywhere stops most break-ins cold.',
       ),
       keyPoints: [
         BilingualText(hi: 'HTTPS (TLS) ब्राउज़र और वेबसाइट के बीच लॉगिन व बैंक डेटा को एन्क्रिप्ट करता है।', en: 'HTTPS/TLS encrypts web traffic end-to-end against eavesdropping and tampering.'),
@@ -212,6 +236,8 @@ const Chapter adcaCh10 = Chapter(
       content: BilingualText(
         hi: 'नेटवर्क खराब होने पर अंदाज़ा लगाने की बजाय व्यवस्थित कमांड चलाएँ: पहले ipconfig से अपना IP व गेटवे देखें, फिर ping 127.0.0.1 (स्टैक जाँच), ping Gateway (LAN जाँच), ping 8.8.8.8 (इंटरनेट IP जाँच) और अंत में nslookup google.com (DNS जाँच) करें।',
         en: 'Diagnose outages systematically from local layer outward: verify IP/gateway with ipconfig, test local stack with ping 127.0.0.1, test LAN reachability via ping <gateway>, verify external routing via ping 8.8.8.8, and confirm DNS resolution via nslookup.',
+        simpleHi: '"नेट नहीं चल रहा!" सुनकर घबराकर राउटर रिस्टार्ट करने से पहले बस ये 4 सीढ़ियाँ चलो: ipconfig से देखो IP मिला या नहीं → ping 127.0.0.1 से खुद का PC चेक → ping Gateway से राउटर चेक → ping 8.8.8.8 से इंटरनेट चेक → nslookup google.com से DNS चेक! ठीक जिस सीढ़ी पर जवाब रुके, असली दिक्कत वहीं पकड़ी गई।',
+        simpleEn: 'Next time someone yells "The internet is down!", walk up this crisp 5-step ladder instead of guessing: ipconfig (did I get an IP?) -> ping 127.0.0.1 (is my OS healthy?) -> ping <gateway> (is my router reachable?) -> ping 8.8.8.8 (is raw internet up?) -> nslookup google.com (is DNS working?). Wherever it fails, you just pinpointed the exact culprit.',
       ),
       codeSnippet: '''ipconfig /all
 ipconfig /flushdns

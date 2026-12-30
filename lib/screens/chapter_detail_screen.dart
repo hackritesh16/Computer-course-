@@ -205,7 +205,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                                         courseId: widget.course.id,
                                         chapterId: chapter.id,
                                         title:
-                                            'Ch ${chapter.number}: ${chapter.title.resolve(hindi)}',
+                                            'Ch ${chapter.number}: ${chapter.title.resolve(hindi, style: widget.controller.learningStyle)}',
                                         questions: selected,
                                         timeLimitMinutes: 20,
                                       ),
@@ -260,15 +260,79 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                chapter.title.resolve(hindi),
+                chapter.title.resolve(hindi, style: widget.controller.learningStyle),
                 style: AppText.displayMedium.copyWith(fontSize: 20.5),
               ),
               const SizedBox(height: 6),
               Text(
-                chapter.summary.resolve(hindi),
+                chapter.summary.resolve(hindi, style: widget.controller.learningStyle),
                 style: AppText.bodyMuted.copyWith(
                   color: AppColors.textSecondary,
                 ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: SpringPressable(
+                      pressedScale: 0.96,
+                      onTap: () => c.setLearningStyle(LearningStyle.simple),
+                      child: AnimatedContainer(
+                        duration: AppMotion.fast,
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          gradient: c.isSimpleStyle
+                              ? const LinearGradient(colors: [AppColors.goldShimmer, AppColors.gold])
+                              : null,
+                          color: c.isSimpleStyle ? null : Colors.white.withOpacity(.06),
+                          border: Border.all(
+                            color: c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withOpacity(.14),
+                          ),
+                        ),
+                        child: Text(
+                          c.tr('आसान भाषा', 'Simple Mode'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: c.isSimpleStyle ? Colors.black : AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: SpringPressable(
+                      pressedScale: 0.96,
+                      onTap: () => c.setLearningStyle(LearningStyle.textbook),
+                      child: AnimatedContainer(
+                        duration: AppMotion.fast,
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          gradient: !c.isSimpleStyle
+                              ? const LinearGradient(colors: [AppColors.goldShimmer, AppColors.gold])
+                              : null,
+                          color: !c.isSimpleStyle ? null : Colors.white.withOpacity(.06),
+                          border: Border.all(
+                            color: !c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withOpacity(.14),
+                          ),
+                        ),
+                        child: Text(
+                          c.tr('किताबी भाषा', 'Textbook Mode'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: !c.isSimpleStyle ? Colors.black : AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Wrap(
@@ -369,7 +433,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ),
                 const SizedBox(height: 9),
                 Text(
-                  chapter.introduction!.resolve(hindi),
+                  chapter.introduction!.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.body.copyWith(height: 1.62),
                 ),
               ],
@@ -431,7 +495,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            note.heading.resolve(hindi),
+                            note.heading.resolve(hindi, style: widget.controller.learningStyle),
                             style: AppText.titleMedium.copyWith(
                               color: AppColors.textPrimary,
                               fontSize: 15,
@@ -440,7 +504,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           if (note.tag != null) ...[
                             const SizedBox(height: 4),
                             LiquidPillBadge(
-                              label: note.tag!.resolve(hindi),
+                              label: note.tag!.resolve(hindi, style: widget.controller.learningStyle),
                               color: accent,
                             ),
                           ],
@@ -469,7 +533,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  note.content.resolve(hindi),
+                  note.content.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.body.copyWith(height: 1.62),
                 ),
                 if (note.codeSnippet != null) ...[
@@ -522,7 +586,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               ),
                               Expanded(
                                 child: Text(
-                                  se.value.resolve(hindi),
+                                  se.value.resolve(hindi, style: widget.controller.learningStyle),
                                   style: const TextStyle(
                                     color: AppColors.textPrimary,
                                     fontSize: 12.8,
@@ -550,7 +614,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           ),
                           Expanded(
                             child: Text(
-                              kp.resolve(hindi),
+                              kp.resolve(hindi, style: widget.controller.learningStyle),
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 12.6,
@@ -588,7 +652,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          note.example!.resolve(hindi),
+                          note.example!.resolve(hindi, style: widget.controller.learningStyle),
                           style: const TextStyle(
                             color: AppColors.textPrimary,
                             fontSize: 12.4,
@@ -630,7 +694,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             (a) => Padding(
                               padding: const EdgeInsets.only(bottom: 3),
                               child: Text(
-                                '• ${a.resolve(hindi)}',
+                                '• ${a.resolve(hindi, style: widget.controller.learningStyle)}',
                                 style: const TextStyle(
                                   fontSize: 12.2,
                                   height: 1.42,
@@ -668,7 +732,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             (d) => Padding(
                               padding: const EdgeInsets.only(bottom: 3),
                               child: Text(
-                                '• ${d.resolve(hindi)}',
+                                '• ${d.resolve(hindi, style: widget.controller.learningStyle)}',
                                 style: const TextStyle(
                                   fontSize: 12.2,
                                   height: 1.42,
@@ -748,7 +812,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        item.term.resolve(hindi),
+                        item.term.resolve(hindi, style: widget.controller.learningStyle),
                         style: TextStyle(
                           color: accent,
                           fontSize: 13,
@@ -757,7 +821,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        item.definition.resolve(hindi),
+                        item.definition.resolve(hindi, style: widget.controller.learningStyle),
                         style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12.5,
@@ -871,7 +935,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             ),
                             Expanded(
                               child: Text(
-                                se.value.resolve(hindi),
+                                se.value.resolve(hindi, style: widget.controller.learningStyle),
                                 style: const TextStyle(
                                   fontSize: 12.8,
                                   height: 1.48,
@@ -961,7 +1025,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
-                  table.title.resolve(hindi),
+                  table.title.resolve(hindi, style: widget.controller.learningStyle),
                   style: TextStyle(
                     color: accent,
                     fontSize: 12.5,
@@ -992,7 +1056,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   .map(
                     (h) => DataColumn(
                       label: Text(
-                        h.resolve(hindi),
+                        h.resolve(hindi, style: widget.controller.learningStyle),
                         style: const TextStyle(
                           color: AppColors.goldShimmer,
                           fontSize: 11.5,
@@ -1011,7 +1075,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 180),
                                 child: Text(
-                                  cell.resolve(hindi),
+                                  cell.resolve(hindi, style: widget.controller.learningStyle),
                                   style: const TextStyle(
                                     color: AppColors.textPrimary,
                                     fontSize: 11.5,
@@ -1047,7 +1111,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
-                  diagram.title.resolve(hindi),
+                  diagram.title.resolve(hindi, style: widget.controller.learningStyle),
                   style: TextStyle(
                     color: accent,
                     fontSize: 12.5,
@@ -1081,7 +1145,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           ),
           const SizedBox(height: 7),
           Text(
-            diagram.caption.resolve(hindi),
+            diagram.caption.resolve(hindi, style: widget.controller.learningStyle),
             style: const TextStyle(
               color: AppColors.muted,
               fontSize: 11.2,
@@ -1119,7 +1183,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     const SizedBox(width: 9),
                     Expanded(
                       child: Text(
-                        p.title.resolve(hindi),
+                        p.title.resolve(hindi, style: widget.controller.learningStyle),
                         style: AppText.titleMedium,
                       ),
                     ),
@@ -1139,7 +1203,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  p.objective.resolve(hindi),
+                  p.objective.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.bodyMuted.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -1169,7 +1233,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             ),
                             Expanded(
                               child: Text(
-                                e.value.resolve(hindi),
+                                e.value.resolve(hindi, style: widget.controller.learningStyle),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   height: 1.45,
@@ -1192,7 +1256,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ),
                   ),
                   child: Text(
-                    '${c.tr('अपेक्षित परिणाम', 'Expected Output')}: ${p.expectedOutput.resolve(hindi)}',
+                    '${c.tr('अपेक्षित परिणाम', 'Expected Output')}: ${p.expectedOutput.resolve(hindi, style: widget.controller.learningStyle)}',
                     style: const TextStyle(
                       color: AppColors.success,
                       fontSize: 12,
@@ -1245,7 +1309,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     const SizedBox(width: 9),
                     Expanded(
                       child: Text(
-                        pr.title.resolve(hindi),
+                        pr.title.resolve(hindi, style: widget.controller.learningStyle),
                         style: AppText.titleMedium,
                       ),
                     ),
@@ -1268,7 +1332,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  pr.summary.resolve(hindi),
+                  pr.summary.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.bodyMuted.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -1287,7 +1351,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   (d) => Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      '• ${d.resolve(hindi)}',
+                      '• ${d.resolve(hindi, style: widget.controller.learningStyle)}',
                       style: const TextStyle(fontSize: 12.5, height: 1.4),
                     ),
                   ),
@@ -1306,7 +1370,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       (e) => Padding(
                         padding: const EdgeInsets.only(bottom: 5),
                         child: Text(
-                          '${e.key + 1}. ${e.value.resolve(hindi)}',
+                          '${e.key + 1}. ${e.value.resolve(hindi, style: widget.controller.learningStyle)}',
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: AppColors.textSecondary,
@@ -1367,7 +1431,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       tilePadding: const EdgeInsets.symmetric(horizontal: 15),
                       childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
                       title: Text(
-                        'P${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                        'P${entry.key + 1}. ${entry.value.question.resolve(hindi, style: widget.controller.learningStyle)}',
                         style: const TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
@@ -1384,7 +1448,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            entry.value.answer.resolve(hindi),
+                            entry.value.answer.resolve(hindi, style: widget.controller.learningStyle),
                             style: const TextStyle(
                               color: AppColors.textSecondary,
                               fontSize: 12.8,
@@ -1432,7 +1496,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     tilePadding: const EdgeInsets.symmetric(horizontal: 15),
                     childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
                     title: Text(
-                      'Q${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                      'Q${entry.key + 1}. ${entry.value.question.resolve(hindi, style: widget.controller.learningStyle)}',
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
@@ -1446,7 +1510,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          entry.value.answer.resolve(hindi),
+                          entry.value.answer.resolve(hindi, style: widget.controller.learningStyle),
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,
@@ -1481,7 +1545,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     tilePadding: const EdgeInsets.symmetric(horizontal: 15),
                     childrenPadding: const EdgeInsets.fromLTRB(15, 0, 15, 14),
                     title: Text(
-                      'L${entry.key + 1}. ${entry.value.question.resolve(hindi)}',
+                      'L${entry.key + 1}. ${entry.value.question.resolve(hindi, style: widget.controller.learningStyle)}',
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
@@ -1498,7 +1562,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          entry.value.outlineAnswer.resolve(hindi),
+                          entry.value.outlineAnswer.resolve(hindi, style: widget.controller.learningStyle),
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,
@@ -1601,7 +1665,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ),
                   const SizedBox(height: 9),
                   Text(
-                    'Q${entry.key + 1}. ${q.prompt.resolve(hindi)}',
+                    'Q${entry.key + 1}. ${q.prompt.resolve(hindi, style: widget.controller.learningStyle)}',
                     style: const TextStyle(
                       fontSize: 13.8,
                       fontWeight: FontWeight.w700,
@@ -1644,7 +1708,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               border: Border.all(color: borderColor),
                             ),
                             child: Text(
-                              opt.value.resolve(hindi),
+                              opt.value.resolve(hindi, style: widget.controller.learningStyle),
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -1681,7 +1745,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          '${c.tr('उत्तर', 'Answer')}: ${q.formattedCorrectAnswer(hindi)}',
+                          '${c.tr('उत्तर', 'Answer')}: ${q.formattedCorrectAnswer(hindi, style: widget.controller.learningStyle)}',
                           style: const TextStyle(
                             color: AppColors.goldShimmer,
                             fontWeight: FontWeight.w700,
@@ -1694,7 +1758,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   if (picked != null || blankShown) ...[
                     const SizedBox(height: 6),
                     Text(
-                      q.explanation.resolve(hindi),
+                      q.explanation.resolve(hindi, style: widget.controller.learningStyle),
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,

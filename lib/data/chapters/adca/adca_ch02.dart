@@ -15,6 +15,8 @@ const Chapter adcaCh02 = Chapter(
   introduction: BilingualText(
     hi: 'कॉर्पोरेट ऑफिस, फाइनेंस, अकाउंटिंग और डेटा एनालिटिक्स में Microsoft Excel केवल डेटा एंट्री टूल नहीं बल्कि निर्णय लेने (Decision Support) का सबसे शक्तिशाली प्लेटफॉर्म है। इस अध्याय में आप साधारण फॉर्मूलों से आगे बढ़कर डायनामिक लुकअप (`INDEX-MATCH`, `XLOOKUP`), बहु-शर्त एकत्रीकरण (`SUMIFS`, `COUNTIFS`), त्रुटि प्रबंधन (`IFERROR`), और डेटा सुरक्षा के लिए `Data Validation` का पेशेवर उपयोग सीखेंगे। इसके साथ ही PivotTable, PivotCharts, Slicers और Timeline की मदद से इंटरैक्टिव KPI डैशबोर्ड बनाना और Macros/VBA द्वारा दोहराए जाने वाले कार्यों का स्वचालन करना भी विस्तार से सिखाया गया है।',
     en: 'Across finance, operations, accounting, and analytics, Microsoft Excel serves as a frontline decision-support platform rather than a simple grid. In this chapter, you move beyond basic spreadsheets into dynamic lookups (`INDEX-MATCH`, `XLOOKUP`), multi-criteria aggregations (`SUMIFS`, `COUNTIFS`), defensive error handling (`IFERROR`), and strict `Data Validation`. You will also master PivotTables, PivotCharts, Slicers, and Timelines to assemble executive KPI dashboards, and automate repetitive workflows using Macros and VBA.',
+    simpleHi: 'सीधी बात—आज की तारीख में कोई भी ऑफिस हो, Excel में सिर्फ जोड़-घटाना करने वालों से ऊपर उठकर स्मार्ट रिपोर्ट और डैशबोर्ड बनाने वालों की भारी डिमांड है। इस अध्याय में हम बिल्कुल प्रैक्टिकल लेवल पर चलेंगे: `INDEX-MATCH` व `XLOOKUP` से तेज़ डेटा खोजना, `SUMIFS`/`COUNTIFS` से रिपोर्ट निकालना, `Data Validation` से गलत एंट्री रोकना, PivotTable व Slicers से इंटरैक्टिव KPI डैशबोर्ड तैयार करना, और Macros/VBA से बोरिंग रिपीटेड काम एक क्लिक में ऑटोमेट करना।',
+    simpleEn: 'In almost every real office, knowing basic Excel gets you in the door—building smart, automated dashboards gets you promoted. This chapter takes you straight into pro workflows: pulling data accurately with `INDEX-MATCH` and `XLOOKUP`, slicing KPIs with `SUMIFS`/`COUNTIFS`, locking out messy input with Data Validation, creating click-to-filter PivotTable dashboards, and automating repetitive chores with Macros and VBA.',
   ),
   durationMinutes: 140,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'उन्नत फॉर्मूलों की नींव सही सेल रेफरेंसिंग होती है। रिलेटिव रेफरेंस (`A1`) कॉपी करने पर बदल जाता है, एब्सोल्यूट रेफरेंस (`\$A\$1`) पंक्ति और स्तंभ दोनों को लॉक रखता है, जबकि मिक्स्ड रेफरेंस (`\$A1` या `A\$1`) केवल एक दिशा लॉक करता है। डेटा को आधिकारिक Excel Table (`Ctrl + T`) में बदलने पर फॉर्मूले स्ट्रक्चर्ड रेफरेंस (`Table1[Sales]`) का उपयोग करते हैं और नई पंक्तियाँ जुड़ने पर स्वतः विस्तारित हो जाते हैं।',
         en: 'Reliable formulas begin with precise cell referencing. Relative references (`A1`) shift when copied, absolute references (`\$A\$1`) lock both row and column, and mixed references (`\$A1` or `A\$1`) lock one axis. Converting raw data into an official Excel Table (`Ctrl + T`) unlocks structured references (`Table1[Sales]`) that auto-expand as new rows arrive.',
+        simpleHi: 'एडवांस्ड फॉर्मूले अक्सर इसलिए टूटते हैं क्योंकि लोग सेल लॉक करना भूल जाते हैं। `A1` (Relative) ड्रैग करने पर खिसकता रहता है। जब GST या Tax Rate जैसा एक ही सेल हर जगह फिक्स रखना हो, तो `F4` दबाकर `\$A\$1` (Absolute) बना दो। और अगर सिर्फ रो या सिर्फ कॉलम लॉक करना हो तो `A\$1` या `\$A1` (Mixed)। प्रो टिप: कच्चे डेटा को हमेशा `Ctrl + T` दबाकर Excel Table बना दो—नया डेटा जुड़ते ही फॉर्मूले और चार्ट खुद बढ़ जाएंगे!',
+        simpleEn: 'Most broken spreadsheets trace back to one tiny mistake: forgetting to lock a cell. Relative refs (`A1`) slide when you drag them, while absolute refs (`\$A\$1`, press `F4`) pin a key value like a tax rate firmly in place. Mixed refs (`\$A1` or `A\$1`) lock just one axis. Pro habit: turn raw data into a real Excel Table with `Ctrl + T` so formulas like `Table1[Sales]` auto-expand every time new rows come in.',
       ),
       keyPoints: [
         BilingualText(hi: '`F4` कुंजी बार-बार दबाकर `A1 -> \$A\$1 -> A\$1 -> \$A1` बदलें।', en: 'Press `F4` repeatedly to cycle through `A1 -> \$A\$1 -> A\$1 -> \$A1`.'),
@@ -45,6 +49,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'पारंपरिक `VLOOKUP` केवल बाएं से दाएं खोज सकता है और बीच में नया कॉलम जोड़ने पर टूट सकता है। इसके विपरीत `INDEX` और `MATCH` की जोड़ी किसी भी दिशा (बाएं या दाएं) में सटीक खोज करती है, बहुत तेज़ चलती है, और कॉलम डालने या हटाने पर सुरक्षित रहती है। `MATCH` वांछित मान की स्थिति (Index Number) बताता है और `INDEX` उस स्थिति से मान लौटाता है।',
         en: 'Classic `VLOOKUP` can only search rightward and breaks when columns are inserted inside the table range. Pairing `INDEX` with `MATCH` overcomes both limits: it searches left or right, runs faster on wide datasets, and stays resilient to column insertions. `MATCH` locates the row/column position while `INDEX` retrieves the value at that coordinate.',
+        simpleHi: '`VLOOKUP` के दो बड़े नखरे हैं—यह बाईं तरफ (Left) नहीं देख सकता, और किसी ने बीच में नया कॉलम जोड़ दिया तो गलत रिपोर्ट देने लगता है। इसी का पक्का इलाज है `INDEX-MATCH` की जोड़ी! आसान भाषा में: `MATCH` पहले यह ढूंढकर लाता है कि आपका आइटम किस रो नंबर पर है, और `INDEX` सीधे उस रो नंबर से जवाब उठा लाता है। कॉलम कहीं भी खिसकाओ, यह फॉर्मूला बिल्कुल नहीं टूटता।',
+        simpleEn: '`VLOOKUP` has two notorious headaches: it refuses to look to the left, and inserting a column breaks it silently. `INDEX-MATCH` fixes both for good. Think of it as a two-person team: `MATCH` finds the exact row number you\'re looking for, and `INDEX` reaches into any column—left or right—to pull the value out. Fast, flexible, and immune to column changes.',
       ),
       codeSnippet:
           '=INDEX(A2:A100, MATCH(E2, C2:C100, 0))          // Left lookup\n=INDEX(B2:M50, MATCH(G2, A2:A50, 0), MATCH(H2, B1:M1, 0)) // 2-Way lookup',
@@ -69,6 +75,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'Microsoft 365 और Excel 2021+ में उपलब्ध `XLOOKUP` पुराने `VLOOKUP`, `HLOOKUP` और अधिकांश `INDEX-MATCH` उपयोगों को एक सरल फॉर्मूले में बदल देता है। इसमें डिफॉल्ट रूप से सटीक मिलान होता है, अलग `if_not_found` तर्क से `#N/A` त्रुटि संभाली जाती है, और यह नीचे से ऊपर (Reverse Search) या वाइल्डकार्ड मिलान भी कर सकता है।',
         en: 'Introduced in Excel 2021 and Microsoft 365, `XLOOKUP` replaces `VLOOKUP`, `HLOOKUP`, and most `INDEX-MATCH` formulas with a single intuitive signature. It defaults to exact matching, includes a built-in `if_not_found` fallback, returns multiple columns at once (spill), and supports reverse bottom-up search.',
+        simpleHi: 'अगर आप Excel 2021 या Microsoft 365 इस्तेमाल करते हैं, तो समझ लो `XLOOKUP` आपका बेस्ट फ्रेंड है। यह पुराने `VLOOKUP`, `HLOOKUP` और अधिकतर `INDEX-MATCH` का काम अकेले, बहुत साफ तरीके से कर देता है। बाय डिफॉल्ट Exact Match मिलता है, अलग से `IFERROR` लगाए बिना सीधे `"Not Found"` लिख सकते हो, और चाहो तो नीचे से ऊपर (Reverse Search) खोजकर ग्राहक का सबसे लेटेस्ट बिल भी एक सेकंड में निकाल सकते हो।',
+        simpleEn: 'If you\'re on Excel 2021 or Microsoft 365, `XLOOKUP` is a total upgrade over the old lookup tools. It matches exact values by default, lets you type a clean fallback like `"Not Found"` right inside the formula, pulls multiple columns at once, and can even search bottom-to-top to grab the latest entry in one shot.',
       ),
       codeSnippet:
           '=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])\n=XLOOKUP(E2, A2:A100, D2:D100, "Not Found", 0, -1) // Last matching entry',
@@ -87,6 +95,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'डैशबोर्ड के KPI कार्ड्स बनाने के लिए बहु-शर्त (Multi-Criteria) योग और गणना सबसे अधिक उपयोग होते हैं। `SUMIFS` में पहला तर्क हमेशा `sum_range` होता है, उसके बाद शर्त रेंज और शर्त की जोड़ियां (`criteria_range1, criteria1, ...`) दी जाती हैं। तारीख सीमाओं, टेक्स्ट तुलना और `">1000"` जैसे ऑपरेटरों को कोट्स में लिखा जाता है।',
         en: 'Executive KPI cards rely heavily on multi-criteria aggregation. In `SUMIFS`, the first argument is always `sum_range`, followed by alternating `criteria_range` and `criteria` pairs. Comparison operators such as `">1000"` or dynamic date bounds `">="&E1` are passed as text expressions.',
+        simpleHi: 'बॉस जब पूछें— "जनवरी के बाद North ज़ोन में ₹50,000 से बड़ी कुल कितनी बिक्री हुई?"—तब `SUMIFS`, `COUNTIFS` और `AVERAGEIFS` ही हीरो बनते हैं। बस एक ज़रूरी नियम याद रखना: `SUMIFS` में सबसे पहले वह कॉलम दो जिसका जोड़ चाहिए (`sum_range`), और उसके बाद शर्तों के जोड़े (`रेंज, शर्त`)। और हाँ, `">1000"` या `">="&E1` में कोट्स और `&` लगाना मत भूलना!',
+        simpleEn: 'When your manager asks, "What were North region laptop sales after January 1st?", `SUMIFS`, `COUNTIFS`, and `AVERAGEIFS` give you the answer instantly. Just remember the golden rule: `SUMIFS` always puts the `sum_range` FIRST, followed by alternating criteria range and condition pairs. And wrap operators in quotes like `">="&E1` when linking to a cell.',
       ),
       codeSnippet:
           '=SUMIFS(D2:D500, A2:A500, "North", B2:B500, ">="&DATE(2026,1,1))\n=COUNTIFS(A2:A500, "North", D2:D500, ">50000")\n=AVERAGEIFS(D2:D500, C2:C500, "Laptop")',
@@ -105,6 +115,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'पेशेवर डैशबोर्ड में `#DIV/0!`, `#N/A`, `#VALUE!` या `#REF!` जैसी कच्ची त्रुटियां कभी नहीं दिखनी चाहिए। `IFERROR(value, value_if_error)` किसी भी त्रुटि को पकड़कर स्वच्छ संदेश या `0` लौटाता है। केवल लुकअप न मिलने की स्थिति संभालने हेतु `IFNA` अधिक सुरक्षित है क्योंकि यह वास्तविक सिंटैक्स बग नहीं छुपाता। नेस्टेड `IF` के बजाय `IFS` पढ़ना कहीं सरल है।',
         en: 'Polished dashboards must never display raw errors such as `#DIV/0!`, `#N/A`, `#VALUE!`, or `#REF!`. `IFERROR(value, value_if_error)` catches all errors and returns a clean fallback value. For lookup formulas, `IFNA` is safer because it only traps missing matches without hiding formula bugs. Meanwhile, `IFS` simplifies complex nested `IF` branches.',
+        simpleHi: 'किसी क्लाइंट या बॉस को रिपोर्ट भेजते समय उसमें `#DIV/0!` या `#N/A` दिखना बहुत अनप्रोफेशनल लगता है। `IFERROR` उसे साफ तरीके से `0` या `"Data Missing"` में बदल देता है। लेकिन लुकअप में `IFNA` इस्तेमाल करना ज़्यादा समझदारी है—ताकि कोई असली फॉर्मूला बग गलती से छुप न जाए। और लंबे-चौड़े Nested `IF` के बजाय `IFS` लिखो, खुद पढ़कर समझना भी बेहद आसान हो जाएगा।',
+        simpleEn: 'Nothing makes a report look unfinished faster than raw `#DIV/0!` or `#N/A` errors staring back at your boss. Wrap risky calculations in `IFERROR` to display a clean `0` or message instead. For lookups, `IFNA` is even smarter because it only catches missing matches without hiding real formula mistakes. And trade tangled nested `IF`s for clean, readable `IFS`.',
       ),
       codeSnippet:
           '=IFERROR(B2/C2, 0)\n=IFNA(VLOOKUP(E2, A2:C50, 3, FALSE), "Unlisted")\n=IFS(D2>=90,"A+", D2>=75,"A", D2>=60,"B", TRUE,"C")',
@@ -122,6 +134,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'PivotTable हजारों पंक्तियों के कच्चे लेन-देन डेटा को कुछ ही सेकंड में बिना कोई फॉर्मूला लिखे ड्रैग-एंड-ड्रॉप द्वारा संक्षेपित कर देती है। इसके चार मुख्य क्षेत्र होते हैं: Filters, Columns, Rows और Values। आप तिथियों को महीना/तिमाही/वर्ष में ग्रुप कर सकते हैं, `% of Grand Total` देख सकते हैं, और Calculated Field द्वारा लाभ मार्जिन जैसे नए मापदंड जोड़ सकते हैं।',
         en: 'PivotTables summarize tens of thousands of raw transaction rows in seconds using drag-and-drop without manual formulas. Its four quadrants are Filters, Columns, Rows, and Values. You can group dates by month/quarter/year, display values as `% of Grand Total`, and add custom Calculated Fields such as Profit Margin.',
+        simpleHi: 'मान लीजिए आपके पास 50,000 बिक्री बिलों की भारी शीट है और 5 मिनट में ज़ोन-वाइज़ और महीने-वाइज़ समरी चाहिए। एक भी फॉर्मूला मत लिखो—सीधे PivotTable बनाओ! बस चार बॉक्स (`Filters`, `Columns`, `Rows`, `Values`) में फील्ड्स ड्रैग करो और डेटा मिनटों में निचुड़कर तैयार हो जाता है। बस इतना ध्यान रखो कि हर कॉलम का नाम यूनिक हो और कोई खाली रो या मर्ज सेल न हो।',
+        simpleEn: 'Got 50,000 messy transaction rows and five minutes before a meeting? PivotTables are pure magic—zero manual formulas required. Just drag fields into Filters, Columns, Rows, and Values to slice by region, month, or profit margin in seconds. One strict prep step: give every column a unique header and never leave blank rows or merged cells in your source data.',
       ),
       steps: [
         BilingualText(hi: 'डेटा को `Ctrl + T` द्वारा Excel Table बनाएं (कोई खाली रो/कॉलम न रखें)।', en: 'Convert clean tabular data (no blank rows/headers) into an Excel Table via `Ctrl + T`.'),
@@ -143,6 +157,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'PivotChart सीधे PivotTable से जुड़ी होती है—जैसे ही टेबल फिल्टर होती है, चार्ट तुरंत अपडेट हो जाता है। रिपोर्ट को इंटरैक्टिव बनाने के लिए Slicers (श्रेणी के लिए विजुअल बटन) और Timeline (तारीख/माह चुनने वाला स्लाइडर) जोड़ें। `Report Connections` विकल्प के जरिए एक ही Slicer को कई PivotTables से जोड़ा जा सकता है।',
         en: 'A PivotChart links directly to a PivotTable, refreshing visuals instantaneously on every filter action. Add Slicers for one-click category filtering and Timelines for date-range sliders. Using `Report Connections`, a single Slicer can drive multiple PivotTables and PivotCharts across an entire dashboard simultaneously.',
+        simpleHi: 'यहीं से आपकी Excel शीट एक असली इंटरैक्टिव डैशबोर्ड जैसा फील देने लगती है! PivotChart को PivotTable से जोड़ दो, ऊपर सुंदर क्लिक करने वाले बटन यानी Slicers लगा दो, और महीनों के लिए Timeline स्लाइडर डाल दो। सबसे ज़बरदस्त ट्रिक: Slicer पर राइट-क्लिक करके `Report Connections` सेट कर दो—फिर एक बटन दबाते ही पूरा डैशबोर्ड एक साथ अपडेट हो जाएगा।',
+        simpleEn: 'This is where your spreadsheet transforms into a real interactive app. Connect PivotCharts to your PivotTables, drop in clickable Slicers for categories, and add a Timeline slider for dates. The killer trick is `Report Connections`—hook one Slicer up to multiple PivotTables, and a single click updates every chart on your dashboard simultaneously.',
       ),
       keyPoints: [
         BilingualText(hi: 'क्लीन डिजाइन के लिए PivotChart के Field Buttons हाइड करें और ग्रिडलाइन हल्की रखें।', en: 'Hide redundant PivotChart Field Buttons and minimize clutter for executive readability.'),
@@ -159,6 +175,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'खराब इनपुट (जैसे "Delhi", "delhi ", "Delhii") PivotTable के नतीजे बिगाड़ देता है। `Data -> Data Validation` इनपुट पर नियम लगाता है: निश्चित संख्या सीमा, वैध तिथि, कस्टम फॉर्मूला, या ड्रॉपडाउन सूची (List)। `INDIRECT()` फंक्शन के साथ डिपेंडेंट ड्रॉपडाउन बनाए जा सकते हैं—उदाहरण के लिए राज्य चुनने पर केवल उसी राज्य के शहर दिखें।',
         en: 'Inconsistent entries (like "Delhi", "delhi ", "Delhii") fragment PivotTable summaries. `Data -> Data Validation` restricts allowed inputs to ranges, dates, custom formulas, or controlled dropdown lists. Pairing Validation with `INDIRECT()` creates cascading dependent dropdowns—selecting a State filters the City list automatically.',
+        simpleHi: 'टीम के तीन लोग एक ही शहर को `"Delhi"`, `"delhi "` और `"Delhii"` लिख दें, तो PivotTable उसे तीन अलग शहर मानकर पूरी रिपोर्ट बिगाड़ देती है। Data Validation गेट पर ही ताला लगा देता है—सिर्फ तय लिस्ट से ड्रॉपडाउन चुनने दो, या कस्टम फॉर्मूले से डुप्लीकेट ID ब्लॉक कर दो। `INDIRECT()` जोड़कर तो आप ऐसा स्मार्ट फॉर्म बना सकते हैं कि स्टेट चुनते ही दूसरे ड्रॉपडाउन में सिर्फ उसी के शहर दिखें।',
+        simpleEn: 'All it takes is `"Delhi"`, `"delhi "`, and `"Delhii"` in one column to split your PivotTable totals into nonsense. Data Validation stops bad data at the gate with clean dropdowns, number/date limits, and duplicate-blocking formulas. Pair it with `INDIRECT()` to build cascading dropdowns—pick a State, and the City list automatically adjusts.',
       ),
       codeSnippet:
           '// Custom validation to prevent duplicate IDs in A2:A500\n=COUNTIF(\$A\$2:\$A\$500, A2)=1\n// Dependent dropdown source when cell B2 contains a named range\n=INDIRECT(B2)',
@@ -176,6 +194,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'कंडीशनल फॉर्मेटिंग डेटा के पैटर्न और जोखिम को तुरंत उजागर करती है। कलर स्केल (Color Scales), डेटा बार (Data Bars), और आइकन सेट (Traffic Lights) के अलावा आप कस्टम फॉर्मूले से पूरी पंक्ति (Entire Row) हाइलाइट कर सकते हैं। स्पार्कलाइन एक ही सेल के भीतर फिट होने वाले मिनी चार्ट होते हैं जो मासिक ट्रेंड संक्षेप में दिखाते हैं।',
         en: 'Conditional Formatting highlights trends, outliers, and threshold breaches dynamically. Beyond Color Scales, Data Bars, and Icon Sets, formula-based rules highlight entire rows matching critical conditions (e.g., overdue invoices). Sparklines embed tiny trend graphs inside single cells for compact KPI tables.',
+        simpleHi: 'इंसानी आँख नंबरों से ज़्यादा रंगों को तेज़ी से पकड़ती है। Conditional Formatting से आप तय कर सकते हो कि जैसे ही किसी बिल की स्थिति `"Delayed"` हो, पूरी की पूरी रो लाल हो जाए (बस कॉलम को `\$F2` से लॉक करो)। साथ में सेल के अंदर छोटे मिनी-ग्राफ यानी Sparklines डाल दो—मैनेजमेंट को एक नज़र में पता चल जाएगा कि कौन-सा प्रोडक्ट ऊपर जा रहा है और कौन-सा नीचे।',
+        simpleEn: 'Eyes spot colors way faster than rows of numbers. With Conditional Formatting, you can flag overdue bills automatically—even highlighting the entire row using a formula like `=\$F2="Delayed"` so the column stays locked. Add Sparklines for tiny in-cell trend lines, and anyone scanning your KPI table sees winners and warnings at a glance.',
       ),
       codeSnippet:
           '// Highlight entire row if Status column (F) equals "Delayed"\n=\$F2="Delayed"',
@@ -193,6 +213,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'यदि आपको हर सप्ताह एक ही तरह की फॉर्मेटिंग, फिल्टरिंग और रिपोर्ट निर्यात करनी पड़ती है, तो Excel Macro आपके क्रियाकलापों को VBA कोड के रूप में रिकॉर्ड कर एक क्लिक में दोहरा देता है। मैक्रो वाली फाइल को हमेशा `.xlsm` (Excel Macro-Enabled Workbook) फॉर्मेट में सहेजना अनिवार्य है, वरना `.xlsx` में सेव करने पर सभी मैक्रो हट जाते हैं।',
         en: 'Macros automate repetitive weekly formatting, sorting, and export routines by recording your clicks as VBA instructions. Workbooks containing macros must be saved in `.xlsm` (Macro-Enabled Workbook) format; saving as standard `.xlsx` permanently strips all macro code.',
+        simpleHi: 'अगर हर सोमवार आप एक ही तरह से कॉलम सेट करते हो, हेडर रंगते हो और PDF बनाते हो—तो रुक जाओ! Macro Recorder चालू करो और वह काम एक बार कर दो। Excel आपके हर क्लिक को VBA कोड में रिकॉर्ड कर लेगा; अगले हफ्ते बस एक क्लिक और काम खत्म! सबसे ज़रूरी चेतावनी: फाइल हमेशा `.xlsm` में सेव करना, वरना `.xlsx` में सेव करते ही सारी मेहनत उड़ जाएगी।',
+        simpleEn: 'If you do the exact same formatting, filtering, and exporting every Monday morning, stop doing it by hand. Hit Record Macro once—Excel saves your clicks as reusable VBA steps so next week it takes one button press. Just don\'t forget the #1 rule: always save as `.xlsm`, because standard `.xlsx` silently wipes all your macros.',
       ),
       keyPoints: [
         BilingualText(hi: 'Developer टैब को File -> Options -> Customize Ribbon से सक्रिय करें।', en: 'Enable the Developer tab under File -> Options -> Customize Ribbon.'),
@@ -209,6 +231,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: '`Alt + F11` दबाने पर Visual Basic Editor (VBE) खुलता है जहां आप रिकॉर्ड किए गए मैक्रो को संपादित कर सकते हैं या नया `Sub` प्रोसीजर लिख सकते हैं। VBA में ऑब्जेक्ट हायरार्की `Application -> Workbook -> Worksheet -> Range` होती है। लूप (`For Each`) और कंडीशन (`If...Then`) की मदद से सैकड़ों शीट को सेकंडों में प्रोसेस किया जा सकता है।',
         en: 'Pressing `Alt + F11` opens the Visual Basic Editor (VBE), where recorded macros can be refined or new `Sub` procedures written from scratch. VBA navigates Excel\'s object hierarchy: `Application -> Workbook -> Worksheet -> Range`. Loops and conditionals enable batch updates across hundreds of sheets in seconds.',
+        simpleHi: 'Macros से एक कदम आगे है VBA—यानी Excel का असली कंट्रोल रूम (`Alt + F11`)। यहां आप रिकॉर्ड किए गए कोड को सुधार सकते हैं या `For Each` लूप और `If...Then` शर्तों के साथ अपना स्मार्ट कोड लिख सकते हैं। बस ऑब्जेक्ट का रास्ता याद रखो: `Application -> Workbook -> Worksheet -> Range`। फिर चाहे 50 शीट अपडेट करनी हों या हज़ारों सेल्स रंगने हों, सब पलक झपकते हो जाता है।',
+        simpleEn: 'VBA is the engine behind Macros—hit `Alt + F11` to step inside the Visual Basic Editor. Once you grasp the simple chain `Application -> Workbook -> Worksheet -> Range`, adding a quick `For Each` loop and `If...Then` check lets you update dozens of sheets or flag thousands of cells in a fraction of a second.',
       ),
       codeSnippet:
           'Sub HighlightHighSales()\n    Dim cell As Range\n    For Each cell In Range("D2:D100")\n        If cell.Value >= 50000 Then\n            cell.Interior.Color = vbGreen\n        End If\n    Next cell\nEnd Sub',
@@ -226,6 +250,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'एक पेशेवर Excel डैशबोर्ड को तीन स्पष्ट शीट लेयर्स में बांटा जाता है: 1) `Data` (कच्ची Excel Table), 2) `Calc` (सहायक PivotTables व `SUMIFS` गणनाएं), और 3) `Dashboard` (केवल KPI कार्ड, चार्ट, Slicers व Timeline)। ग्रिडलाइन छुपाना, एकसमान कलर पैलेट (2–3 रंग), और सही शीर्षक डैशबोर्ड को बोर्डरूम-रेडी बनाते हैं।',
         en: 'A maintainable Excel dashboard separates architecture into three sheets: 1) `Data` (raw normalized Excel Table), 2) `Calc` (hidden engine containing PivotTables and formula aggregations), and 3) `Dashboard` (clean presentation canvas with KPI cards, charts, Slicers, and Timelines). Hiding gridlines and using a restrained 2–3 color palette ensures instant clarity.',
+        simpleHi: 'कच्चे डेटा और फाइनल चार्ट्स को एक ही शीट पर कभी मत ठूंसीए! असली प्रोफेशनल हमेशा 3-लेयर आर्किटेक्चर रखते हैं: `Data` (साफ रॉ टेबल), `Calc` (छुपी हुई शीट जिसमें सारे PivotTables व `SUMIFS` चलें), और `Dashboard` (सिर्फ चमकदार KPI कार्ड्स, चार्ट्स व Slicers)। ग्रिडलाइंस छुपा दो, सिर्फ 2–3 रंग रखो, और आपका डैशबोर्ड सीधे बोर्डरूम प्रेजेंटेशन के लायक दिखेगा।',
+        simpleEn: 'Never cram raw data, messy formulas, and charts onto one crowded sheet. Real analysts split every dashboard into three layers: `Data` (clean raw Excel Table), `Calc` (behind-the-scenes PivotTables and formulas), and `Dashboard` (only polished KPI cards, charts, and Slicers). Hide gridlines, stick to 2–3 calm colors, and your workbook instantly looks executive-ready.',
       ),
       keyPoints: [
         BilingualText(hi: 'KPI कार्ड में मुख्य मान के साथ लक्ष्य से तुलना (MoM / YoY % बदलाव) दिखाएं।', en: 'Pair headline KPI values with variance indicators such as MoM or YoY % change.'),
@@ -242,6 +268,8 @@ const Chapter adcaCh02 = Chapter(
       content: BilingualText(
         hi: 'विश्लेषण से पहले गंदा डेटा साफ करना आवश्यक है। `TRIM()` अतिरिक्त स्पेस हटाता है, `CLEAN()` अदृश्य करैक्टर निकालता है, `PROPER()` सही केस देता है, और `Flash Fill` (`Ctrl + E`) पैटर्न पहचानकर नाम या कोड स्वतः अलग करता है। वित्तीय योजना के लिए `Goal Seek` (लक्षित आउटपुट हेतु आवश्यक इनपुट खोजना) और `Scenario Manager` बेहद उपयोगी हैं।',
         en: 'Clean input guarantees trustworthy analytics. `TRIM()` strips stray spaces, `CLEAN()` deletes non-printable characters, `PROPER()` standardizes capitalization, and Flash Fill (`Ctrl + E`) extracts patterns automatically. For forecasting, `Goal Seek` back-calculates the required input to achieve a target result, while Scenario Manager compares best/base/worst cases.',
+        simpleHi: 'डेटा एनालिसिस का 60% समय पहले डेटा की सफ़ाई में जाता है—क्योंकि गंदे डेटा से रिपोर्ट भी गलत ही निकलती है। `=PROPER(TRIM(CLEAN(A2)))` आपका रामबाण कॉम्बो है जो फालतू स्पेस, अजीब सिंबल और गलत कैपिटल लेटर्स एक साथ सुधार देता है। नाम अलग करने के लिए `Ctrl + E` (Flash Fill) जादू जैसा काम करता है। और बिज़नेस टारगेट निकालने के लिए `Goal Seek` बता देता है कि "इतना प्रॉफिट चाहिए तो कितनी सेल्स करनी होगी।"',
+        simpleEn: 'Ask any analyst: garbage in, garbage out. Before building charts, run the golden cleanup trio `=PROPER(TRIM(CLEAN(A2)))` to zap extra spaces, invisible junk characters, and messy casing. Press `Ctrl + E` (Flash Fill) to split names or codes in seconds without a formula. For planning, `Goal Seek` works backward to tell you the exact input needed to hit your target profit.',
       ),
       codeSnippet:
           '=PROPER(TRIM(CLEAN(A2)))\n=TEXTJOIN(", ", TRUE, B2:D2)',

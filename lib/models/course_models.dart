@@ -1,18 +1,47 @@
 import 'package:flutter/material.dart';
 
+enum LearningStyle { simple, textbook }
+
 class BilingualText {
   final String hi;
   final String en;
+  final String? simpleHi;
+  final String? simpleEn;
 
-  const BilingualText({required this.hi, required this.en});
+  const BilingualText({
+    required this.hi,
+    required this.en,
+    this.simpleHi,
+    this.simpleEn,
+  });
 
-  String resolve(bool hindi) => hindi ? hi : en;
+  String resolve(
+    bool hindi, {
+    LearningStyle style = LearningStyle.textbook,
+  }) {
+    if (style == LearningStyle.simple) {
+      if (hindi && simpleHi != null && simpleHi!.isNotEmpty) return simpleHi!;
+      if (!hindi && simpleEn != null && simpleEn!.isNotEmpty) return simpleEn!;
+    }
+    return hindi ? hi : en;
+  }
 
-  Map<String, dynamic> toJson() => {'hi': hi, 'en': en};
+  bool get hasSimpleStyle =>
+      (simpleHi != null && simpleHi!.isNotEmpty) &&
+      (simpleEn != null && simpleEn!.isNotEmpty);
+
+  Map<String, dynamic> toJson() => {
+        'hi': hi,
+        'en': en,
+        if (simpleHi != null) 'simpleHi': simpleHi,
+        if (simpleEn != null) 'simpleEn': simpleEn,
+      };
 
   factory BilingualText.fromJson(Map<String, dynamic> json) => BilingualText(
         hi: json['hi'] as String? ?? '',
         en: json['en'] as String? ?? '',
+        simpleHi: json['simpleHi'] as String?,
+        simpleEn: json['simpleEn'] as String?,
       );
 }
 
@@ -200,10 +229,13 @@ class ExamQuestion {
     return acceptedAnswers.any((a) => a.trim().toLowerCase() == normalized);
   }
 
-  String formattedCorrectAnswer(bool hindi) {
+  String formattedCorrectAnswer(
+    bool hindi, {
+    LearningStyle style = LearningStyle.textbook,
+  }) {
     if (isChoiceQuestion) {
       if (correctOptionIndex >= 0 && correctOptionIndex < options.length) {
-        return options[correctOptionIndex].resolve(hindi);
+        return options[correctOptionIndex].resolve(hindi, style: style);
       }
       return '';
     }

@@ -15,6 +15,8 @@ const Chapter basicCh10 = Chapter(
   introduction: BilingualText(
     hi: 'जिस प्रकार हम अपने घर और बैंक के लॉकर को ताले से सुरक्षित रखते हैं, उसी प्रकार कंप्यूटर, मोबाइल और ऑनलाइन खातों की सुरक्षा भी उतनी ही आवश्यक है। आज इंटरनेट के बढ़ते उपयोग के साथ वायरस, फ़िशिंग, नकली लिंक और OTP/UPI ठगी जैसी साइबर चुनौतियाँ भी बढ़ गई हैं। अच्छी बात यह है कि कुछ सरल आदतों — मज़बूत पासवर्ड, 2FA, अपडेटेड एंटीवायरस और सतर्कता — से 95% से अधिक खतरों से आसानी से बचा जा सकता है। इस अध्याय में आप सभी प्रमुख साइबर खतरों को पहचानना और खुद व अपने परिवार को डिजिटल रूप से सुरक्षित रखना सीखेंगे।',
     en: 'Just as we lock our homes and bank vaults, protecting our computers, smartphones, and online accounts is equally vital. Alongside the convenience of the Internet come threats such as viruses, phishing links, ransomware, and OTP or UPI scams. Fortunately, simple habits — strong unique passwords, two-factor authentication, regular updates, and healthy skepticism — prevent the vast majority of everyday attacks. This chapter teaches you how to recognize threats, safeguard your data, and respond promptly to cyber fraud.',
+    simpleHi: 'जैसे हम बाहर निकलते समय घर में ताला लगाते हैं और बैंक का पिन किसी को नहीं बताते, बिल्कुल वैसे ही आज अपने फ़ोन, कंप्यूटर और UPI को सुरक्षित रखना भी बेहद ज़रूरी है। ठग लोग अब कंप्यूटर तोड़ने से ज़्यादा इंसानों को जल्दीबाज़ी और डर में फँसाते हैं — कभी नकली लिंक भेजकर, कभी फ़ोन पर OTP माँगकर। अच्छी बात ये है कि थोड़ी सी समझदारी और कुछ आसान आदतों से आप खुद को और अपने परिवार को 95% से ज़्यादा ऑनलाइन ठगी से आराम से बचा सकते हैं।',
+    simpleEn: 'We lock our front doors without even thinking — locking down our phones, computers, and online accounts deserves the exact same habit. These days scammers rarely hack fancy code; instead they trick busy people with fake links, scary calls, and rushed OTP requests. The good news is that a handful of simple habits stop over 95% of everyday threats cold.',
   ),
   durationMinutes: 75,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'Malware शब्द "Malicious Software" से मिलकर बना है। यह कोई भी नुकसानदेह प्रोग्राम होता है जिसे बिना यूज़र की अनुमति के डेटा चुराने, फ़ाइलें खराब करने, पैसे ऐंठने या सिस्टम को धीमा करने के लिए बनाया जाता है। साइबर सुरक्षा के तीन मूल स्तंभ CIA Triad कहलाते हैं: Confidentiality (गोपनीयता), Integrity (डेटा की शुद्धता), और Availability (समय पर उपलब्धता)।',
         en: 'Malware is short for "Malicious Software" — any harmful program written to steal data, damage files, hijack devices, or spy on users without consent. Computer security rests on three classic pillars known as the CIA Triad: Confidentiality (keeping secrets private), Integrity (keeping data unaltered), and Availability (keeping systems accessible).',
+        simpleHi: 'Malware यानी बस "गंदा या नुकसान पहुँचाने वाला सॉफ़्टवेयर" — कोई भी ऐसा प्रोग्राम जो आपकी मर्ज़ी के बिना डेटा चुराए, फ़ाइलें बिगाड़े या सिस्टम धीमा करे। सुरक्षा के तीन सरल उसूल (CIA Triad) ऐसे समझिए: आपका निजी डेटा किसी और को न दिखे (Confidentiality), कोई उसमें छेड़छाड़ न कर पाए (Integrity), और जब आपको ज़रूरत हो तब आपका कंप्यूटर व डेटा सही सलामत मिले (Availability)।',
+        simpleEn: 'Malware is simply short for "malicious software" — any program built to steal, spy, break files, or annoy you without permission. Security experts sum up its goals with the CIA Triad: keeping secrets private (Confidentiality), making sure data is not secretly altered (Integrity), and keeping your files working whenever you need them (Availability).',
       ),
       keyPoints: [
         BilingualText(
@@ -54,6 +58,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'Computer Virus एक ऐसा मैलवेयर है जो किसी वैध फ़ाइल या प्रोग्राम से चिपक जाता है और तब तक नहीं फैलता जब तक यूज़र उस फ़ाइल को चलाता नहीं। इसके विपरीत Worm एक स्वतंत्र प्रोग्राम है जिसे फैलने के लिए किसी होस्ट फ़ाइल या मानव क्लिक की ज़रूरत नहीं होती; यह नेटवर्क के ज़रिए अपने आप एक कंप्यूटर से दूसरे कंप्यूटर में फैलता जाता है।',
         en: 'A Computer Virus attaches itself to a legitimate host file or document and spreads only when a user executes or opens that infected file. By contrast, a Worm is a standalone program that spreads automatically across networks without needing a host file or human click.',
+        simpleHi: 'Virus और Worm में एक छोटा पर मज़ेदार फ़र्क़ समझिए। Virus बिल्कुल आलसी होता है — वो किसी फ़ाइल या पेन ड्राइव से चिपककर बैठा रहता है और तब तक कुछ नहीं कर पाता जब तक आप उस फ़ाइल को खुद क्लिक करके न खोलें। पर Worm स्मार्ट होता है — उसे किसी इंसान के क्लिक की ज़रूरत नहीं, वो नेटवर्क के ज़रिए अपने आप एक कंप्यूटर से दूसरे कंप्यूटर में फैलता चला जाता है।',
+        simpleEn: 'Here is the easiest way to tell a Virus from a Worm: a Virus piggybacks on a host file and waits patiently until you double-click and run it. A Worm does not need you to click anything — it is a standalone troublemaker that crawls automatically from one computer to another across a network.',
       ),
       keyPoints: [
         BilingualText(
@@ -76,6 +82,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'आजकल साधारण वायरस से भी ज़्यादा खतरनाक अन्य प्रकार के मैलवेयर हैं। Trojan Horse उपयोगी या मुफ़्त ऐप/गेम का भेष बनाकर भीतर आता है। Ransomware कंप्यूटर की सभी फ़ाइलों को लॉक (encrypt) कर देता है और खोलने के लिए फिरौती (ransom) माँगता है। Spyware चुपके से आपकी टाइपिंग या पासवर्ड रिकॉर्ड करता है।',
         en: 'Modern attacks frequently rely on stealthier threats beyond classic viruses. A Trojan Horse disguises itself as a harmless game or free utility to sneak inside. Ransomware locks (encrypts) all your personal files and demands payment to unlock them. Spyware secretly records passwords or browsing habits, while Adware floods screens with intrusive pop-up ads.',
+        simpleHi: 'आजकल पुराने वायरस से ज़्यादा ये चार चीज़ें लोगों को परेशान करती हैं। Trojan Horse किसी बढ़िया फ्री ऐप या गेम के भेष में अंदर घुस जाता है। Ransomware आपकी सारी ज़रूरी फ़ोटो और फ़ाइलों पर डिजिटल ताला लगा देता है और खोलने के लिए पैसे (फिरौती) माँगता है। Spyware चुपके से आपके पासवर्ड देखता रहता है, और Adware स्क्रीन पर बार-बार फालतू पॉप-अप विज्ञापन ठूँसता है।',
+        simpleEn: 'Beyond classic viruses, watch out for these four troublemakers: a Trojan Horse sneaks in disguised as a free game or helpful app. Ransomware locks all your personal files and demands ransom money to unlock them. Spyware quietly records what you type, and Adware floods your screen with annoying pop-up ads.',
       ),
       keyPoints: [
         BilingualText(
@@ -106,6 +114,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'तकनीकी हमले से ज़्यादा आसान है इंसान को धोखा देना — इसे Social Engineering कहते हैं। Phishing में ठग बैंक, बिजली विभाग या सरकारी संस्था बनकर नकली ईमेल या लिंक भेजते हैं। जब यही धोखाधड़ी SMS से हो तो Smishing और फ़ोन कॉल से हो तो Vishing कहलाती है।',
         en: 'Manipulating people is often easier than hacking machines — this is called Social Engineering. Phishing sends fake emails or web links posing as banks or agencies to trick you into revealing passwords. SMS-based scams are called Smishing, and voice-call scams are called Vishing.',
+        simpleHi: 'एक पक्की बात गाँठ बाँध लीजिए: असली बैंक, बिजली विभाग या पुलिस कभी आपसे फ़ोन पर OTP या UPI PIN नहीं माँगती — और न ही ये कहती है कि "अकाउंट आज बंद हो जाएगा, तुरंत इस लिंक पर क्लिक करो!"। नकली लिंक वाला ईमेल Phishing है, वही धोखा SMS से आए तो Smishing, और फ़ोन कॉल से डराकर किया जाए तो Vishing। और हाँ, पैसे लेने के लिए कभी UPI PIN नहीं डालना पड़ता — PIN डालने का मतलब हमेशा पैसे कटना होता है!',
+        simpleEn: 'Remember this golden rule: no real bank, electricity office, or government agency will ever ask for your OTP or UPI PIN, or threaten to shut your account in 10 minutes unless you click a link. Fake emails are Phishing, fake texts are Smishing, and scary scam calls are Vishing. Also never forget: you NEVER enter your UPI PIN to receive money — typing your PIN only sends money out.',
       ),
       keyPoints: [
         BilingualText(
@@ -132,6 +142,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: '"123456", "password", अपना नाम या जन्मतिथि जैसे कमज़ोर पासवर्ड हैकर कुछ ही सेकंड में तोड़ सकते हैं। एक मज़बूत पासवर्ड कम से कम 12 अक्षरों का हो और उसमें बड़े अक्षर, छोटे अक्षर, अंक और विशेष चिह्न शामिल हों। हर महत्वपूर्ण खाते (खासकर ईमेल और बैंक) के लिए अलग पासवर्ड रखना चाहिए।',
         en: 'Weak passwords like "123456", "password", your name, or birth year can be cracked within seconds. A strong password is at least 12 characters long mixing uppercase letters, lowercase letters, numbers, and symbols. Always use unique passwords for critical accounts like email and banking.',
+        simpleHi: '"123456", "password", अपना नाम या जन्मतिथि रखना मानो घर के बाहर दरवाज़े पर चाबी लटकाकर जाना है! अच्छा पासवर्ड कम से कम 12 अक्षरों का हो जिसमें बड़े-छोटे अक्षर, नंबर और चिह्न (@, #, !) मिले हों। आसान तरीका है कोई निजी वाक्य सोचिए, जैसे Chai@Subah7Baje! — याद रखना आसान, तोड़ना मुश्किल। और हाँ, Gmail और बैंक के पासवर्ड बिल्कुल अलग रखिए।',
+        simpleEn: 'Using "123456", "password", your name, or your birth year is basically leaving your house key taped to the front door. Aim for at least 12 characters mixing uppercase, lowercase, numbers, and symbols — a memorable mini-phrase works wonders! And always give your main email and banking apps their own unique passwords.',
       ),
       keyPoints: [
         BilingualText(
@@ -158,6 +170,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'यदि किसी तरह आपका पासवर्ड चोरी भी हो जाए, तो 2FA (Two-Factor Authentication) आपके खाते पर दूसरा ताला लगा देता है। लॉगिन करने के लिए पासवर्ड (कुछ जो आप जानते हैं) के साथ-साथ दूसरा प्रमाण — जैसे फ़ोन पर OTP, Authenticator ऐप कोड या फ़िंगरप्रिंट — भी चाहिए होता है।',
         en: 'Even if a hacker steals your password, 2FA (Two-Factor Authentication) adds a second lock on your account. Signing in requires both your password (something you know) and a second proof such as a one-time code, Authenticator app prompt, or biometric fingerprint.',
+        simpleHi: 'मान लीजिए किसी वजह से आपका पासवर्ड किसी को पता चल भी गया — तब आपको बचाने वाला दूसरा ताला है 2FA (Two-Factor Authentication)। इसे ऑन करने के बाद लॉगिन करने के लिए पासवर्ड के साथ-साथ आपके फ़ोन पर आया OTP, Authenticator कोड या फ़िंगरप्रिंट भी देना होगा। अपने Google, WhatsApp और बैंक अकाउंट में इसे आज ही ऑन कर लीजिए!',
+        simpleEn: 'Even if a scammer somehow guesses or steals your password, 2FA (Two-Factor Authentication) slams a second lock right in their face. Logging in then needs both your password and something only you hold — like a phone code, Authenticator app prompt, or fingerprint. Turn it on today for Gmail, WhatsApp, and banking.',
       ),
       keyPoints: [
         BilingualText(
@@ -180,6 +194,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'Antivirus वह सुरक्षा सॉफ़्टवेयर है जो आपके कंप्यूटर की फ़ाइलों और डाउनलोड्स की लगातार जाँच करके मैलवेयर को पकड़ता और हटाता है। Windows 10 और 11 में पहले से बिल्ट-इन Microsoft Defender Antivirus उपलब्ध है जो अधिकांश घर व विद्यार्थी उपयोगकर्ताओं के लिए बहुत अच्छा है। Firewall एक डिजिटल सुरक्षा गार्ड है जो नेटवर्क से आने-जाने वाले अनधिकृत ट्रैफ़िक को रोकता है।',
         en: 'Antivirus software scans files, USB drives, and downloads continuously to detect, quarantine, and remove malware. Windows 10 and 11 include Microsoft Defender Antivirus built in, providing reliable real-time protection. A Firewall acts like a digital security gatekeeper, blocking unauthorized network traffic from entering or leaving your device.',
+        simpleHi: 'अच्छी खबर ये है कि Windows 10 और 11 में पहले से बढ़िया Microsoft Defender Antivirus फ्री मिलता है — रोज़मर्रा के इस्तेमाल के लिए अलग से महँगा एंटीवायरस खरीदना ज़रूरी नहीं। बस इसे हमेशा चालू और अपडेट रखिए, और किसी भी अजनबी पेन ड्राइव को खोलने से पहले स्कैन ज़रूर कीजिए। साथ ही Firewall एक डिजिटल चौकीदार की तरह बाहर के अनजाने ट्रैफ़िक को अंदर आने से रोकता है।',
+        simpleEn: 'Good news: Windows 10 and 11 already include Microsoft Defender Antivirus for free, and it is genuinely strong enough for everyday home and student use. Keep it turned on and updated, and scan unfamiliar USB drives before opening files. Alongside it, the Firewall stands guard like a watchman, blocking unauthorized network traffic.',
       ),
       keyPoints: [
         BilingualText(
@@ -206,6 +222,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'सॉफ़्टवेयर कंपनियाँ समय-समय पर सुरक्षा खामियों (vulnerabilities) को बंद करने के लिए Security Patches और Updates जारी करती हैं। Windows, ब्राउज़र और मोबाइल ऐप्स को अपडेट न रखना मानो घर के टूटे ताले को ठीक न कराने जैसा है। साथ ही इंटरनेट से क्रैक या पायरेटेड सॉफ़्टवेयर डाउनलोड करने में अक्सर Trojan या Ransomware छिपा होता है।',
         en: 'Software vendors release regular Security Patches and Updates to seal newly discovered weaknesses. Ignoring OS, browser, or app updates leaves doors open for attackers. Likewise, downloading pirated or cracked software is one of the fastest ways to infect a PC with Trojans or ransomware.',
+        simpleHi: 'कंप्यूटर या फ़ोन में जब Update का नोटिफ़िकेशन आए तो हर बार "Later" मत दबाइए — ये अपडेट सिर्फ़ नए फ़ीचर नहीं लाते, बल्कि उन दरवाज़ों की मरम्मत करते हैं जिनका फायदा हैकर उठा सकते हैं। और एक बड़ी सावधानी: पैसे बचाने के चक्कर में "Free Crack" या पायरेटेड सॉफ़्टवेयर डाउनलोड मत कीजिए; अक्सर उन्हीं के अंदर Trojan या Ransomware छुपा रहता है।',
+        simpleEn: 'Stop clicking "Remind me later" forever on software updates! Updates patch real security holes that attackers actively hunt for. And skip pirated or "cracked" software to save a few rupees — hidden Trojans and ransomware love hitching a ride inside free cracks.',
       ),
       keyPoints: [
         BilingualText(
@@ -228,6 +246,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'हार्ड डिस्क खराब हो जाए, लैपटॉप चोरी हो जाए या Ransomware हमला हो जाए — यदि आपके पास बैकअप है तो आपकी कीमती फ़ोटो, पढ़ाई के नोट्स और कार्यालय के रिकॉर्ड पूरी तरह सुरक्षित रहेंगे। विशेषज्ञ 3-2-1 Backup Rule की सलाह देते हैं।',
         en: 'Whether a hard drive fails suddenly, a laptop gets stolen, or ransomware hits, having a recent backup saves your precious photos, projects, and office records. Cybersecurity experts recommend the simple 3-2-1 Backup Rule.',
+        simpleHi: 'अगर कल आपका फ़ोन या लैपटॉप खराब हो जाए, चोरी हो जाए या Ransomware लग जाए — तो आपकी यादगार फ़ोटो और ज़रूरी दस्तावेज़ बचेंगे या नहीं, ये इस बात पर निर्भर करता है कि आपने Backup लिया है या नहीं। बस सरल 3-2-1 नियम याद रखिए: काम की फ़ाइल की 3 कॉपियाँ, 2 अलग जगहों पर (जैसे लैपटॉप और पेन ड्राइव/हार्ड डिस्क), और 1 कॉपी दूर/क्लाउड पर (जैसे Google Drive)।',
+        simpleEn: 'Hard drives die, phones get lost, and ransomware strikes without warning — a backup is your safety net. Keep the simple 3-2-1 Rule in mind: 3 copies of important files, on 2 different types of storage (like your PC plus an external drive), with 1 copy safely off-site or in the cloud (like Google Drive).',
       ),
       keyPoints: [
         BilingualText(
@@ -254,6 +274,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'रेलवे स्टेशन, कैफ़े या मॉल के मुफ़्त खुले Wi-Fi नेटवर्क असुरक्षित हो सकते हैं क्योंकि उसी नेटवर्क पर बैठा हमलावर असुरक्षित डेटा देखने की कोशिश कर सकता है। इसलिए सार्वजनिक Wi-Fi पर नेट बैंकिंग या UPI पेमेंट से बचें और ज़रूरी काम के लिए अपना मोबाइल डेटा (4G/5G) उपयोग करें।',
         en: 'Open public Wi-Fi hotspots at cafes, stations, or malls often lack encryption, exposing traffic to snooping or fake hotspot traps. Avoid banking, shopping, or entering sensitive passwords over open Wi-Fi — switch to your mobile data instead.',
+        simpleHi: 'रेलवे स्टेशन, कैफ़े या मॉल के फ्री Wi-Fi पर रील देखना ठीक है, पर वहाँ नेट बैंकिंग, शॉपिंग या UPI पेमेंट बिल्कुल मत कीजिए — खुले नेटवर्क पर कोई दूसरा व्यक्ति आपका डेटा ताक-झाँक सकता है। ऐसे काम के लिए हमेशा अपना खुद का मोबाइल डेटा (4G/5G) यूज़ कीजिए। इसी तरह किसी अनजान पब्लिक USB चार्जिंग पोर्ट से सीधे फ़ोन लगाने के बजाय अपना चार्जर और प्लग इस्तेमाल करना बेहतर है।',
+        simpleEn: 'Free Wi-Fi at a station, cafe, or mall is fine for casual reading, but avoid banking, shopping, or UPI payments over open hotspots where snoops could lurk. Switch to your own mobile data (4G/5G) whenever money or passwords are involved. And when charging in public, plug in your own power adapter rather than trusting random bare USB ports.',
       ),
       keyPoints: [
         BilingualText(
@@ -276,6 +298,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'आप इंटरनेट पर जो कुछ भी साझा करते हैं वह एक स्थायी निशान छोड़ता है जिसे Digital Footprint कहते हैं। आधार संख्या, पैन कार्ड, घर का पूरा पता, टिकट का बारकोड या बैंक जानकारी सोशल मीडिया पर कभी पोस्ट न करें। ऑफिस या लैब में अपनी सीट से उठने से पहले Windows + L दबाकर स्क्रीन लॉक करने की आदत डालें।',
         en: 'Everything you post, share, or comment online leaves a lasting trail known as your Digital Footprint. Never publish Aadhaar numbers, PAN cards, home addresses, or boarding pass barcodes on social media. Physically lock your computer with Windows + L whenever stepping away from your desk.',
+        simpleHi: 'जो कुछ भी आप सोशल मीडिया पर डालते हैं वो लंबे समय तक इंटरनेट पर रह जाता है — इसे Digital Footprint कहते हैं। कभी भी आधार कार्ड, पैन कार्ड, घर का पूरा पता, एटीएम कार्ड या टिकट का बारकोड फ़ोटो खींचकर ऑनलाइन पोस्ट मत कीजिए। और हाँ, कॉलेज लैब या ऑफिस में पानी पीने भी उठें तो सिर्फ़ एक सेकंड में Windows + L दबाकर स्क्रीन लॉक करने की आदत डाल लीजिए।',
+        simpleEn: 'Everything you post or share online sticks around as your Digital Footprint. Never upload photos of your Aadhaar card, PAN, home address, bank card, or flight/train ticket barcode on social media. And whenever you step away from a lab or office PC — even for a minute — tap Windows + L to lock it instantly.',
       ),
       keyPoints: [
         BilingualText(
@@ -298,6 +322,8 @@ const Chapter basicCh10 = Chapter(
       content: BilingualText(
         hi: 'यदि सावधानी के बावजूद ऑनलाइन वित्तीय ठगी हो जाए, तो घबराएँ नहीं और बिना समय गँवाए तुरंत कार्रवाई करें। पहले कुछ घंटों को "Golden Hours" माना जाता है जिनमें ठगे गए पैसे को फ्रीज़ करने की संभावना सबसे अधिक होती है। भारत सरकार ने इसके लिए राष्ट्रीय साइबर अपराध हेल्पलाइन 1930 और ऑनलाइन पोर्टल शुरू किया है।',
         en: 'If online financial fraud occurs despite precautions, stay calm and act immediately. The first few hours are critical ("Golden Hours") for freezing stolen funds before scammers withdraw them. India provides the dedicated national cybercrime helpline 1930 and an online reporting portal.',
+        simpleHi: 'अगर इतनी सावधानी के बाद भी किसी के साथ ऑनलाइन ठगी हो जाए, तो घबराइए मत और किसी शर्म के चक्कर में चुप मत बैठिए। शुरुआती कुछ घंटे (Golden Hours) सबसे कीमती होते हैं — तुरंत भारत सरकार के राष्ट्रीय साइबर हेल्पलाइन नंबर 1930 पर कॉल कीजिए और cybercrime.gov.in पर शिकायत दर्ज करिए। जितनी जल्दी बताएंगे, ठगे गए पैसे को बैंक में फ्रीज़ कराने का मौका उतना ज़्यादा रहेगा!',
+        simpleEn: 'If a scam happens despite being careful, do not panic or stay silent out of embarrassment. The first few hours are the "Golden Hours" when banks can still freeze stolen funds. Immediately call India\'s national cybercrime helpline 1930 and file a complaint at cybercrime.gov.in — fast action makes a huge difference.',
       ),
       steps: [
         BilingualText(

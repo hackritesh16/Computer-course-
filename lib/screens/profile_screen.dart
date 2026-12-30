@@ -128,6 +128,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
+        const SizedBox(height: 20),
+        Text(
+          c.tr('पढ़ाने का तरीका (Learning Style)', 'Learning Style'),
+          style: AppText.titleLarge,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          c.tr(
+            'अपनी पसंद के अनुसार सभी कोर्स (Basic, DCA, ADCA) पढ़ने की भाषा चुनें — कभी भी बदल सकते हैं।',
+            'Choose how lessons are explained across Basic, DCA, and ADCA. Switch anytime — works offline.',
+          ),
+          style: AppText.bodyMuted,
+        ),
+        const SizedBox(height: 10),
+        _learningStyleOption(
+          controller: c,
+          style: LearningStyle.simple,
+          icon: Icons.record_voice_over_rounded,
+          title: c.tr('आसान बोलचाल की भाषा', 'Simple Natural Language'),
+          badge: c.tr('डिफ़ॉल्ट', 'Default'),
+          description: c.tr(
+            'जैसे टीचर आमने-सामने समझाएँ — आसान हिंदी/English, जरूरी उदाहरण और कम जटिलता।',
+            'Teacher-style everyday explanations with clear English tech terms and concise examples.',
+          ),
+        ),
+        const SizedBox(height: 10),
+        _learningStyleOption(
+          controller: c,
+          style: LearningStyle.textbook,
+          icon: Icons.menu_book_rounded,
+          title: c.tr('किताबी भाषा', 'Textbook Language'),
+          badge: c.tr('परीक्षा मोड', 'Exam Ready'),
+          description: c.tr(
+            'औपचारिक परिभाषाएँ, विस्तृत शैक्षणिक व्याख्या और परीक्षा के लिए सटीक उत्तर।',
+            'Formal academic wording, structured definitions, and detailed exam-ready explanations.',
+          ),
+        ),
         const SizedBox(height: 22),
         Text(
           c.tr('सीखने की प्रगति', 'Progress Overview'),
@@ -367,6 +404,98 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _learningStyleOption({
+    required AppController controller,
+    required LearningStyle style,
+    required IconData icon,
+    required String title,
+    required String badge,
+    required String description,
+  }) {
+    final active = controller.learningStyle == style;
+    return LiquidGlassCard(
+      radius: 20,
+      blur: 16,
+      goldHighlight: active,
+      borderColor: active
+          ? AppColors.goldLight.withOpacity(.62)
+          : Colors.white.withOpacity(.14),
+      padding: const EdgeInsets.all(15),
+      onTap: () => controller.setLearningStyle(style),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(13),
+              color: active
+                  ? AppColors.gold.withOpacity(.28)
+                  : Colors.white.withOpacity(.08),
+              border: Border.all(
+                color: active
+                    ? AppColors.goldLight.withOpacity(.55)
+                    : Colors.white.withOpacity(.14),
+              ),
+            ),
+            child: Icon(
+              icon,
+              color: active ? AppColors.goldShimmer : AppColors.muted,
+              size: 21,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 7,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: active
+                            ? AppColors.goldShimmer
+                            : AppColors.textPrimary,
+                      ),
+                    ),
+                    LiquidPillBadge(
+                      label: badge,
+                      color: active ? AppColors.goldShimmer : AppColors.muted,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  description,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                    height: 1.42,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            active
+                ? Icons.check_circle_rounded
+                : Icons.radio_button_unchecked_rounded,
+            color: active ? AppColors.goldShimmer : AppColors.muted,
+            size: 22,
+          ),
+        ],
+      ),
     );
   }
 

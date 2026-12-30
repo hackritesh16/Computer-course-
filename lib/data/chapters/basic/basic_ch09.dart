@@ -15,6 +15,8 @@ const Chapter basicCh09 = Chapter(
   introduction: BilingualText(
     hi: 'इंटरनेट आज आधुनिक जीवन, शिक्षा, व्यापार, बैंकिंग और संचार की रीढ़ बन चुका है। यह दुनिया भर के करोड़ों कंप्यूटरों, मोबाइल फ़ोन और सर्वरों को आपस में जोड़ने वाला विशाल नेटवर्क है, जिससे हम सेकंडों में जानकारी खोज सकते हैं और संदेश भेज सकते हैं। ईमेल (Electronic Mail) औपचारिक संवाद, आवेदन, नौकरी और दस्तावेज़ आदान-प्रदान का सबसे विश्वसनीय माध्यम है। इस अध्याय में आप सरल हिंदी और अंग्रेज़ी में इंटरनेट, वेबसाइट, ब्राउज़र, सुरक्षित HTTPS कनेक्शन, ईमेल के सभी भाग और डिजिटल सेवाओं का सही उपयोग सीखेंगे।',
     en: 'The Internet forms the backbone of modern education, business, banking, and communication. It is a vast global network connecting billions of computers, smartphones, and servers so information can travel anywhere within seconds. Email (Electronic Mail) remains the most reliable formal medium for sending applications, official notices, and file attachments. In this chapter, you will clearly understand how the Internet works, how browsers and search engines differ, URL structure, HTTPS safety, email fields, protocols, and everyday digital services.',
+    simpleHi: 'आज सुबह उठने से लेकर रात सोने तक हम किसी न किसी रूप में इंटरनेट इस्तेमाल करते हैं — कभी Google पर पढ़ाई खोजनी हो, कभी फ़ॉर्म भरना हो, कभी Gmail से रिज़्यूमे भेजना हो या UPI से पेमेंट करना हो। इंटरनेट सच में आज की ज़रूरत बन चुका है। इस अध्याय में हम बिल्कुल आसान भाषा में समझेंगे कि इंटरनेट और WWW में क्या फ़र्क़ है, Chrome जैसे ब्राउज़र सुरक्षित तरीके से कैसे चलाएँ, प्रोफ़ेशनल ईमेल कैसे लिखें और ऑनलाइन धोखे से बचते हुए डिजिटल सेवाओं का फायदा कैसे उठाएँ।',
+    simpleEn: 'From searching study topics and filling out online forms to emailing a resume or paying via UPI, the Internet quietly powers everyday life. In this chapter, we will demystify how the Internet and WWW differ, how to browse safely in Chrome, how to send clean professional emails, and how to use everyday digital services smartly without falling into traps.',
   ),
   durationMinutes: 80,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'इंटरनेट (International Network) दुनिया भर के कंप्यूटर नेटवर्क का एक विशाल भौतिक और डिजिटल जाल है जो केबल, ऑप्टिकल फाइबर, सैटेलाइट और वायरलेस तरंगों से जुड़ा होता है। WWW (World Wide Web), जिसका आविष्कार Tim Berners-Lee ने 1989 में किया था, इंटरनेट के ऊपर चलने वाली वेबसाइटों और वेबपेजों की एक सेवा है। इंटरनेट सड़क की तरह है और WWW उस सड़क पर चलने वाली सेवाओं में से एक प्रमुख सेवा है।',
         en: 'The Internet (International Network) is a massive global network of interconnected computers linked via optical fibers, cables, satellites, and wireless signals. The World Wide Web (WWW), invented by Tim Berners-Lee in 1989, is a collection of interconnected web pages running on top of the Internet. Think of the Internet as the highway system, and WWW as one of the major services traveling along it.',
+        simpleHi: 'लोग अक्सर इंटरनेट और WWW को एक ही समझ लेते हैं, पर एक मज़ेदार तुलना देखिए: इंटरनेट एक बड़ी हाईवे सड़क है जो पूरी दुनिया के कंप्यूटरों और मोबाइल को केबल व सिग्नल से जोड़ती है। और WWW (World Wide Web) उस सड़क पर चलने वाली एक मशहूर सेवा है — यानी वेबसाइटें और वेबपेज, जिन्हें Tim Berners-Lee ने 1989 में बनाया था। ईमेल और वीडियो कॉल भी इसी सड़क पर चलते हैं।',
+        simpleEn: 'Many people treat the Internet and WWW as synonyms, so picture a simple analogy: the Internet is the massive global highway linking phones, laptops, and servers via cables and wireless signals. The World Wide Web (WWW), invented by Tim Berners-Lee in 1989, is one major service traveling along that highway — the websites you open in a browser.',
       ),
       keyPoints: [
         BilingualText(
@@ -54,6 +58,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'घर या ऑफिस में इंटरनेट चलाने के लिए हमें एक ISP (Internet Service Provider) की सेवा लेनी होती है — जैसे Jio, Airtel, BSNL या ACT। डेटा गति को Bandwidth कहा जाता है और इसे Mbps (Megabits per second) या Gbps में मापा जाता है।',
         en: 'To connect a home or office to the Internet, you subscribe to an ISP (Internet Service Provider) such as Jio, Airtel, BSNL, or ACT. Data transfer capacity is called Bandwidth, usually measured in Mbps (Megabits per second) or Gbps.',
+        simpleHi: 'इंटरनेट चलाने के लिए हमें किसी कंपनी का कनेक्शन लेना पड़ता है, जैसे Jio, Airtel, BSNL या ACT — इन्हें ISP (Internet Service Provider) कहते हैं। और आप अक्सर सुनते होंगे "मेरा नेट 100 Mbps का है" — ये वही Bandwidth है, यानी एक सेकंड में आपका कनेक्शन कितना डेटा ला-ले जा सकता है।',
+        simpleEn: 'To get online at home or work, you subscribe to an ISP (Internet Service Provider) like Jio, Airtel, BSNL, or ACT. When plans advertise "100 Mbps", that number is Bandwidth — basically how wide the water pipe is, telling you how fast data flows per second.',
       ),
       keyPoints: [
         BilingualText(
@@ -84,6 +90,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'नए विद्यार्थी अक्सर Google Chrome (ब्राउज़र) और Google (सर्च इंजन) को एक ही समझ लेते हैं। Web Browser वह सॉफ़्टवेयर एप्लिकेशन है जो कंप्यूटर पर इंस्टॉल होता है और वेबसाइटों को खोलता है (जैसे Chrome, Edge, Firefox, Safari)। Search Engine एक वेबसाइट है जो ब्राउज़र के भीतर खुलकर आपकी खोज के अनुसार सही लिंक ढूँढकर दिखाती है (जैसे Google, Bing, DuckDuckGo)।',
         en: 'Beginners often confuse Google Chrome (a browser) with Google (a search engine). A Web Browser is an installed application that fetches and displays websites (e.g., Chrome, Edge, Firefox, Safari). A Search Engine is a website you open inside a browser to discover relevant web pages based on keywords (e.g., Google, Bing, DuckDuckGo).',
+        simpleHi: 'ये कन्फ़्यूज़न तो लगभग हर नए स्टूडेंट को होता है! सीधी बात समझिए: Google Chrome एक Web Browser है — ये आपके फ़ोन या कंप्यूटर का ऐप है जो वेबसाइट खोलता है (जैसे Chrome, Edge, Firefox)। और Google एक Search Engine है — ये ब्राउज़र के अंदर खुलने वाली एक वेबसाइट है जो आपकी बात सुनकर सही लिंक ढूँढती है (जैसे Google, Bing, DuckDuckGo)।',
+        simpleEn: 'Almost every beginner mixes these two up! Think of a Web Browser (like Chrome, Edge, Firefox, or Safari) as the car installed on your computer that takes you to websites. A Search Engine (like Google, Bing, or DuckDuckGo) is a helpful guide website you visit inside that browser to search for information.',
       ),
       keyPoints: [
         BilingualText(
@@ -110,6 +118,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'URL (Uniform Resource Locator) किसी भी वेबसाइट या वेबपेज का इंटरनेट पर अद्वितीय पता (web address) होता है। जैसे घर के पते से डाकिया सही घर पहुँचता है, वैसे ही URL से ब्राउज़र सही सर्वर और पेज खोलता है। Domain Name के अंत में लगा हिस्सा Top-Level Domain (TLD) कहलाता है जो संस्था के प्रकार का संकेत देता है।',
         en: 'A URL (Uniform Resource Locator) is the unique web address of a specific page or resource on the Internet. Just like a postal address guides a courier to your home, a URL guides your browser to the exact server and file. The ending suffix is called the Top-Level Domain (TLD).',
+        simpleHi: 'URL का मतलब है किसी वेबसाइट का इंटरनेट वाला पूरा पता — ठीक वैसे ही जैसे आपके घर का डाक पता होता है ताकि कूरियर वाला सही दरवाज़े पर पहुँचे। आखिरी में लगा छोटा टुकड़ा (जैसे .com, .org, .gov.in या .edu) इसे TLD कहते हैं — इससे तुरंत अंदाज़ा लग जाता है कि वेबसाइट किसी कंपनी की है, स्कूल की है, या असली सरकारी विभाग की।',
+        simpleEn: 'A URL is simply a website\'s exact street address on the Internet — guiding your browser straight to the right page just like a postal address guides a courier to your door. Keep an eye on the ending (the TLD, like .com, .org, .edu, or .gov.in): it quickly hints whether a site is commercial, educational, or an official government portal.',
       ),
       keyPoints: [
         BilingualText(
@@ -140,6 +150,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'HTTP (HyperText Transfer Protocol) डेटा को साधारण पढ़ने योग्य रूप में भेजता है, जिसे रास्ते में कोई हमलावर देख सकता है। इसके विपरीत HTTPS (HTTP Secure) डेटा को SSL/TLS तकनीक से एन्क्रिप्ट (तालाबंद) करके भेजता है। बैंकिंग, शॉपिंग या किसी भी वेबसाइट पर पासवर्ड डालने से पहले हमेशा https:// अवश्य जाँचें।',
         en: 'HTTP (HyperText Transfer Protocol) transmits data in readable plain text, leaving it vulnerable to eavesdropping. In contrast, HTTPS (HTTP Secure) encrypts data using SSL/TLS before sending it across the network. Always verify https:// before entering passwords, card numbers, or personal details.',
+        simpleHi: 'बैंक की साइट, ऑनलाइन शॉपिंग या कहीं भी पासवर्ड डालने से पहले ऊपर एड्रेस बार में एक सेकंड रुककर देखिए। अगर शुरुआत http:// से है, तो डेटा खुले में जा रहा है — कोई बीच में झाँक सकता है! वहीं https:// (और ताले का आइकन) का मतलब है कि आपकी जानकारी तालाबंद (encrypted) होकर सुरक्षित जा रही है। इसलिए पैसे या पासवर्ड का काम हमेशा https:// पर ही करें।',
+        simpleEn: 'Before typing a password, card number, or OTP on any site, glance at the address bar for one second. Plain http:// sends your data out in the open where snoops could read it. Always look for https:// (the "S" stands for Secure), which locks up your information using encryption while it travels.',
       ),
       keyPoints: [
         BilingualText(
@@ -166,6 +178,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'आधुनिक वेब ब्राउज़र आपकी खोज को तेज़ और व्यवस्थित बनाने के लिए कई उपयोगी सुविधाएँ देते हैं। एक ही विंडो में कई वेबसाइटें खोलने के लिए Tabs (Ctrl + T) और पसंदीदा साइट को दोबारा तुरंत खोलने के लिए Bookmarks (Ctrl + D) का उपयोग होता है।',
         en: 'Modern browsers provide practical tools to keep browsing fast and organized. Tabs (Ctrl + T) hold multiple open websites inside one window, while Bookmarks (Ctrl + D) save favorite sites for instant one-click access later.',
+        simpleHi: 'Chrome या किसी भी ब्राउज़र में काम तेज़ बनाने के तीन आसान दोस्त हैं। Ctrl + T से नया Tab खोलिए ताकि एक ही विंडो में कई साइटें खुली रहें। कोई काम की वेबसाइट रोज़ चाहिए तो Ctrl + D दबाकर Bookmark बना लीजिए। और हाँ, Incognito Mode आपकी ब्राउज़िंग हिस्ट्री इस कंप्यूटर पर सेव नहीं करता — लेकिन ये याद रखिए कि ये आपको साइबर ठगी या इंटरनेट प्रोवाइडर से पूरी तरह छुपाता नहीं है!',
+        simpleEn: 'Three simple browser habits make daily life smoother: hit Ctrl + T to open extra Tabs in one window, press Ctrl + D to Bookmark favorite sites for one-click access later, and use Incognito Mode when borrowing someone else\'s PC so your history is not saved locally. Just remember: Incognito does NOT make you invisible online or protect you from scams.',
       ),
       keyPoints: [
         BilingualText(
@@ -192,6 +206,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'Email (Electronic Mail) इंटरनेट के माध्यम से डिजिटल पत्र, सूचनाएँ और फ़ाइलें भेजने व प्राप्त करने की प्रणाली है। साधारण डाक की तुलना में यह सेकंडों में दुनिया भर में पहुँचता है और बिल्कुल मुफ़्त होता है। हर ईमेल पते में बिल्कुल एक "@" (at the rate) चिह्न होता है और कभी कोई खाली स्पेस नहीं होता।',
         en: 'Email (Electronic Mail) is a system for exchanging digital messages and files over the Internet. Unlike physical postal mail, it arrives globally within seconds at zero per-message cost. Every valid email address contains exactly one "@" symbol and zero blank spaces.',
+        simpleHi: 'Email यानी इंटरनेट वाली डिजिटल चिट्ठी — न टिकट खरीदना पड़ता है, न डाकिए का इंतज़ार, सेकंडों में दुनिया के किसी कोने में बिल्कुल फ्री पहुँच जाती है। बस एक नियम हमेशा याद रखिए: दुनिया के हर सही ईमेल पते में ठीक एक "@" निशान होता है और कहीं भी खाली स्पेस नहीं होता — जैसे student.name@gmail.com।',
+        simpleEn: 'Email is basically a digital letter that zips anywhere in the world in seconds for free. One foolproof check for exams and forms: every valid email address has exactly one "@" symbol and zero blank spaces — for example, rahul.sharma@gmail.com.',
       ),
       keyPoints: [
         BilingualText(
@@ -222,6 +238,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'अव्यवस्थित मेल से बचने के लिए Gmail और Outlook जैसे सेवा प्रदाता संदेशों को स्वतः अलग-अलग फ़ोल्डरों में रखते हैं। किसी आवश्यक सरकारी या परीक्षा मेल को न खोने के लिए कभी-कभी Spam फ़ोल्डर भी जाँच लेना चाहिए।',
         en: 'To keep messages tidy, services like Gmail and Outlook automatically sort mail into dedicated folders. Occasionally checking the Spam folder ensures you never miss legitimate exam alerts or official notifications.',
+        simpleHi: 'आपका Gmail या Outlook अकाउंट खुद-ब-खुद चिट्ठियों को अलग-अलग डिब्बों में बाँट देता है — नई चिट्ठियाँ Inbox में, भेजी हुई Sent में, अधूरी Drafts में, और संदिग्ध प्रचार Spam में। एक समझदारी वाली आदत डालिए: जब भी किसी सरकारी फ़ॉर्म, एडमिट कार्ड या इंटरव्यू मेल का इंतज़ार हो, तो एक बार Spam फ़ोल्डर भी ज़रूर झांक लिया कीजिए — कभी-कभी असली मेल गलती से वहाँ पहुँच जाता है।',
+        simpleEn: 'Think of your email folders like labeled trays on a desk: Inbox for incoming mail, Sent for outgoing, Drafts for unfinished notes, and Spam for junk. One smart habit: whenever you are waiting on an admit card, OTP, or interview mail, check Spam occasionally — genuine messages sometimes land there by mistake.',
       ),
       keyPoints: [
         BilingualText(
@@ -256,6 +274,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'एक पेशेवर ईमेल लिखते समय सभी प्राप्तकर्ता फ़ील्ड्स का सही मतलब समझना बहुत ज़रूरी है। To मुख्य प्राप्तकर्ता के लिए, Cc सूचनात्मक प्रति के लिए और Bcc गोपनीय प्रति के लिए उपयोग होता है। Gmail में एक ईमेल में अधिकतम 25 MB तक फ़ाइल अटैच की जा सकती है; बड़ी फ़ाइलें Google Drive लिंक से भेजी जाती हैं।',
         en: 'Using recipient fields correctly is a hallmark of professional email communication. To addresses the primary recipient, Cc shares a visible copy for awareness, and Bcc sends a hidden copy to protect privacy. Gmail permits direct file attachments up to 25 MB; larger files automatically share via a Google Drive link.',
+        simpleHi: 'ऑफिस या कॉलेज में ईमेल भेजते वक्त To, Cc और Bcc का सही मतलब पता होना बहुत काम आता है। To में उसे रखें जिससे सीधे काम है। Cc (Carbon Copy) में वो लोग जिन्हें बस जानकारी देनी है (सबको एक-दूसरे का ईमेल दिखता है)। और Bcc (Blind Carbon Copy) में ईमेल छुपकर जाता है — कोई देख नहीं पाता कि और किसे कॉपी मिली। और हाँ, Gmail में एक साथ 25 MB तक की फ़ाइल अटैच होती है; उससे बड़ी फ़ाइल Google Drive लिंक से भेजते हैं।',
+        simpleEn: 'Getting To, Cc, and Bcc right makes you look instantly professional. Put the main person in To. Use Cc to keep others visibly in the loop. Use Bcc when sending to a group whose email addresses should stay private from each other. Also remember Gmail\'s direct attachment limit is 25 MB — anything bigger goes smoothly as a Google Drive link.',
       ),
       keyPoints: [
         BilingualText(
@@ -286,6 +306,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'ईमेल को एक सर्वर से दूसरे सर्वर तक भेजने और आपके मोबाइल/कंप्यूटर में पढ़ने के लिए कुछ मानक नियम (Protocols) काम करते हैं। परीक्षाओं में इन तीनों प्रोटोकॉल के पूरे नाम और कार्य अक्सर पूछे जाते हैं।',
         en: 'Standard rules called protocols govern how emails travel across servers and appear on your phone or laptop. The full forms and roles of these three protocols are frequently tested in computer exams.',
+        simpleHi: 'अंदर से ईमेल जिन नियमों से चलता है उन्हें Protocols कहते हैं — परीक्षा के लिए बस एक आसान ट्रिक से तीनों याद कर लीजिए: SMTP मतलब "Send" (चिट्ठी भेजने का काम), POP3 मतलब पुराने अंदाज़ में एक ही डिवाइस पर डाउनलोड करना, और IMAP मतलब स्मार्ट तरीका जिससे आपका वही मेल फ़ोन, लैपटॉप और टैबलेट तीनों पर बिल्कुल सिंक रहता है।',
+        simpleEn: 'Three email protocols pop up constantly in exams, and a quick memory hook makes them easy to keep straight: SMTP is for Sending ("S" for Send). POP3 downloads mail onto a single device (old-school style). IMAP syncs your inbox nicely across your phone, laptop, and tablet at the same time.',
       ),
       keyPoints: [
         BilingualText(
@@ -312,6 +334,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'इंटरनेट केवल जानकारी पढ़ने तक सीमित नहीं है। आज भारत में सरकारी प्रमाण-पत्र, बैंक भुगतान, ऑनलाइन पढ़ाई और फ़ाइल बैकअप सब कुछ सुरक्षित डिजिटल पोर्टल्स से घर बैठे संभव है।',
         en: 'The Internet powers far more than web reading. In modern India, citizens access government certificates, instant bank payments, online classes, and secure file backups comfortably from home.',
+        simpleHi: 'अब इंटरनेट सिर्फ़ जानकारी पढ़ने की जगह नहीं है — बिजली का बिल भरना हो, UPI से किराने वाले को पैसे देने हों, DigiLocker में मार्कशीट रखनी हो या सरकारी सर्टिफिकेट बनवाना हो, सब घर बैठे सुरक्षित होता है। बस भुगतान या सरकारी काम करते वक्त हमेशा असली ऐप और आधिकारिक पोर्टल (.gov.in) ही इस्तेमाल कीजिए और Google पर दिखने वाले अजनबी "कस्टमर केयर" नंबरों से बचकर रहिए।',
+        simpleEn: 'Today the Internet is our everyday digital counter: instant UPI payments, online bills, DigiLocker certificates, e-Governance portals, and cloud backup. Just stick to official apps and real .gov.in websites, and never trust random "customer care" phone numbers pulled from top search ads.',
       ),
       keyPoints: [
         BilingualText(
@@ -338,6 +362,8 @@ const Chapter basicCh09 = Chapter(
       content: BilingualText(
         hi: 'इंटरनेट पर सम्मानजनक और पेशेवर व्यवहार के नियमों को Netiquette (Network + Etiquette) कहते हैं। ईमेल में सब कुछ बड़े अक्षरों (ALL CAPS) में लिखना चिल्लाने जैसा माना जाता है। हमेशा स्पष्ट Subject लाइन, अभिवादन, संक्षिप्त संदेश और अंत में अपना नाम अवश्य जोड़ें।',
         en: 'Polite and responsible behavior online is called Netiquette (Network + Etiquette). Typing an entire email in ALL CAPS reads like shouting. Always include a clear Subject line, polite greeting, concise body, and closing signature.',
+        simpleHi: 'जैसे आमने-सामने तमीज़ से बात करते हैं, वैसे ही ऑनलाइन शिष्टाचार को Netiquette कहते हैं। एक छोटी बात ध्यान रखिए — ईमेल में पूरा संदेश CAPITAL LETTERS में लिखना गुस्से में चिल्लाने जैसा लगता है। हमेशा छोटा व साफ़ Subject लिखें, प्यार से "Hello/Respected Sir" बोलें, मुद्दे की बात संक्षेप में रखें और नीचे अपना नाम व मोबाइल नंबर डालना न भूलें।',
+        simpleEn: 'Netiquette is just good manners online. One classic rule: typing an entire email in all caps feels like shouting at the reader! Keep your Subject line clear and short, open politely, get straight to the point, and sign off with your name so the recipient immediately knows who wrote.',
       ),
       keyPoints: [
         BilingualText(

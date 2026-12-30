@@ -11,6 +11,7 @@ class AppController extends ChangeNotifier {
   static const int backupSchemaVersion = 2;
 
   bool hindi = true;
+  LearningStyle learningStyle = LearningStyle.simple;
   bool teacherMode = false;
   int selectedTab = 0;
 
@@ -112,6 +113,26 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     _persist();
   }
+
+  bool get isSimpleStyle => learningStyle == LearningStyle.simple;
+
+  void setLearningStyle(LearningStyle style) {
+    if (learningStyle == style) return;
+    learningStyle = style;
+    notifyListeners();
+    _persist();
+  }
+
+  void toggleLearningStyle() {
+    learningStyle = learningStyle == LearningStyle.simple
+        ? LearningStyle.textbook
+        : LearningStyle.simple;
+    notifyListeners();
+    _persist();
+  }
+
+  String textOf(BilingualText text) =>
+      text.resolve(hindi, style: learningStyle);
 
   void toggleRole() {
     teacherMode = !teacherMode;
@@ -340,6 +361,7 @@ class AppController extends ChangeNotifier {
         'schemaVersion': backupSchemaVersion,
         'exportedAt': DateTime.now().toIso8601String(),
         'hindi': hindi,
+        'learningStyle': learningStyle.name,
         'teacherMode': teacherMode,
         'studentName': studentName,
         'rollNumber': rollNumber,
@@ -398,6 +420,10 @@ class AppController extends ChangeNotifier {
 
   void _applyMap(Map<String, dynamic> map) {
     hindi = map['hindi'] as bool? ?? true;
+    final styleName = map['learningStyle'] as String?;
+    learningStyle = styleName == 'textbook'
+        ? LearningStyle.textbook
+        : LearningStyle.simple;
     teacherMode = map['teacherMode'] as bool? ?? false;
     studentName = map['studentName'] as String? ?? 'Student';
     rollNumber = map['rollNumber'] as String? ?? 'CC-101';
@@ -561,6 +587,23 @@ class AppController extends ChangeNotifier {
         label: tr('यूनिक Question IDs', 'Unique Question IDs'),
         passed: duplicates == 0,
         detail: duplicates == 0 ? '0 duplicates' : '$duplicates duplicates',
+      ),
+    );
+
+    final allNoteSections =
+        courses.expand((c) => c.chapters).expand((ch) => ch.notes).toList();
+    final missingSimple =
+        allNoteSections.where((n) => !n.content.hasSimpleStyle).length;
+    checks.add(
+      DiagnosticCheck(
+        label: tr(
+          'दोनों Learning Style (Simple + Textbook)',
+          'Dual Learning Style coverage',
+        ),
+        passed: missingSimple == 0,
+        detail: missingSimple == 0
+            ? '${allNoteSections.length}/${allNoteSections.length} ready'
+            : '$missingSimple missing',
       ),
     );
 

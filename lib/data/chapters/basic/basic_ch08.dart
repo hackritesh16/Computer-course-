@@ -15,6 +15,8 @@ const Chapter basicCh08 = Chapter(
   introduction: BilingualText(
     hi: 'Microsoft Word दुनिया का सबसे लोकप्रिय वर्ड प्रोसेसिंग सॉफ़्टवेयर (word processor) है, जिसका उपयोग पत्र, आवेदन, रिज़्यूमे, नोटिस, रिपोर्ट, प्रश्न-पत्र और पुस्तकें तैयार करने के लिए किया जाता है। Notepad के विपरीत MS Word आपको फ़ॉन्ट स्टाइल, रंग, हेडिंग, टेबल, चित्र, पेज बॉर्डर, वॉटरमार्क और स्पेलिंग चेक जैसी शक्तिशाली सुविधाएँ देता है। आज लगभग हर स्कूल, कॉलेज, सरकारी कार्यालय और निजी कंपनी में MS Word का ज्ञान अनिवार्य माना जाता है। इस अध्याय में आप पेशेवर दिखने वाला डॉक्यूमेंट बनाने से लेकर उसे सही तरह प्रिंट करने तक सब कुछ चरणबद्ध तरीके से सीखेंगे।',
     en: 'Microsoft Word is the world\'s most widely used word processing software for creating letters, applications, resumes, notices, reports, question papers, and books. Unlike plain Notepad, MS Word offers rich styling, colors, headings, tables, images, page borders, watermarks, headers/footers, and automatic spelling checks. Proficiency in MS Word is essential in virtually every school, college, government office, and business workplace. In this chapter, you will learn step by step how to craft professional documents and print them accurately.',
+    simpleHi: 'जब सादे नोट्स से आगे बढ़कर कुछ अच्छा और प्रोफ़ेशनल बनाना हो — जैसे स्कूल या ऑफिस का एप्लिकेशन, नौकरी का रिज़्यूमे, नोटिस, मार्कशीट या प्रोजेक्ट रिपोर्ट — तब सबका भरोसेमंद दोस्त है MS Word। इसमें आप सुंदर हेडिंग, रंग, फोटो, टेबल, बॉर्डर और वॉटरमार्क सब बड़ी आसानी से लगा सकते हैं, और लिखते-लिखते ये आपकी स्पेलिंग गलती भी पकड़ लेता है। चलिए इस अध्याय में हम सीखते हैं कि एक साफ़-सुथरा, इम्प्रेसिव डॉक्यूमेंट कैसे बनाएँ और उसे बिल्कुल सही तरीके से प्रिंट कैसे करें।',
+    simpleEn: 'When plain notes are not enough and you need something that looks sharp — like a job resume, leave application, notice, marksheet, or college report — MS Word is the tool almost every school and office relies on. You get styling, colors, tables, pictures, borders, watermarks, and even automatic spell-check. In this chapter, we will go step by step from opening a blank page to printing a polished document cleanly.',
   ),
   durationMinutes: 90,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'MS Word, Microsoft Office पैकेज का एक प्रमुख प्रोग्राम है। इसका उपयोग पेशेवर टेक्स्ट डॉक्यूमेंट बनाने, संपादित करने, फ़ॉर्मेट करने, सेव करने और प्रिंट करने के लिए होता है। MS Word 2007 और उसके बाद के सभी संस्करणों में डिफ़ॉल्ट फ़ाइल एक्सटेंशन .docx होता है (पुराने Word 97–2003 में .doc था)।',
         en: 'MS Word is a core application inside the Microsoft Office suite designed to create, edit, format, save, and print professional documents. Starting from Word 2007 onward, the default file extension is .docx (older Word 97–2003 versions used .doc).',
+        simpleHi: 'MS Word, Microsoft Office का सबसे पॉपुलर ऐप है जिसका सीधा काम है अच्छे दिखने वाले डॉक्यूमेंट बनाना और प्रिंट करना। बस एक छोटा फ़ैक्ट ज़रूर याद रखिए (परीक्षा में अक्सर आता है): Word 2007 और उसके बाद की फ़ाइलें .docx नाम से सेव होती हैं, जबकि बहुत पुराने वर्ज़न (97–2003) में .doc लगता था।',
+        simpleEn: 'MS Word is the go-to word processor in the Microsoft Office suite for writing, polishing, saving, and printing everyday documents. Keep one classic exam fact handy: Word 2007 and newer save files as .docx, while the older Word 97–2003 format used .doc.',
       ),
       steps: [
         BilingualText(
@@ -68,6 +72,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'MS Word का आधुनिक इंटरफ़ेस Ribbon प्रणाली पर आधारित है, जहाँ संबंधित कमांड Tabs (जैसे Home, Insert, Layout) और Groups (जैसे Font, Paragraph) में सजे रहते हैं। ऊपर Title Bar में डॉक्यूमेंट का नाम दिखता है और उसके बाईं ओर Quick Access Toolbar (Save, Undo, Redo) होता है।',
         en: 'Modern MS Word uses the Ribbon interface, which organizes commands cleanly into Tabs (such as Home, Insert, Layout) and Groups (such as Font, Paragraph). The top Title Bar displays the document name alongside the Quick Access Toolbar (Save, Undo, Redo).',
+        simpleHi: 'पहली बार MS Word का ऊपर वाला हिस्सा थोड़ा भरा हुआ लग सकता है, पर उसे एक व्यवस्थित अलमारी की तरह देखिए। इसी पट्टी को Ribbon कहते हैं, जिसमें काम के हिसाब से अलग-अलग टैब हैं — जैसे लिखने की सजावट के लिए Home, फोटो-टेबल डालने के लिए Insert, और पेज सेट करने के लिए Layout। और बिल्कुल कोने में Quick Access Toolbar रहता है जहाँ Save और Undo तुरंत मिलते हैं।',
+        simpleEn: 'The top bar of MS Word can look busy at first glance, so picture it like a neat set of labeled drawers. That bar is the Ribbon, grouped into Tabs like Home (everyday styling), Insert (tables, pictures, page numbers), and Layout (margins and page size). Tucked at the very top left sits the Quick Access Toolbar for instant Save, Undo, and Redo.',
       ),
       keyPoints: [
         BilingualText(
@@ -98,6 +104,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'Home टैब के Font ग्रुप से आप अक्षरों की लिखावट (Font Family जैसे Calibri, Arial, Mangal), आकार (Font Size), रंग और प्रभाव बदल सकते हैं। किसी भी टेक्स्ट पर फ़ॉर्मेटिंग लगाने से पहले उसे माउस या कीबोर्ड से सेलेक्ट करना आवश्यक है।',
         en: 'The Font group inside the Home tab lets you modify typeface (e.g., Calibri, Arial, Mangal), size, color, and emphasis effects. Always remember to select the target text first before applying formatting commands.',
+        simpleHi: 'रिज़्यूमे या लेटर सुंदर दिखाने का सारा जादू Home टैब के Font ग्रुप में छुपा है। वहाँ से आप अक्षरों की लिखावट (जैसे Calibri, Arial या हिंदी के लिए Mangal), साइज़, रंग और Bold/Italic सब बदल सकते हैं। बस नए लोगों की एक आम गलती मत दोहराइएगा — कोई भी बदलाव करने से पहले उस शब्द या लाइन को Select करना मत भूलिए!',
+        simpleEn: 'Almost all text styling lives inside the Home tab\'s Font group — font style (like Calibri, Arial, or Mangal for Hindi), size, color, bold, and italic. Just avoid the #1 beginner slip: always select the words first, then click the button, otherwise nothing on the page will change.',
       ),
       keyPoints: [
         BilingualText(
@@ -132,6 +140,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'एक पेशेवर डॉक्यूमेंट में सभी पंक्तियाँ साफ़-सुथरी सीध में होनी चाहिए। MS Word में चार प्रकार के Alignment होते हैं: Left, Center, Right और Justify। Justify करने से पैराग्राफ के बाएँ और दाएँ दोनों किनारे बिल्कुल सीधे हो जाते हैं, जो किताबों और सरकारी पत्रों के लिए सर्वोत्तम है।',
         en: 'A clean document relies on well-aligned paragraphs and comfortable line spacing. MS Word supports four alignments: Left, Center, Right, and Justify. Justify aligns both the left and right margins evenly, giving reports and formal letters a textbook appearance.',
+        simpleHi: 'साफ़-सुथरे लेटर और रिपोर्ट की पहचान होती है उनकी सीधी लाइनें। Word में चार Alignment हैं — Left, Center, Right और Justify। हेडिंग के लिए Center अच्छा लगता है, लेकिन मुख्य पैराग्राफ (खासकर रिज़्यूमे, नोटिस या सरकारी पत्र) में Justify ज़रूर लगाइएगा। इससे बाएँ और दाएँ दोनों किनारे बिल्कुल किताब की तरह सीधे हो जाते हैं।',
+        simpleEn: 'Nothing makes a letter or report look cleaner than neat edges. Word gives you four alignments: Left, Center, Right, and Justify. Center works great for titles and headings, while Justify is your best friend for body paragraphs because it aligns both left and right edges straight like a printed book.',
       ),
       keyPoints: [
         BilingualText(
@@ -162,6 +172,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'लंबे डॉक्यूमेंट में बार-बार प्रत्येक हेडिंग को अलग से बोल्ड और बड़ा करने के बजाय Heading 1, Heading 2 जैसी पूर्व-निर्धारित Styles का उपयोग करें। इससे पूरा डॉक्यूमेंट एक समान दिखता है और Navigation Pane या Table of Contents अपने आप बन जाता है।',
         en: 'In lengthy documents, apply built-in Styles like Heading 1 and Heading 2 instead of manually resizing every title. Styles enforce consistent formatting throughout the file and automatically power the Navigation Pane and Table of Contents.',
+        simpleHi: 'अगर आप 10–15 पेज की प्रोजेक्ट रिपोर्ट बना रहे हैं, तो हर हेडिंग को अलग-अलग पकड़कर बड़ा और बोल्ड करना बड़ा बोरिंग काम है — और बाद में साइज़ बदलने पर दोगुनी मेहनत! उसकी जगह Styles (Heading 1, Heading 2) इस्तेमाल कीजिए। इससे पूरी फ़ाइल एक जैसी सुंदर दिखती है और Word अपने आप Index (Table of Contents) भी बना देता है।',
+        simpleEn: 'Imagine formatting a 15-page project report by manually bolding and resizing every single heading — painful! Built-in Styles like Heading 1 and Heading 2 solve that in seconds. Your whole document looks consistent, and Word can automatically generate a clickable Table of Contents whenever you need one.',
       ),
       keyPoints: [
         BilingualText(
@@ -188,6 +200,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'डेटा को पंक्तियों (Rows) और स्तंभों (Columns) के सुव्यवस्थित जाल में दिखाने के लिए Table का उपयोग किया जाता है — जैसे टाइम-टेबल, मार्कशीट, शुल्क सूची या उपस्थिति रजिस्टर। पंक्ति और स्तंभ के मिलान बिंदु को Cell कहते हैं। टेबल बनाने के बाद Ribbon पर Table Design और Layout दो नए टैब प्रकट होते हैं।',
         en: 'Tables organize information neatly into horizontal Rows and vertical Columns — ideal for timetables, marksheets, fee charts, and attendance sheets. The intersection of a row and column is called a Cell. Once a table is selected, two contextual tabs appear: Table Design and Layout.',
+        simpleHi: 'टाइम-टेबल, मार्कशीट, फ़ीस लिस्ट या रिज़्यूमे की पढ़ाई वाली जानकारी जब सीधी पंक्तियों (Rows) और स्तंभों (Columns) में रखनी हो, तो Spacebar दबा-दबाकर अंदाज़ा मत लगाइए — सीधे Insert से Table बनाइए। जहाँ एक Row और Column मिलते हैं उस डिब्बे को Cell कहते हैं। जैसे ही आप टेबल पर क्लिक करेंगे, ऊपर Table Design और Layout नाम के दो मददगार टैब अपने आप आ जाएंगे।',
+        simpleEn: 'Whenever you are making a timetable, marksheet, fee list, or education section on a resume, resist using the Spacebar to line things up — insert a real Table instead. Rows go across, Columns go down, and each little box is a Cell. Click inside the table and two extra tabs (Table Design and Layout) pop up to help you style it.',
       ),
       steps: [
         BilingualText(
@@ -218,6 +232,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'रिपोर्ट, नोटिस या प्रोजेक्ट फ़ाइल को प्रभावशाली बनाने के लिए MS Word में चित्र, तीर, फ़्लोचार्ट आकृतियाँ (Shapes), SmartArt और Text Box जोड़े जा सकते हैं। चित्र जोड़ने के बाद सबसे ज़रूरी सेटिंग Wrap Text होती है — इसे Square, Tight या In Front of Text सेट करने से चित्र आसानी से इधर-उधर खिसकाया जा सकता है।',
         en: 'To make reports, flyers, and project files visually engaging, insert Pictures, Shapes, SmartArt diagrams, and Text Boxes from the Insert tab. After inserting a picture, adjusting Wrap Text (e.g., Square, Tight, or In Front of Text) lets you drag and position it freely around text.',
+        simpleHi: 'प्रोजेक्ट कवर या नोटिस में फोटो लगाने पर कई बार वो ज़िद्दी हो जाती है और माउस से हिलती ही नहीं! इसका इलाज एक छोटा-सा क्लिक है: फोटो सेलेक्ट करके Wrap Text पर जाइए और Square, Tight या In Front of Text चुन लीजिए। बस, अब आप उस चित्र, शेप या टेक्स्ट बॉक्स को जहाँ चाहें मज़े से खिसका सकते हैं।',
+        simpleEn: 'Ever pasted a photo into MS Word and felt frustrated because it refused to move where you dragged it? Here is the instant fix: click the image, open Wrap Text, and choose Square, Tight, or In Front of Text. Suddenly that picture, shape, or text box slides smoothly wherever you want it.',
       ),
       keyPoints: [
         BilingualText(
@@ -244,6 +260,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'डॉक्यूमेंट टाइप करना शुरू करने से पहले Layout टैब में पेज सेटअप तय करना अच्छी आदत है। भारत में कार्यालयी और स्कूल प्रिंटिंग के लिए A4 (210 × 297 mm) सबसे मानक पेपर साइज़ है। Orientation तय करता है कि पेज सीधा (Portrait) होगा या चौड़ा (Landscape)।',
         en: 'Setting up the page inside the Layout tab before typing avoids reformatting headaches later. In India, A4 (210 × 297 mm) is the standard paper size for offices and schools. Orientation controls whether the sheet stands upright (Portrait) or sideways (Landscape).',
+        simpleHi: 'अच्छी आदत ये है कि कुछ भी लंबा टाइप करने से पहले Layout टैब में पेज सेट कर लिया जाए, ताकि बाद में पूरी सेटिंग न बिगड़े। भारत में स्कूल, कॉलेज और लगभग हर ऑफिस में A4 साइज़ (210 × 297 mm) चलता है। और ज़रूरत के हिसाब से सीधा पेज यानी Portrait चुनिए (लेटर/रिज़्यूमे के लिए) या चौड़ा पेज यानी Landscape (बड़ी टेबल या सर्टिफिकेट के लिए)।',
+        simpleEn: 'Set up your page before typing a long document so nothing shifts weirdly right before printing. In India, A4 (210 × 297 mm) is the standard paper size across offices and schools. Pick Portrait (upright) for letters and resumes, or Landscape (wide) when you need room for wide tables or certificates.',
       ),
       keyPoints: [
         BilingualText(
@@ -274,6 +292,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'जब कोई रिपोर्ट 5 या 50 पेज की होती है, तब हर पेज के सबसे ऊपर शीर्षक (Header) और सबसे नीचे पेज नंबर या लेखक का नाम (Footer) डालना आवश्यक होता है। इन्हें Insert टैब से एक बार डालने पर सभी पेजों पर स्वतः दिखता है। Design टैब से Page Border, Page Color और हल्का पारदर्शी Watermark (जैसे CONFIDENTIAL या DRAFT) लगाया जा सकता है।',
         en: 'In multi-page reports, Headers repeat at the top edge and Footers repeat at the bottom edge of every page — ideal for titles, dates, and page numbers. Simply configure them once via the Insert tab. The Design tab adds Page Borders, Page Colors, and translucent Watermarks (like DRAFT or CONFIDENTIAL).',
+        simpleHi: 'जब डॉक्यूमेंट कई पेज का हो, तो हर पेज पर जाकर खुद नाम और पेज नंबर मत लिखिए! Insert टैब से एक बार ऊपर Header (जैसे रिपोर्ट का नाम) और नीचे Footer (जैसे पेज नंबर) डाल दीजिए — ये अपने आप हर पेज पर छप जाएगा। और अगर किसी नोटिस को खास दिखाना हो या उस पर हल्का DRAFT लिखना हो, तो Design टैब में Page Border और Watermark तैयार हैं।',
+        simpleEn: 'For multi-page reports, never type the title or page numbers by hand on every page. Drop a Header at the top and a Footer at the bottom once via the Insert tab, and Word repeats them automatically across the entire document. Want a neat frame or a faint DRAFT stamp behind the text? Head to the Design tab for Page Borders and Watermarks.',
       ),
       keyPoints: [
         BilingualText(
@@ -296,6 +316,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'MS Word टाइप करते समय गलतियों को रंगीन लहरदार रेखाओं से चिह्नित करता है। लाल लहरदार रेखा स्पेलिंग गलती बताती है और नीली (या पुराने Word में हरी) रेखा व्याकरण या स्पेसिंग की गलती बताती है। Review टैब में Spelling & Grammar (F7), Thesaurus (Shift + F7) और Word Count टूल मिलते हैं।',
         en: 'MS Word highlights writing issues automatically as you type. Red wavy underlines mark spelling errors, while blue double underlines (green in older Word) flag grammar or spacing mistakes. The Review tab provides Spelling & Grammar (F7), Thesaurus (Shift + F7), and Word Count.',
+        simpleHi: 'Word टाइप करते वक्त किसी सख़्त पर अच्छे टीचर की तरह आपकी गलतियाँ रंगीन लाइन से दिखाता रहता है। लाल लहरदार लाइन मतलब स्पेलिंग में चूक है, और नीली (पुराने Word में हरी) लाइन मतलब ग्रामर या स्पेस की गड़बड़ी। एक ही बार में पूरा पेपर जाँचने के लिए बस F7 दबाइए — और किसी शब्द का बेहतर पर्यायवाची ढूँढना हो तो Shift + F7 (Thesaurus) आपके काम आएगा।',
+        simpleEn: 'Think of Word as a friendly proofreader watching as you type. Red wavy lines flag spelling slips, while blue underlines (green in older versions) hint at grammar or spacing fixes. Press F7 to check the whole document quickly, and hit Shift + F7 for the built-in Thesaurus whenever you want a stronger word.',
       ),
       keyPoints: [
         BilingualText(
@@ -326,6 +348,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'यदि आपको एक ही निमंत्रण पत्र या सर्टिफिकेट 100 अलग-अलग विद्यार्थियों के नाम और पते पर भेजना हो, तो हर पत्र अलग से टाइप करने में घंटों लगेंगे। MS Word की Mail Merge सुविधा एक मुख्य पत्र (Main Document) को डेटा सूची (Data Source, जैसे Excel शीट) से जोड़कर कुछ ही सेकंड में 100 व्यक्तिगत पत्र बना देती है।',
         en: 'Sending the same invitation letter or certificate to 100 different students manually would take hours. Mail Merge combines one Main Document template with a Data Source (such as an Excel list of names and addresses) to generate 100 personalized documents automatically in seconds.',
+        simpleHi: 'मान लीजिए स्कूल के 100 बच्चों को एक ही सर्टिफिकेट या निमंत्रण पत्र देना है, बस हर किसी का नाम और पता अलग है। एक-एक करके 100 बार टाइप करेंगे तो पूरा दिन निकल जाएगा! यही जादू Mail Merge करता है — एक मेन लेटर लीजिए, उसमें नाम-पते वाली Excel लिस्ट जोड़ दीजिए, और कुछ सेकंड में Word आपके लिए 100 अलग-अलग नामों वाले पत्र तैयार कर देता है।',
+        simpleEn: 'Suppose you have to send the same invitation or certificate to 100 students, each with their own name and address. Editing 100 files by hand would take forever! Mail Merge solves this cleanly: pair one master letter with an Excel list of names, and Word generates all 100 personalized letters in seconds.',
       ),
       keyPoints: [
         BilingualText(
@@ -352,6 +376,8 @@ const Chapter basicCh08 = Chapter(
       content: BilingualText(
         hi: 'कागज़ और स्याही बचाने के लिए प्रिंट बटन दबाने से पहले दाईं ओर दिखने वाले Print Preview को अवश्य जाँचें। Ctrl + P दबाने पर एक ही स्क्रीन में प्रिंटर चयन, कॉपियों की संख्या, विशेष पेज रेंज, दोनों तरफ़ प्रिंट (Duplex) और एक शीट पर कई पेज (Pages per sheet) जैसे विकल्प मिल जाते हैं।',
         en: 'Always inspect the live Print Preview on the right pane before printing to avoid wasting paper and ink. Pressing Ctrl + P brings together printer selection, copy count, custom page ranges, two-sided (Duplex) printing, and multiple pages per sheet in one screen.',
+        simpleHi: 'प्रिंट निकालते वक्त कागज़ और स्याही बचाने का सबसे पक्का नियम है: Print दबाने से पहले दाईं तरफ़ वाला Print Preview ध्यान से देख लीजिए। क्या आखिरी दो लाइनें अगले पेज पर अकेली तो नहीं लटक रहीं? Ctrl + P की स्क्रीन पर ही आपको प्रिंटर चुनने, पेज नंबर तय करने (जैसे 1-3), आगे-पीछे दोनों तरफ़ प्रिंट (Duplex) और एक शीट पर दो पेज निकालने के सारे ऑप्शन मिल जाते हैं।',
+        simpleEn: 'Save paper, ink, and awkward re-prints with one simple habit: always glance at Print Preview after pressing Ctrl + P. Catch sneaky errors like two lonely lines spilling onto a blank extra page! From that single screen you can pick your printer, choose exact pages, print both sides (Duplex), or fit multiple pages onto one sheet.',
       ),
       steps: [
         BilingualText(

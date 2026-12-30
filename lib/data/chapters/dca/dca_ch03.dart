@@ -15,6 +15,8 @@ const Chapter dcaCh03 = Chapter(
   introduction: BilingualText(
     hi: 'केवल टेक्स्ट टाइप करके उसे बोल्ड या कलर करना MS Word का बुनियादी स्तर है। कार्यालय, विश्वविद्यालय और कॉर्पोरेट वातावरण में पेशेवर रिपोर्ट, थीसिस, सैकड़ों व्यक्तिगत पत्र और अनुबंध बनाने के लिए MS Word के एडवांस्ड टूल्स अनिवार्य होते हैं। इस अध्याय में आप Mail Merge से ऑटोमेशन, Styles से एकरूप डिज़ाइन, स्वचालित विषय-सूची (TOC), Section Breaks से मिश्रित लेआउट, Track Changes से सहयोगात्मक संपादन, Macros और पुन: प्रयोज्य Templates बनाना सीखेंगे।',
     en: 'Typing text and applying manual bolding or color is only basic word processing. In offices, universities, and corporate environments, producing polished reports, theses, personalized bulk letters, and contracts requires MS Word\'s advanced tools. In this chapter, you will master Mail Merge automation, Styles and Themes, automatic Tables of Contents, Section Breaks for mixed layouts, Track Changes for collaborative review, Macros, and reusable Templates.',
+    simpleHi: 'टेक्स्ट लिखकर बोल्ड, इटैलिक और लाल-नीला रंग करना तो MS Word का बस पहला कदम है। असली ऑफिस में जब 500 छात्रों के नाम वाले एडमिट कार्ड बनाने हों, 100 पन्नों की रिपोर्ट में अपने आप बनने वाला Index चाहिए, या एक ही फाइल में कुछ पन्ने खड़े (Portrait) और कुछ आड़े (Landscape) रखने हों—तब एडवांस्ड Word काम आता है! इस चैप्टर में आप वही स्मार्ट टूल्स सीखेंगे (Mail Merge, Styles, Section Breaks, Track Changes, Templates और Macros) जिनसे घंटों की मजदूरी मिनटों में खत्म हो जाती है।',
+    simpleEn: 'Typing paragraphs and clicking Bold is only day-one Word. Real offices demand tools that save hours: generating 500 personalized admit cards in minutes, building an automatic Table of Contents for a 100-page report, mixing Portrait and Landscape pages inside one file, and reviewing drafts cleanly with teammates. In this chapter, you will pick up the smart intermediate features—Mail Merge, Styles, Section Breaks, Track Changes, Templates, and Macros—that turn slow manual work into polished output.',
   ),
   durationMinutes: 100,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Style फ़ॉन्ट, आकार, रंग, लाइन स्पेसिंग और पैराग्राफ संरेखण का एक सहेजा हुआ सेट होता है जिसे एक क्लिक में लागू किया जा सकता है। Heading 1, Heading 2 और Heading 3 स्टाइल उपयोग करने से पूरा दस्तावेज़ एकसमान दिखता है, Navigation Pane सक्रिय होता है और स्वचालित Table of Contents (TOC) बन सकता है।',
         en: 'A Style is a saved bundle of font, size, color, spacing, and alignment rules applied in one click. Using built-in Heading 1, Heading 2, and Heading 3 styles enforces visual consistency, unlocks the Navigation Pane, and enables automatic Table of Contents generation.',
+        simpleHi: 'सोचिए आपके पास 40 पेज की रिपोर्ट है और बॉस ने कह दिया—"सारी हेडिंग्स को नीला करके थोड़ा बड़ा कर दो!" अगर आपने हाथ से एक-एक बोल्ड किया होगा, तो आधा घंटा बर्बाद होगा। लेकिन अगर आप Styles (Heading 1, Heading 2) इस्तेमाल करते हैं, तो बस एक जगह स्टाइल बदलते ही पूरे 40 पन्नों की सारी हेडिंग्स एक क्लिक में बदल जाती हैं! साथ ही यही Heading स्टाइल आगे चलकर अपने आप बनने वाली विषय-सूची (TOC) की जान होती है।',
+        simpleEn: 'Imagine your boss asks you to change every heading in a 40-page report to dark blue and slightly larger. If you formatted them manually, you are stuck scrolling for half an hour. Styles solve that forever: a Style bundles font, size, color, and spacing into one reusable button. Update Heading 1 once, and every matching heading updates instantly—plus Word uses those exact styles to unlock the Navigation Pane and build automatic Tables of Contents.',
       ),
       keyPoints: [
         BilingualText(hi: 'किसी स्टाइल को Modify करने पर पूरे डॉक्यूमेंट के सभी संबंधित शीर्षक स्वतः अपडेट हो जाते हैं।', en: 'Modifying a style updates every matching heading across the entire document automatically.'),
@@ -44,6 +48,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'References टैब का Table of Contents टूल Heading स्टाइल्स को पढ़कर पृष्ठ संख्याओं सहित क्लिक करने योग्य विषय-सूची बनाता है। Footnote वर्तमान पृष्ठ के निचले हिस्से में व्याख्या देता है जबकि Endnote पूरे दस्तावेज़ या सेक्शन के अंत में सूचीबद्ध होता है।',
         en: 'The Table of Contents tool under the References tab reads Heading styles to generate a clickable index with accurate page numbers. Footnotes place explanatory notes at the bottom of the current page, while Endnotes gather them at the end of the document or section.',
+        simpleHi: 'अब हाथ से डॉट-डॉट लगाकर पेज नंबर लिखने का जमाना गया! अगर आपने Heading 1 और Heading 2 स्टाइल लगाए हैं, तो References टैब में जाकर Table of Contents पर क्लिक कीजिए—Word अपने आप बिल्कुल सही पेज नंबर वाली क्लिकेबल सूची बना देगा। कोई चैप्टर आगे-पीछे हो जाए, तो बस Update Table दबा दीजिए। और हाँ, Footnote उसी पन्ने के नीचे छोटा नोट दिखाता है, जबकि Endnote सारे नोट्स बिल्कुल डॉक्यूमेंट के आखिर में इकट्ठा रखता है।',
+        simpleEn: 'Never type dots and page numbers by hand for an index! Once your headings use Heading 1 and Heading 2 styles, the Table of Contents tool builds a clickable index automatically. If you add ten new paragraphs later, just click Update Table and every page number fixes itself. Also keep this simple pair straight: a Footnote sits at the foot (bottom) of the same page, while an Endnote waits at the very end of the document or section.',
       ),
       steps: [
         BilingualText(hi: 'सभी अध्यायों को Heading 1 और उप-शीर्षकों को Heading 2 लागू करें।', en: 'Apply Heading 1 to chapter titles and Heading 2 to subheadings.'),
@@ -62,6 +68,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Page Break केवल टेक्स्ट को अगले पृष्ठ पर ले जाता है लेकिन पेज ओरिएंटेशन, मार्जिन और हेडर वही रहते हैं। Section Break (Layout -> Breaks) डॉक्यूमेंट को स्वतंत्र खंडों में विभाजित करता है जिससे आप एक ही फाइल में Portrait और Landscape पृष्ठ, अलग कॉलम संख्या तथा भिन्न Header/Footer रख सकते हैं।',
         en: 'A Page Break simply pushes content onto the next page while keeping margins, orientation, and headers unchanged. A Section Break (Layout -> Breaks) divides a document into independent sections so a single file can mix Portrait and Landscape pages, distinct column layouts, and unique headers/footers.',
+        simpleHi: 'अक्सर लोग Page Break और Section Break में कन्फ्यूज़ रहते हैं, तो एक आसान फर्क याद रखिए। Page Break बस कर्सर को अगले पन्ने पर भेजता है—बाकी पन्ने का आकार, मार्जिन और हेडर सब वही रहते हैं। लेकिन Section Break मानो आपकी फाइल के बीच एक दीवार खींच देता है! इससे आप पहले पन्ने को Portrait, बीच वाली चौड़ी टेबल वाले पन्ने को Landscape, और दोनों के Header/Footer बिल्कुल अलग रख सकते हैं। (बस नया हेडर बदलते वक्त "Link to Previous" बंद करना न भूलें!)',
+        simpleEn: 'People mix these two up all the time, so picture a wall. A Page Break simply pushes your text onto a fresh page, sharing the exact same margins, orientation, and headers. A Section Break drops an invisible wall inside your document so each section plays by its own rules—you can put a wide table on a Landscape page right between two Portrait pages, or give each chapter its own Header and Footer (just remember to toggle off Link to Previous!).',
       ),
       keyPoints: [
         BilingualText(hi: 'मुख्य Section Break प्रकार: Next Page, Continuous, Even Page और Odd Page।', en: 'Four Section Break types: Next Page, Continuous, Even Page, and Odd Page.'),
@@ -78,6 +86,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Mail Merge MS Word की एक शक्तिशाली ऑटोमेशन सुविधा है जिससे एक ही मुख्य टेम्पलेट (जैसे प्रवेश पत्र, सैलरी स्लिप या निमंत्रण) को सैकड़ों प्राप्तकर्ताओं के लिए व्यक्तिगत रूप में मिनटों में तैयार किया जाता है। यह मुख्य दस्तावेज़ (Main Document) और डेटा स्रोत (Data Source) को Merge Fields के माध्यम से जोड़ता है।',
         en: 'Mail Merge automates producing personalized bulk documents—such as admit cards, offer letters, certificates, or address labels—by combining a single Main Document template with a structured Data Source through Merge Fields.',
+        simpleHi: 'सोचिए आपको 200 छात्रों को उनके नाम, रोल नंबर और सेंटर के साथ अलग-अलग एडमिट कार्ड भेजने हैं—200 बार कॉपी-पेस्ट करेंगे तो पूरा दिन निकल जाएगा और गलतियाँ भी होंगी! यहीं Mail Merge जादू की तरह काम आता है। आपको सिर्फ दो चीज़ें चाहिए: Word में एक ही कॉमन लेटर टेम्पलेट (Main Document) और Excel में छात्रों की लिस्ट (Data Source)। फिर दोनों को `«Name»`, `«Roll_No»` जैसे Merge Fields से जोड़ दीजिए—मिनटों में 200 एकदम व्यक्तिगत पत्र तैयार!',
+        simpleEn: 'Suppose you need to send 200 admit cards or job offer letters, each with a different name, roll number, and date. Copy-pasting 200 times invites typos and steals your afternoon. Mail Merge solves this cleanly by pairing just two files: one reusable Word template (Main Document) and one Excel table of details (Data Source). Drop placeholders like `«Name»` and `«Roll_No»` (Merge Fields) into the letter, and Word stamps out all 200 personalized copies automatically.',
       ),
       keyPoints: [
         BilingualText(hi: 'Main Document: सामान्य टेक्स्ट व लेआउट जो सबके लिए समान रहेगा।', en: 'Main Document: the shared letter, envelope, or label template.'),
@@ -95,6 +105,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Mailings टैब से आप Step-by-Step Mail Merge Wizard द्वारा किसी भी Excel सूची को Word लेटर से जोड़ सकते हैं। भेजने या प्रिंट करने से पहले Preview Results से हर रिकॉर्ड की जाँच करना हमेशा सर्वोत्तम अभ्यास है।',
         en: 'From the Mailings tab, the Step-by-Step Mail Merge Wizard guides you cleanly from connecting an Excel list to producing finalized letters or emails. Always preview several records before committing to print.',
+        simpleHi: 'पहली बार Mail Merge करते समय बिल्कुल घबराने की ज़रूरत नहीं—Mailings टैब में Word का Step-by-Step Mail Merge Wizard आपको उंगली पकड़कर 6 आसान स्टेप में पूरा काम करवाता है। बस डॉक्यूमेंट टाइप चुनिए, Excel शीट जोड़िए, जहाँ नाम-पता आना है वहाँ Merge Fields लगाइए, और प्रिंट करने से पहले एक बार Preview Results पर क्लिक करके ज़रूर देख लीजिए कि स्पेसिंग और स्पेलिंग बिल्कुल सही बैठ रही है या नहीं।',
+        simpleEn: 'If Mail Merge sounds intimidating the first time, let Word hold your hand! Under the Mailings tab, the Step-by-Step Mail Merge Wizard walks you through connecting your Excel list, inserting Merge Fields into the exact spots you want, and finalizing the batch. Just make it a habit to click Preview Results and flip through a few records first—catching a missing space before printing 200 pages feels great.',
       ),
       steps: [
         BilingualText(hi: 'Mailings -> Start Mail Merge -> Letters (या Envelopes/Labels) चुनें।', en: 'Choose Mailings -> Start Mail Merge -> Letters (or Envelopes/Labels).'),
@@ -115,6 +127,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'जब कई लेखक या संपादक एक ही रिपोर्ट या अनुबंध पर काम करते हैं, तो Review टैब का Track Changes (Ctrl + Shift + E) हर जोड़े, हटाए या फॉर्मेट किए गए टेक्स्ट को लाल/रंगीन निशान से चिह्नित करता है। Comments बिना मूल टेक्स्ट बदले किनारे पर सुझाव व प्रश्न जोड़ने की सुविधा देते हैं।',
         en: 'When multiple editors review a report or legal draft, Track Changes (Ctrl + Shift + E) under the Review tab records every insertion, deletion, and formatting edit visually. Comments attach feedback notes in the margin without altering the body text.',
+        simpleHi: 'जब दो-तीन लोग मिलकर एक ही रिपोर्ट या एग्रीमेंट सुधारते हैं, तो सबसे बड़ी समस्या होती है—"किसने कौन-सी लाइन बदल दी?" इसका हल है Track Changes (Ctrl + Shift + E)! इसे चालू करते ही जो भी नया शब्द जुड़ा या हटा, वह लाल रंग और अंडरलाइन/स्ट्राइकथ्रू से साफ दिखता है—बाद में आप अपनी मर्ज़ी से Accept या Reject कर सकते हैं। और अगर सीधा टेक्स्ट न बदलकर सिर्फ सलाह देनी हो, तो साइड में Comment लगा दीजिए।',
+        simpleEn: 'Whenever two or three people edit the same contract or report, the hardest question is "wait—who changed that line?" Turn on Track Changes (Ctrl + Shift + E) and every edit glows in color, showing exactly what was added or struck out so you can click Accept or Reject on each change. Want to leave a question without touching the actual draft? Drop a Comment right in the margin instead.',
       ),
       keyPoints: [
         BilingualText(hi: 'Accept / Reject: अंतिम लेखक प्रत्येक सुझाव को स्वीकार या अस्वीकार कर सकता है।', en: 'Accept / Reject: reviewers finalize the draft by accepting or rejecting each edit.'),
@@ -131,6 +145,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Template एक पूर्व-निर्मित ब्लूप्रिंट फाइल होती है (एक्सटेंशन `.dotx`) जिसमें कंपनी का लोगो, हेडर, स्टाइल, मार्जिन और मानक लेआउट सहेजे होते हैं। जब भी आप `.dotx` फाइल पर डबल-क्लिक करते हैं, तो Word मूल टेम्पलेट को सुरक्षित रखते हुए उसकी एक नई `.docx` कॉपी खोलता है।',
         en: 'A Template (`.dotx`) is a master blueprint containing pre-configured headers, logos, styles, margins, and boilerplate layout. Double-clicking a `.dotx` file opens a brand-new `.docx` copy while keeping the original template completely untouched.',
+        simpleHi: 'ऑफिस के लेटरहेड या इनवॉइस को बार-बार नए सिरे से कौन सेट करेगा? एक बार अच्छे से लोगो, पता, मार्जिन और स्टाइल सजाकर उसे `.dotx` Template की तरह सेव कर दीजिए। इसकी सबसे अच्छी बात ये है कि जब भी आप `.dotx` पर डबल-क्लिक करेंगे, Word उसकी एक नई फ्रेश `.docx` कॉपी खोलता है—यानी असली मास्टर टेम्पलेट कभी गलती से खराब या ओवरराइट नहीं होता!',
+        simpleEn: 'Why rebuild your company letterhead, fonts, and margins from scratch every single Monday? Save your perfected layout once as a `.dotx` Template. The magic of `.dotx` is safety: every time you double-click it, Word opens a fresh, untitled `.docx` copy for today\'s letter, leaving your original master blueprint untouched and spotless.',
       ),
       advantages: [
         BilingualText(hi: 'कंपनी की ब्रांडिंग और लेआउट हर दस्तावेज़ में एकसमान रहते हैं।', en: 'Guarantees consistent corporate branding across every document.'),
@@ -147,6 +163,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Macro रिकॉर्ड किए गए कीस्ट्रोक्स और कमांड्स की एक श्रृंखला है जो VBA (Visual Basic for Applications) कोड के रूप में सहेजी जाती है। एक शॉर्टकट कुंजी या Quick Access बटन दबाकर आप जटिल फॉर्मेटिंग, टेबल स्टाइलिंग या हस्ताक्षर ब्लॉक जोड़ने जैसे कार्य सेकंडों में कर सकते हैं। मैक्रो वाली Word फाइल `.docm` एक्सटेंशन में सहेजी जाती है।',
         en: 'A Macro records a sequence of actions and keystrokes as VBA (Visual Basic for Applications) code so you can replay them with one button or shortcut. Word files storing active macros must be saved with the macro-enabled `.docm` extension.',
+        simpleHi: 'क्या आप रोज़ एक ही 6 स्टेप की फॉर्मेटिंग या कंपनी का सिग्नेचर ब्लॉक बार-बार दोहराते हैं? Macro को अपनी स्मार्ट रिकॉर्डिंग मशीन समझिए! Record दबाकर एक बार वह काम खुद कर लीजिए—Word आपके हर क्लिक को पीछे VBA कोड में याद कर लेता है। अगली बार बस एक शॉर्टकट की दबाइए और पूरा काम पलक झपकते ही दोबारा हो जाएगा। बस याद रखिए कि मैक्रो वाली फाइल साधारण `.docx` में नहीं, `.docm` एक्सटेंशन में सेव होती है।',
+        simpleEn: 'Do you repeat the same six formatting steps or type the same signature block twenty times a week? Record a Macro! Hit Record, perform those steps once, and Word silently saves them as VBA code behind the scenes. Next time, one keyboard shortcut replays the entire routine in a split second. Just remember to save macro-powered documents as `.docm`, since normal `.docx` files strip macros out for security.',
       ),
       disadvantages: [
         BilingualText(hi: 'अज्ञात स्रोतों से आई `.docm` फाइलों में मैक्रो वायरस का सुरक्षा जोखिम हो सकता है।', en: 'Opening `.docm` files from untrusted senders poses macro malware risks.'),
@@ -162,6 +180,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'संवेदनशील रिपोर्ट या अनुबंधों को सुरक्षित रखने हेतु File -> Info -> Protect Document में Encrypt with Password विकल्प होता है। Restrict Editing द्वारा आप तय कर सकते हैं कि अन्य लोग केवल Comments जोड़ें, केवल Form भरें या कुछ भी न बदलें। Design -> Watermark पृष्ठ की पृष्ठभूमि में "CONFIDENTIAL" या "DRAFT" छापता है।',
         en: 'Protect sensitive files via File -> Info -> Protect Document -> Encrypt with Password. Restrict Editing limits others to comments only, tracked revisions only, or filling forms. Design -> Watermark stamps faint background labels like "CONFIDENTIAL" or "DRAFT" across pages.',
+        simpleHi: 'ऑफिस के गोपनीय कागज़ात और सैलरी रिपोर्ट बिना ताले के नहीं छोड़ते! File -> Info -> Protect Document से आप पूरी फाइल पर पासवर्ड ताला (Encrypt) लगा सकते हैं—बिना पासवर्ड कोई खोल ही नहीं पाएगा। अगर चाहते हैं कि लोग फाइल पढ़ें पर कुछ मिटा न सकें, तो Restrict Editing लगाइए। और हर पन्ने के पीछे हल्के अक्षरों में "CONFIDENTIAL" या "DRAFT" दिखाने के लिए Watermark सबसे साफ तरीका है।',
+        simpleEn: 'Confidential contracts and salary sheets deserve a proper lock. Encrypt with Password (under File -> Info -> Protect Document) stops anyone without the password from even opening the file. If colleagues should read or fill out a form without altering your wording, use Restrict Editing. And adding a faint background Watermark like "DRAFT" or "CONFIDENTIAL" makes the document\'s status unmistakable on every printed page.',
       ),
     ),
     NoteSection(
@@ -174,6 +194,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'Ctrl + H दबाकर खोले गए Find and Replace बॉक्स में More>> पर क्लिक करके आप न केवल शब्द बल्कि विशिष्ट फॉन्ट, रंग, बोल्ड फॉर्मेट, पैराग्राफ मार्क (`^p`) और मैनुअल पेज ब्रेक (`^m`) भी ढूँढकर बदल सकते हैं। दोहरे खाली पैराग्राफ हटाने के लिए `^p^p` को `^p` से बदलना एक बेहद उपयोगी तकनीक है।',
         en: 'Clicking More>> inside Find & Replace (Ctrl + H) lets you search and replace fonts, colors, special characters like paragraph marks (`^p`), manual page breaks (`^m`), and wildcard patterns. Replacing `^p^p` with `^p` rapidly removes accidental double blank lines.',
+        simpleHi: 'ज़्यादातर लोग `Ctrl + H` से सिर्फ एक शब्द की जगह दूसरा शब्द बदलना जानते हैं, लेकिन `More>>` बटन दबाते ही इसका असली पावर खुलता है! आप किसी एक फॉन्ट या रंग वाले सारे शब्द बदल सकते हैं, या छिपे हुए निशान जैसे पैराग्राफ ब्रेक (`^p`) ढूँढ सकते हैं। एक गजब की ऑफिस ट्रिक नोट कर लो: अगर किसी कॉपी-पेस्ट फाइल में ढेर सारी डबल खाली लाइनें हों, तो `^p^p` को `^p` से Replace All कर दो—पूरी फाइल 2 सेकंड में एकदम साफ!',
+        simpleEn: 'Most users open Find & Replace (`Ctrl + H`) just to swap words—click `More>>` and you unlock its real superpower. You can search by font, color, or formatting, and target hidden symbols like paragraph breaks (`^p`) and manual page breaks (`^m`). Here is a classic office time-saver: if pasted text is full of double blank lines, replace `^p^p` with `^p` once and clean up 50 pages in a flash.',
       ),
     ),
     NoteSection(
@@ -186,6 +208,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'अखबार या न्यूज़लेटर जैसा लुक देने के लिए Layout -> Columns का उपयोग होता है। Drop Cap (Insert टैब) पैराग्राफ का पहला अक्षर बड़ा व सजावटी बनाता है। MS Word की टेबल में भी Table Layout -> Formula से `=SUM(ABOVE)` या `=AVERAGE(LEFT)` जैसी सरल गणनाएँ की जा सकती हैं।',
         en: 'Newsletter and brochure layouts rely on Layout -> Columns, often paired with Insert -> Drop Cap for decorative opening letters. Even Word tables support simple calculations through Table Layout -> Formula, such as `=SUM(ABOVE)` or `=AVERAGE(LEFT)`.',
+        simpleHi: 'न्यूज़पेपर या स्कूल मैगज़ीन जैसा स्मार्ट लेआउट बनाना हो, तो Layout -> Columns से पन्ने को 2 या 3 कॉलम में बाँट दीजिए और Drop Cap से पैराग्राफ का पहला अक्षर बड़ा और शानदार बना दीजिए। और एक मज़ेदार बात जो कम लोग जानते हैं—छोटे बिल या जोड़-घटाव के लिए हर बार Excel खोलने की ज़रूरत नहीं! Word की टेबल के अंदर भी Table Layout -> Formula में जाकर `=SUM(ABOVE)` लिखिए और सीधा टोटल निकाल लीजिए।',
+        simpleEn: 'Want a crisp newsletter or magazine look? Split text neatly with Layout -> Columns and crown the opening paragraph with a decorative oversized Drop Cap. Plus, here is a neat hidden gem: for quick bill totals inside a Word table, you do not even need to open Excel—click Table Layout -> Formula and drop in `=SUM(ABOVE)` or `=AVERAGE(LEFT)` right where the total belongs.',
       ),
     ),
     NoteSection(
@@ -198,6 +222,8 @@ const Chapter dcaCh03 = Chapter(
       content: BilingualText(
         hi: 'लंबी रिपोर्ट में प्रत्येक चित्र या तालिका पर References -> Insert Caption से स्वचालित नंबरिंग (Figure 1, Table 1) लगाई जाती है और Insert Table of Figures से सूची बनती है। Cross-reference डॉक्यूमेंट के भीतर "See Figure 2 on page 8" जैसे डायनेमिक लिंक बनाता है। अंत में File -> Save As / Export -> PDF द्वारा किसी भी डिवाइस पर एकसमान लेआउट सुनिश्चित होता है।',
         en: 'Long reports use References -> Insert Caption to auto-number figures and tables, enabling an automatic Table of Figures. Cross-references create live internal links ("see Table 2"). Exporting to PDF preserves exact fonts, breaks, and pagination on every device.',
+        simpleHi: 'थीसिस या लंबी प्रोजेक्ट रिपोर्ट में बार-बार "Figure 1, Figure 2" हाथ से लिखने से गड़बड़ हो जाती है—अगर बीच में एक नई फोटो डाल दो, तो आगे के सारे नंबर बदलने पड़ते हैं! Insert Caption लगाइए, Word अपने आप गिनती सही रखेगा और Cross-reference से "देखिए Figure 2" वाला स्मार्ट लिंक भी अपडेट रखेगा। और काम पूरा होते ही फाइल को PDF में एक्सपोर्ट कर दीजिए ताकि मोबाइल हो या किसी और का कंप्यूटर, आपका लेआउट बिल्कुल न बिगड़े!',
+        simpleEn: 'Manually numbering "Figure 1, Figure 2" in a long project report turns into a headache the moment you insert one extra image. Insert Caption keeps every figure and table number synced automatically, and Cross-reference links ("see Table 2") stay accurate even when pages shift. Finally, exporting to PDF locks in your exact fonts and margins so the document looks identical on every phone, laptop, or print shop.',
       ),
     ),
   ],

@@ -15,6 +15,8 @@ const Chapter basicCh02 = Chapter(
   introduction: BilingualText(
     hi: 'कंप्यूटर बाहर से एक साधारण बॉक्स और स्क्रीन जैसा दिखता है, लेकिन इसके अंदर कई विशेष भाग आपस में तालमेल से काम करते हैं। इस अध्याय में हम हार्डवेयर और सॉफ्टवेयर के अंतर, कंप्यूटर के मस्तिष्क CPU की आंतरिक संरचना, मदरबोर्ड, पावर सप्लाई (SMPS) और विभिन्न पोर्ट्स के बारे में पढ़ेंगे। साथ ही आप जानेंगे कि पावर बटन दबाने पर बूटिंग प्रक्रिया कैसे होती है और कंप्यूटर को सुरक्षित कैसे रखा जाता है।',
     en: 'From the outside, a computer looks like a simple box and screen, yet inside, many specialized parts collaborate seamlessly. In this chapter, we study the difference between hardware and software, the internal design of the CPU, the motherboard, power supply (SMPS), and common ports. You will also learn exactly what happens during booting after you press the power button and how to keep your system healthy.',
+    simpleHi: 'चलिए अब कंप्यूटर के अंदर झांकते हैं! बाहर से तो ये बस एक बॉक्स और स्क्रीन लगता है, पर अंदर ढेर सारे छोटे-बड़े हिस्से मिलकर टीम की तरह काम करते हैं। इस चैप्टर में हम बिल्कुल आसान भाषा में CPU, Motherboard, Power Supply, पीछे वाले Ports, और बटन दबाने पर स्क्रीन चालू होने (Booting) तक का सफर समझेंगे — कोई भारी थ्योरी नहीं!',
+    simpleEn: 'Let\'s peek inside the computer! Outside it looks like a plain box and screen, yet inside several parts work together like a team. Here we will casually explore the CPU, motherboard, power supply, everyday ports, and what happens right after you press the power button — keeping every technical term super simple.',
   ),
   durationMinutes: 80,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'एक कंप्यूटर तभी कार्य करता है जब हार्डवेयर और सॉफ्टवेयर दोनों मिलकर काम करें। हार्डवेयर वे सभी यांत्रिक और इलेक्ट्रॉनिक भाग हैं जिन्हें हम देख और छू सकते हैं — जैसे मॉनिटर, कीबोर्ड, मदरबोर्ड और हार्ड डिस्क। सॉफ्टवेयर उन डिजिटल निर्देशों (Programs) का संग्रह है जो हार्डवेयर को संचालित करते हैं। अकेला हार्डवेयर एक खाली शरीर है और अकेला सॉफ्टवेयर बिना शरीर के विचार।',
         en: 'A computer works only when hardware and software cooperate. Hardware covers all mechanical and electronic parts you can physically see and touch — such as the monitor, keyboard, motherboard, and hard disk. Software is the set of digital instructions (programs) that tell hardware how to operate. Hardware alone is an empty shell, while software alone has no physical body to run on.',
+        simpleHi: 'कंप्यूटर को मोबाइल फोन जैसा समझिए: फोन की बॉडी, स्क्रीन और बैटरी Hardware है (जिसे छू सकते हो)। पर बिना Apps और Android के वो बस एक कांच का टुकड़ा है! वही Apps और Windows Software हैं। दोनों मिलें तभी कंप्यूटर चलता है।',
+        simpleEn: 'Compare a PC to your phone: the body, screen, and battery are Hardware (you can touch them). Without apps and Android/Windows, it is just a dead slab! Those apps are Software. Only when both team up does the computer actually work.',
       ),
       keyPoints: [
         BilingualText(
@@ -50,6 +54,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर कैबिनेट (System Unit) के अंदर सुरक्षित रूप से लगे पुर्जे आंतरिक हार्डवेयर कहलाते हैं, जैसे CPU, RAM, मदरबोर्ड, SMPS और SSD/HDD। वहीं वे उपकरण जो केबल या वायरलेस तकनीक से बाहर जुड़ते हैं, बाहरी या पेरिफेरल हार्डवेयर कहलाते हैं, जैसे कीबोर्ड, माउस, मॉनिटर, प्रिंटर और स्पीकर।',
         en: 'Parts safely mounted inside the computer cabinet (system unit) are called internal hardware — including the CPU, RAM, motherboard, SMPS, and SSD/HDD. Devices attached outside via cables or wireless links are external or peripheral hardware — such as the keyboard, mouse, monitor, printer, and speakers.',
+        simpleHi: 'बड़ा आसान फर्क है: जो पुर्जे CPU डिब्बे के अंदर बंद रहते हैं (CPU चिप, RAM, Motherboard, Hard Disk/SSD) वो Internal Hardware हैं। और जो बाहर तार या Bluetooth से जुड़ते हैं (Keyboard, Mouse, Monitor, Printer, Speaker) वो External यानी बाहरी Hardware हैं।',
+        simpleEn: 'Super easy split: parts hidden safely inside the case (CPU chip, RAM, motherboard, SSD/HDD) are Internal Hardware. Things you plug in from the outside (keyboard, mouse, monitor, printer, speakers) are External Hardware.',
       ),
       keyPoints: [
         BilingualText(
@@ -72,6 +78,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'सॉफ्टवेयर को उसके उद्देश्य के आधार पर तीन मुख्य श्रेणियों में बांटा जाता है। सिस्टम सॉफ्टवेयर (जैसे Windows, Linux) पूरे कंप्यूटर को नियंत्रित करता है और अन्य ऐप्स को चलने का प्लेटफॉर्म देता है। एप्लीकेशन सॉफ्टवेयर (जैसे MS Word, Paint, Chrome) उपयोगकर्ता के विशेष काम करता है। यूटिलिटी सॉफ्टवेयर (जैसे Antivirus, Disk Cleanup) सिस्टम के रखरखाव व सुरक्षा में मदद करता है।',
         en: 'Software is classified into three primary categories by purpose. System software (such as Windows or Linux) manages the hardware and provides a platform for other programs. Application software (such as MS Word, Paint, or Chrome) helps users complete specific tasks. Utility software (such as antivirus tools and Disk Cleanup) handles maintenance, optimization, and protection.',
+        simpleHi: 'सॉफ्टवेयर तीन तरह के होते हैं। पहला System Software (जैसे Windows) — ये पूरे कंप्यूटर का मैनेजर है, बिना इसके कुछ नहीं चलता। दूसरा Application Software (जैसे MS Word, Chrome, Paint) — ये आपके काम के ऐप्स हैं। और तीसरा Utility Software (जैसे Antivirus, Disk Cleanup) — ये कंप्यूटर की साफ-सफाई और सुरक्षा का ध्यान रखता है।',
+        simpleEn: 'Software falls into three handy buckets: System Software (like Windows) runs the whole PC. Application Software (like MS Word, Chrome, or Paint) helps you do your specific jobs. Utility Software (like Antivirus or Disk Cleanup) keeps the PC clean and safe.',
       ),
       keyPoints: [
         BilingualText(
@@ -98,6 +106,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'CPU को कंप्यूटर का मस्तिष्क (Brain of the Computer) कहा जाता है। यह एक छोटी सिलिकॉन चिप होती है जो मदरबोर्ड के प्रोसेसर सॉकेट में लगी रहती है। सभी निर्देशों को पढ़ना, डिकोड करना, गणना करना और पूरे सिस्टम में डेटा का प्रवाह नियंत्रित करना CPU की जिम्मेदारी है। इसकी गति को गीगाहर्ट्ज (GHz) में मापा जाता है।',
         en: 'The CPU is famously called the brain of the computer. It is a compact silicon microprocessor mounted in the processor socket on the motherboard. Every instruction is fetched, decoded, and executed inside the CPU, which also coordinates data flow across the entire machine. CPU speed is typically measured in gigahertz (GHz).',
+        simpleHi: 'लोग अक्सर बाहर रखे बड़े बॉक्स को ही CPU बोल देते हैं, पर असली CPU तो अंदर लगी एक छोटी-सी चिप (Processor) होती है! यही कंप्यूटर का दिमाग है। सारे जोड़-घटाव, फैसले और आदेश यहीं प्रोसेस होते हैं। बाजार में आपने Intel Core i3/i5 या AMD Ryzen के नाम सुने होंगे — वे सब CPU ही हैं।',
+        simpleEn: 'Many beginners call the whole tower the "CPU", but the real CPU is just a small square chip inside! It is the computer\'s brain — handling all thinking and calculations. When you hear names like Intel Core i3/i5 or AMD Ryzen while buying a laptop, that is the CPU.',
       ),
       keyPoints: [
         BilingualText(
@@ -120,6 +130,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'ALU (Arithmetic Logic Unit) सभी गणितीय गणनाएं (+, −, ×, ÷) और तार्किक तुलनाएं (<, >, =, AND, OR) करती है। CU (Control Unit) एक ट्रैफिक पुलिस की तरह कार्य करती है — यह बताती है कि कौन-सा डेटा कब और किस भाग में जाएगा। रजिस्टर CPU के अंदर सबसे तेज छोटी मेमोरी होती है जो तुरंत उपयोग होने वाले डेटा और निर्देशों को क्षणभर रखती है।',
         en: 'The ALU (Arithmetic Logic Unit) performs all arithmetic calculations (+, −, ×, ÷) and logical comparisons (<, >, =, AND, OR). The CU (Control Unit) acts like a traffic controller, directing data and timing signals to the right hardware units. Registers are tiny, ultra-fast memory slots right inside the CPU holding the active data and instructions being executed.',
+        simpleHi: 'CPU के अंदर तीन खास वर्कर होते हैं: ALU (गणित वाला दोस्त) जो सारा हिसाब और तुलना करता है, CU (ट्रैफिक पुलिस) जो बताता है कि कौन-सा डेटा किधर जाएगा, और Registers (छोटी जेब) जहाँ तुरंत काम आने वाला नंबर पल भर के लिए रखा जाता है। बस इतनी सी बात है!',
+        simpleEn: 'Inside the CPU sit three helpers: the ALU does all the math and comparisons, the CU acts like a traffic cop telling data where to go, and Registers are tiny pockets holding the numbers being used right this second.',
       ),
       example: BilingualText(
         hi: 'जब आप जांचते हैं कि छात्र के अंक 40 से अधिक हैं या नहीं, तो यह तार्किक तुलना ALU करती है और परिणाम स्क्रीन तक भेजने का आदेश CU देती है।',
@@ -136,6 +148,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'मदरबोर्ड (Mainboard या System Board) कंप्यूटर का सबसे बड़ा प्रिंटेड सर्किट बोर्ड (PCB) है। इसे कंप्यूटर की रीढ़ की हड्डी भी कहा जाता है क्योंकि CPU, RAM, स्टोरेज ड्राइव, ग्राफिक्स कार्ड और सभी बाहरी पोर्ट्स इसी से जुड़ते हैं। इसमें मौजूद छोटी CMOS बैटरी तब भी सिस्टम की तारीख और समय याद रखती है जब कंप्यूटर बंद रहता है।',
         en: 'The motherboard (also called mainboard or system board) is the largest printed circuit board (PCB) inside the cabinet. It acts as the backbone of the computer because the CPU, RAM, storage drives, expansion cards, and external ports all connect to it. A small coin-shaped CMOS battery keeps the system clock and BIOS settings alive even when power is turned off.',
+        simpleHi: 'Motherboard को कंप्यूटर की मेन प्लेट या रीढ़ की हड्डी समझिए। अंदर का हर बड़ा हिस्सा — CPU, RAM, Hard Disk/SSD और पीछे वाले USB/HDMI पोर्ट — सब इसी हरे-नीले बोर्ड से जुड़ते हैं। इसमें घड़ी के सेल जैसी एक छोटी CMOS बैटरी भी होती है, इसी वजह से बंद कंप्यूटर में भी तारीख और समय सही रहता है!',
+        simpleEn: 'Think of the Motherboard as the main backbone board inside the PC. The CPU, RAM, SSD/HDD, and back ports all plug into it so they can talk to one another. It even holds a tiny coin-shaped CMOS battery — that is why your PC still knows the right date and time after being unplugged!',
       ),
       keyPoints: [
         BilingualText(
@@ -166,6 +180,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'मदरबोर्ड पर बनी पतली तांबे की विद्युत लाइनें जो CPU, मेमोरी और अन्य उपकरणों के बीच डेटा ले जाती हैं, बस (Bus) कहलाती हैं। डेटा बस वास्तविक डेटा को दोनों दिशाओं में ले जाती है। एड्रेस बस यह बताती है कि डेटा किस मेमोरी स्थान से लाना या रखना है। कंट्रोल बस पूरे सिस्टम में नियंत्रण सिग्नल भेजती है।',
         en: 'The thin electrical pathways etched onto the motherboard that transfer signals between the CPU, memory, and devices are called buses. The Data Bus carries actual data both ways. The Address Bus specifies the exact memory location to read or write. The Control Bus transmits timing and command signals across components.',
+        simpleHi: 'इस नाम से डरिए मत! Bus बस तारों का रास्ता है जिससे डेटा अंदर जाता और बाहर आता है। Motherboard पर पतली-पतली लाइनें बनी होती हैं: Data Bus असली सामान (डेटा) ढोती है, Address Bus पता बताती है कि कहां जाना है, और Control Bus सिग्नल (कब रुकना है, कब चलना है) देती है।',
+        simpleEn: 'Don\'t let the fancy name fool you — a bus is just a set of tiny wire highways on the motherboard carrying data between parts! The Data Bus moves the actual data, the Address Bus carries the location (like a house address), and the Control Bus sends go/stop signals.',
       ),
       keyPoints: [
         BilingualText(
@@ -192,6 +208,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'दीवार के सॉकेट से आने वाली उच्च वोल्टेज बिजली AC (Alternating Current) होती है, जबकि कंप्यूटर के नाजुक सर्किट कम वोल्टेज DC (Direct Current) पर चलते हैं। SMPS (Switched-Mode Power Supply) AC को सुरक्षित DC वोल्टेज (+3.3V, +5V, +12V) में बदलता है। वहीं UPS (Uninterruptible Power Supply) बिजली जाने पर कुछ मिनट बैटरी बैकअप देता है ताकि आप फाइल सहेज सकें।',
         en: 'Wall outlets supply high-voltage AC (Alternating Current), while delicate computer circuits require low-voltage DC (Direct Current). The SMPS (Switched-Mode Power Supply) converts AC into regulated DC voltages (+3.3V, +5V, +12V). Meanwhile, a UPS (Uninterruptible Power Supply) delivers temporary battery backup during outages so you can save work and shut down safely.',
+        simpleHi: 'दीवार से आने वाली बिजली बहुत तेज (AC) होती है; सीधी लगाओगे तो कंप्यूटर के नाजुक हिस्से जल जाएंगे! SMPS बिल्कुल फोन चार्जर जैसा काम करता है — वो तेज AC बिजली को सही और हल्की DC बिजली में बदलता है। और UPS एक छोटी इन्वर्टर बैटरी है, ताकि लाइट जाने पर कंप्यूटर अचानक बंद न हो और आप फाइल सेव कर पाएं।',
+        simpleEn: 'Power from the wall socket (AC) is too strong for delicate PC chips. The SMPS acts like a built-in charger — turning high-voltage AC into safe, gentle DC power. A UPS is a mini backup battery that keeps your desktop on for a few minutes when power cuts out, giving you time to save and shut down.',
       ),
     ),
     NoteSection(
@@ -204,6 +222,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर का पावर बटन दबाने से लेकर ऑपरेटिंग सिस्टम (जैसे Windows) के डेस्कटॉप स्क्रीन तक आने की पूरी प्रक्रिया को बूटिंग (Booting) कहते हैं। यह दो प्रकार की होती है: Cold Boot (पूरी तरह बंद कंप्यूटर को पहली बार चालू करना) और Warm Boot (चलते हुए कंप्यूटर को Restart करना)।',
         en: 'The entire startup sequence from pressing the power button until the operating system desktop appears is called booting. There are two types: Cold Boot (starting a completely powered-off computer) and Warm Boot (restarting a computer that is already running).',
+        simpleHi: 'जब आप पावर बटन दबाते हैं और Desktop स्क्रीन खुलने तक थोड़ा इंतजार करते हैं — उस पूरे चालू होने के प्रोसेस को Booting कहते हैं! पहले कंप्यूटर खुद चेक करता है कि RAM, कीबोर्ड वगैरह ठीक हैं या नहीं, फिर Windows लोड करता है। बंद PC चालू करना Cold Boot है, और Restart करना Warm Boot।',
+        simpleEn: 'Everything that happens between pressing the power button and seeing your desktop is called Booting. First the PC quickly checks its parts, then it loads Windows into memory. Turning on a completely off PC is a Cold Boot; clicking Restart is a Warm Boot.',
       ),
       steps: [
         BilingualText(
@@ -238,6 +258,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'CPU कैबिनेट के आगे और पीछे विभिन्न आकार के पोर्ट्स होते हैं जिनमें बाहरी उपकरण जोड़े जाते हैं। आजकल USB सबसे लोकप्रिय पोर्ट है जिससे कीबोर्ड, माउस, पेन ड्राइव और प्रिंटर जुड़ते हैं। मॉनिटर या प्रोजेक्टर के लिए HDMI व VGA तथा इंटरनेट केबल के लिए Ethernet (RJ-45) पोर्ट प्रयोग होता है।',
         en: 'The front and rear panels of a CPU cabinet provide ports for attaching external devices. USB is the most versatile port, connecting keyboards, mice, pen drives, and printers. HDMI and VGA carry display signals to monitors and projectors, while Ethernet (RJ-45) handles wired internet connections.',
+        simpleHi: 'Ports मतलब कंप्यूटर के वे छोटे छेद जिनमें आप केबल लगाते हैं! रोज़ की ज़रूरत में बस 4 नाम जान लीजिए: USB (पेन ड्राइव, कीबोर्ड, माउस के लिए), HDMI (मॉनिटर या TV के लिए — इसमें पिक्चर और आवाज दोनों जाती हैं), Audio Jack (हेडफोन के लिए), और इंटरनेट तार के लिए Ethernet। पुराना नीला VGA पोर्ट अब धीरे-धीरे कम हो रहा है।',
+        simpleEn: 'Ports are simply the sockets where you plug cables in! For everyday use, just spot the big four: USB (pen drive, mouse, keyboard), HDMI (monitor or TV — carries both picture and sound), the round Audio Jack (headphones), and Ethernet (wired internet cable). The old blue VGA port is mostly on older screens now.',
       ),
       keyPoints: [
         BilingualText(
@@ -272,6 +294,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'फर्मवेयर ऐसा स्थायी सॉफ्टवेयर है जो हार्डवेयर चिप के अंदर (जैसे BIOS/UEFI) पहले से सेव रहता है। वहीं डिवाइस ड्राइवर एक छोटे अनुवादक सॉफ्टवेयर की तरह होते हैं जो ऑपरेटिंग सिस्टम को बताते हैं कि किसी विशेष प्रिंटर, ग्राफिक्स कार्ड या साउंड कार्ड के साथ कैसे संवाद करना है।',
         en: 'Firmware is permanent low-level software embedded directly inside hardware chips (such as BIOS/UEFI). A device driver works like a translator program that teaches the operating system how to communicate properly with a specific printer, graphics card, or audio device.',
+        simpleHi: 'इसे दो शब्दों में याद रखिए: Firmware वो पक्का सॉफ्टवेयर है जो मशीन की चिप के अंदर कंपनी से पहले ही डला होता है (जैसे TV या BIOS में) — इसे हम आम तौर पर छेड़ते नहीं। और Driver एक दुभाषिए (translator) जैसा छोटा ऐप है, जो Windows को बताता है कि नया प्रिंटर या साउंड कार्ड कैसे चलाना है।',
+        simpleEn: 'Keep it simple: Firmware is built-in mini software already stamped inside a chip at the factory (you rarely touch it). A Driver is a tiny translator app that teaches Windows how to talk to a new printer, webcam, or speaker.',
       ),
       example: BilingualText(
         hi: 'यदि नया प्रिंटर कंप्यूटर से जोड़ने पर प्रिंट नहीं निकाल रहा, तो अक्सर उसका सही Printer Driver इंस्टॉल करना आवश्यक होता है।',
@@ -288,6 +312,8 @@ const Chapter basicCh02 = Chapter(
       content: BilingualText(
         hi: 'इंसान हिंदी, अंग्रेजी या संख्याएं (0–9) समझते हैं, लेकिन कंप्यूटर के सर्किट केवल दो स्थितियां पहचानते हैं — चालू (1 / ON) और बंद (0 / OFF)। इसी प्रणाली को बाइनरी संख्या प्रणाली कहते हैं। सबसे छोटी इकाई Bit (0 या 1) है और 8 Bits मिलकर 1 Byte बनाते हैं, जिससे एक अक्षर (जैसे "A") स्टोर होता है।',
         en: 'Humans read languages and decimal numbers (0–9), yet electronic circuits only recognize two voltage states — ON (1) and OFF (0). This two-digit language is the binary number system. A single binary digit is a Bit (0 or 1), and 8 Bits group together to form 1 Byte, enough to store one standard character such as "A".',
+        simpleHi: 'जैसे बिजली का स्विच या तो ON होता है या OFF — कंप्यूटर भी अंदर बस यही दो बातें समझता है: 1 (ON) और 0 (OFF)! इसे Binary कहते हैं। हर एक 0 या 1 को Bit बोलते हैं, और ऐसे 8 Bit मिलकर 1 Byte बनाते हैं। एक अक्षर जैसे "A" सेव करने में लगभग 1 Byte लगता है।',
+        simpleEn: 'Just like a light switch is only ON or OFF, computer circuits only understand two states: 1 (ON) and 0 (OFF). That language is called Binary! One single 0 or 1 is a Bit, and 8 Bits make 1 Byte — roughly enough space to hold one letter like "A".',
       ),
       keyPoints: [
         BilingualText(

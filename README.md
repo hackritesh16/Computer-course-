@@ -6,6 +6,16 @@
 
 Premium **iOS Liquid Glass** obsidian black-and-gold, 100% offline-first bilingual (Hindi + English) Flutter learning app for **Basic Computer Course**, **DCA**, and **ADCA** — built like a complete self-study computer education textbook.
 
+## Course Level Progression
+- **Basic Computer Course (Fundamentals)**: Essential everyday computer use — Windows, files/folders, Paint, Notepad, MS Word, safe internet/email/UPI, cyber safety, and practical shortcuts. Outdated hardware/history is kept strictly as brief background.
+- **DCA (Detailed Knowledge)**: Deeper technical concepts and tool mastery — number systems, Windows CLI/CMD, advanced Word (Mail Merge/Styles/TOC), Excel formulas/VLOOKUP/charts, PowerPoint Slide Master, MS Access RDBMS, networking, security/3-2-1 backup, office automation, and integrated labs.
+- **ADCA (Advanced Professional Knowledge)**: Industry workflows, complex practicals, and real-world projects — OS internals/virtualization, Advanced Excel dashboards/Macros, Tally Prime & GST, HTML5, CSS3 Flexbox/Grid, programming logic, SQL DBMS/Normalization, Photoshop design, PC assembly/troubleshooting, OSI/TCP-IP/CIDR networking, capstone projects, and career prep.
+
+## Dual Learning Style (`पढ़ाने का तरीका` — v3.1)
+Students can switch teaching style anytime in **Settings (`Profile`)** or right inside any chapter header (works 100% offline, persisted permanently & included in JSON backup/restore):
+- **Simple Natural Language (`आसान बोलचाल की भाषा`)** — **Default**: warm, face-to-face teacher style with natural Hindi/English, clear analogies, and exact English technical terms.
+- **Textbook Language (`किताबी भाषा`)**: formal academic definitions and detailed exam-ready explanations.
+
 ## Content Scale (All 36 Textbook Chapters)
 | Course | Chapters | Subtopics | MCQs | Fill Blanks | True/False | Short Q&A | Long Q&A | Practicals | Projects | Practical Qs | Glossary | Tables | Diagrams |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -15,6 +15,8 @@ const Chapter basicCh04 = Chapter(
   introduction: BilingualText(
     hi: 'जिस प्रकार मनुष्य याद रखने और बाद में उपयोग करने के लिए अपने मस्तिष्क व नोटबुक का सहारा लेता है, उसी प्रकार कंप्यूटर में भी डेटा व प्रोग्राम रखने के लिए मेमोरी और स्टोरेज होते हैं। इस अध्याय में हम Bit से Petabyte तक की मापन इकाइयों, अस्थायी RAM बनाम स्थायी ROM, तेज कैश मेमोरी, HDD व आधुनिक SSD, तथा पेन ड्राइव और क्लाउड स्टोरेज को सरल भाषा में समझेंगे।',
     en: 'Just as humans rely on both short-term mental recall and notebooks to save notes for later, computers depend on memory and storage. In this chapter, we learn memory units from Bit to Petabyte, volatile RAM versus non-volatile ROM, high-speed cache, HDDs and modern SSDs, pen drives, optical discs, and cloud storage — explained clearly for beginners.',
+    simpleHi: 'फोन या लैपटॉप खरीदते वक्त आप हमेशा पूछते हो ना — "RAM कितनी है? स्टोरेज कितना है?" इस चैप्टर में वही असल ज़िंदगी की सबसे जरूरी बातें साफ होंगी! हम Bit से GB/TB तक नापना सीखेंगे, RAM और SSD vs HDD का फर्क जानेंगे, और Pen Drive व Google Drive जैसी Cloud Storage का सही इस्तेमाल समझेंगे। Floppy या Tape जैसे पुराने आइटम अब काम के नहीं रहे, इसलिए फोकस आज के उपकरणों पर रहेगा।',
+    simpleEn: 'Whenever you shop for a phone or laptop, the first question is always: "How much RAM and storage?" This chapter makes that crystal clear! We will focus on everyday essentials — RAM, SSD vs HDD, Pen Drives, Cloud Drives (like Google Drive), and how to understand MB/GB/TB — while noting that old Floppy disks and tapes are long outdated.',
   ),
   durationMinutes: 85,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर में हर काम के लिए डेटा को तुरंत उपलब्ध कराना और काम पूरा होने के बाद उसे सुरक्षित सहेजना दोनों जरूरी हैं। इसलिए सिस्टम दो तरह के भंडारण रखता है: तेज अस्थायी मेमोरी (RAM) जो चलते समय काम करती है, और बड़ी स्थायी स्टोरेज (HDD/SSD) जो फाइलों, फोटो और सॉफ्टवेयर को बिजली बंद होने के बाद भी सुरक्षित रखती है।',
         en: 'Computers must both access active data instantly and preserve files safely long term. To balance speed and capacity, systems combine fast working memory (RAM) for running apps with large permanent storage (HDD/SSD) that retains files, photos, and programs even when power is switched off.',
+        simpleHi: 'कंप्यूटर में याददाश्त दो तरह की होती है। एक स्टडी टेबल जैसी (RAM) — जो काम अभी चल रहा है, वो फटाफट सामने रहता है। दूसरी अलमारी जैसी (SSD या HDD) — जहाँ आपकी फोटो, वीडियो और फाइलें हमेशा के लिए सुरक्षित रखी रहती हैं, भले ही बिजली बंद हो जाए!',
+        simpleEn: 'Think of computer memory like your study room: RAM is your desk (holding whatever you are working on right now), while your SSD or HDD is your bookshelf (keeping all your files, photos, and apps safe even when the PC is switched off).',
       ),
       example: BilingualText(
         hi: 'आपकी स्टडी टेबल RAM जैसी है (तुरंत काम के लिए) और किताबों की अलमारी Hard Disk/SSD जैसी है (स्थायी भंडारण के लिए)।',
@@ -44,6 +48,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर मेमोरी की क्षमता बाइनरी गुणकों (1024 = 2^10) के आधार पर मापी जाती है। सबसे छोटी इकाई Bit (0 या 1) है। एक सामान्य टेक्स्ट अक्षर 1 Byte जगह लेता है, एक हाई-क्वालिटी फोटो कुछ MB की होती है और पूरी फिल्म कुछ GB की होती है। आजकल लैपटॉप की स्टोरेज 512 GB या 1 TB (Terabyte) आम है।',
         en: 'Computer memory capacity is traditionally measured using binary multiples of 1024 (2^10). The smallest unit is a Bit (0 or 1). One plain character consumes about 1 Byte, a sharp photo uses a few megabytes (MB), and an HD movie uses a few gigabytes (GB). Modern laptops commonly include 512 GB or 1 TB of storage.',
+        simpleHi: 'जैसे वजन ग्राम-किलो में नापते हैं, वैसे डेटा MB, GB और TB में नापते हैं। अंदाजा लगाइए: 1 अक्षर = 1 Byte, एक साफ फोटो या गाना = कुछ MB, पूरी HD फिल्म = 1–3 GB। आजकल Windows में "This PC" खोलकर आप खुद देख सकते हैं कि आपकी C: और D: ड्राइव में कितने GB खाली बचे हैं! 1024 MB = 1 GB और 1024 GB = 1 TB।',
+        simpleEn: 'Just like we measure weight in grams and kilos, we measure storage in MB, GB, and TB. Rough guide: one letter is 1 Byte, a clear photo or song is a few MB, and an HD movie is a couple of GB. Open "This PC" in Windows anytime to see how many GB remain free on your drives!',
       ),
       keyPoints: [
         BilingualText(
@@ -70,6 +76,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'प्राथमिक मेमोरी (Primary/Main Memory) सीधे CPU से जुड़ी होती है और बहुत तेज होती है, लेकिन इसकी क्षमता सीमित व कीमत अधिक होती है (जैसे RAM, ROM)। द्वितीयक मेमोरी (Secondary Storage) स्थायी, सस्ती और बहुत बड़ी क्षमता वाली होती है, जिसका उपयोग डेटा व ऐप्स को वर्षों सुरक्षित रखने के लिए होता है (जैसे HDD, SSD, पेन ड्राइव)।',
         en: 'Primary (main) memory connects directly to the CPU for rapid access, though it is smaller and pricier per gigabyte (RAM, ROM). Secondary storage is permanent, affordable, and spacious, designed to keep files, videos, and software safely for years (HDD, SSD, USB flash drives).',
+        simpleHi: 'Primary Memory (RAM, ROM) सीधे CPU से जुड़ी रहती है — बहुत तेज होती है पर छोटी (जैसे 8 GB/16 GB RAM)। Secondary Storage (SSD, HDD, Pen Drive) बड़ी और सस्ती होती है (जैसे 512 GB या 1 TB) — यहीं आपकी सारी फाइलें, फोटो और गाने सालों-साल सेव रहते हैं।',
+        simpleEn: 'Primary Memory (RAM, ROM) sits right beside the CPU — super fast, smaller in size. Secondary Storage (SSD, HDD, Pen Drive) is huge, cheaper, and permanent — that is where your files, movies, and apps stay safely for years.',
       ),
     ),
     NoteSection(
@@ -82,6 +90,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'RAM को Read/Write या मुख्य कार्य मेमोरी कहते हैं। जो भी प्रोग्राम, ब्राउज़र टैब या फाइल आप अभी खोलते हैं, वह पहले स्टोरेज से RAM में आती है ताकि CPU उसे तुरंत प्रोसेस कर सके। RAM Volatile (अस्थायी) होती है — यानी बिजली बंद होते ही या बिना सेव किए रीस्टार्ट होने पर इसका सारा डेटा मिट जाता है।',
         en: 'RAM is the computer\'s fast Read/Write working memory. Every app, browser tab, or document you open loads into RAM so the CPU can process it instantaneously. RAM is volatile — meaning all unsaved data inside it vanishes immediately if power is cut or the system restarts.',
+        simpleHi: 'RAM आपके कंप्यूटर का "वर्क डेस्क" है! जब आप एक साथ Chrome, MS Word और YouTube खोलते हो तो ये सब RAM में खुलते हैं। जितनी बड़ी RAM (आजकल कम से कम 8 GB, बढ़िया के लिए 16 GB), उतने ही ज्यादा ऐप बिना हैंग हुए चलेंगे! बस याद रखो — RAM अस्थायी (Volatile) होती है; बिना Save किए लाइट गई तो उस पर किया काम उड़ जाएगा!',
+        simpleEn: 'RAM is your PC\'s active workspace! Every open app and Chrome tab sits in RAM. More RAM (8 GB minimum today, 16 GB is smooth) means you can run many apps together without freezing. Just remember RAM is temporary (volatile) — if power cuts before you hit Save, unsaved work is gone!',
       ),
       keyPoints: [
         BilingualText(
@@ -104,6 +114,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'RAM मुख्य रूप से दो प्रकार की होती है: SRAM (Static RAM) और DRAM (Dynamic RAM)। SRAM अधिक तेज और महंगी होती है, इसे बार-बार रिफ्रेश नहीं करना पड़ता और यह मुख्यतः CPU की कैश मेमोरी बनाने में प्रयुक्त होती है। DRAM सस्ती व सघन होती है जिसे बार-बार रिफ्रेश करना पड़ता है — हमारे कंप्यूटर की मुख्य RAM स्टिक DRAM (DDR4/DDR5) होती है।',
         en: 'RAM comes in two main forms: SRAM (Static RAM) and DRAM (Dynamic RAM). SRAM is faster, pricier, needs no constant refreshing, and is used to build CPU cache. DRAM is cheaper and denser, needs periodic refreshing, and serves as the main RAM modules inside desktops and laptops (DDR4/DDR5).',
+        simpleHi: 'बस एक लाइन में समझ लें: RAM के दो टाइप होते हैं — SRAM (सुपर तेज व महंगी, CPU के अंदर Cache बनाने में काम आती है) और DRAM (हमारे PC या लैपटॉप की असल RAM स्टिक, जैसे DDR4 या DDR5)। रोज़ के इस्तेमाल में जब आप 8 GB RAM खरीदते हैं, तो वो DRAM ही होती है!',
+        simpleEn: 'Here is the short version: SRAM is ultra-fast and pricey (used as tiny Cache inside the CPU), while DRAM is the everyday RAM stick (DDR4/DDR5) installed in your desktop or laptop.',
       ),
     ),
     NoteSection(
@@ -116,6 +128,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'ROM एक Non-Volatile (स्थायी) प्राथमिक मेमोरी है, जिसका अर्थ है कि बिजली बंद रहने पर भी इसमें लिखा डेटा कभी नहीं मिटता। सामान्य उपयोगकर्ता इसमें बार-बार बदलाव नहीं कर सकते। कंप्यूटर को चालू करने वाले महत्वपूर्ण निर्देश (BIOS/UEFI फर्मवेयर और POST) निर्माण के समय ही ROM चिप में स्थायी रूप से सहेज दिए जाते हैं।',
         en: 'ROM is non-volatile primary memory, meaning its contents stay intact even without power. Normal users cannot casually overwrite it. Essential startup instructions — such as BIOS/UEFI firmware and POST routines — are stored permanently inside ROM chips.',
+        simpleHi: 'ROM एक पक्की तिजोरी जैसी मेमोरी है — बिजली जाए या आए, इसका डेटा कभी नहीं मिटता! कंपनी वाले इसमें कंप्यूटर चालू करने वाले जरूरी निर्देश (BIOS) पहले ही लिखकर दे देते हैं। आम यूजर इसमें रोज़ कुछ सेव नहीं करते, वो काम Hard Disk/SSD का है।',
+        simpleEn: 'ROM is permanent memory — turning off power never wipes it. The maker stores essential startup instructions (BIOS) inside it before you even buy the PC. You don\'t save your photos in ROM; it only helps your computer wake up properly.',
       ),
       keyPoints: [
         BilingualText(
@@ -142,6 +156,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'CPU की कार्यगति RAM की तुलना में कहीं अधिक तेज होती है। इस गति अंतर को पाटने के लिए दोनों के बीच बहुत तेज कैश मेमोरी (L1, L2, L3 Cache) रखी जाती है। इसमें वह डेटा और निर्देश रखे जाते हैं जिनका CPU बार-बार उपयोग कर रहा होता है, जिससे पूरा कंप्यूटर काफी तेज महसूस होता है।',
         en: 'CPUs process instructions far faster than regular RAM can supply them. Cache memory (L1, L2, L3) bridges this speed gap by keeping frequently used data and instructions right next to the CPU cores, boosting overall responsiveness dramatically.',
+        simpleHi: 'Cache मेमोरी को जेब में रखे जरूरी सामान जैसा समझिए! बार-बार अलमारी (SSD) या मेज (RAM) तक जाने के बजाय, CPU बार-बार काम आने वाला डेटा बिल्कुल पास ही Cache में रख लेता है। इससे कंप्यूटर तुरंत रिस्पॉन्स देता है।',
+        simpleEn: 'Cache is like keeping your most-used pen right in your shirt pocket! Instead of walking back to RAM repeatedly, the CPU keeps frequently needed data right beside it in Cache so everything feels snappy.',
       ),
       keyPoints: [
         BilingualText(
@@ -160,6 +176,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'हार्ड डिस्क ड्राइव (HDD) में घूमती हुई चुंबकीय प्लेटें (Platters) और Read/Write हेड होते हैं जो डेटा स्टोर करते हैं। यह कम कीमत में बड़ी स्टोरेज (1 TB–4 TB+) देती है, लेकिन इसमें घूमने वाले यांत्रिक पुर्जे होने के कारण यह SSD से धीमी और गिरने पर नाजुक होती है। फ्लॉपी डिस्क (1.44 MB) अब पुरानी हो चुकी है और मैग्नेटिक टेप बड़े सर्वर बैकअप के काम आता है।',
         en: 'A Hard Disk Drive (HDD) stores data magnetically on spinning metallic platters read by a moving arm. HDDs deliver huge capacity (1 TB–4 TB+) at low cost, yet moving mechanical parts make them slower and sensitive to drops. Floppy disks (1.44 MB) are obsolete today, while magnetic tape still serves massive enterprise backups.',
+        simpleHi: 'सीधी बात: Floppy Disk (जिसमें एक फोटो भी नहीं आती थी!) और Magnetic Tape अब आम लोगों के लिए बिल्कुल पुराने (outdated) हो चुके हैं — इन्हें बस इतिहास के तौर पर जान लीजिए। आज की असली चुंबकीय ड्राइव है HDD (Hard Disk Drive): सस्ते में ढेर सारी जगह (1 TB–4 TB), पर अंदर घूमने वाली डिस्क होने की वजह से यह SSD से धीमी होती है और झटके से खराब हो सकती है।',
+        simpleEn: 'Let\'s be honest: Floppy disks (tiny 1.44 MB — smaller than one photo!) and magnetic tapes are completely outdated for everyday users. The classic drive still seen for cheap bulk storage is the HDD (Hard Disk Drive) — great for storing terabytes of movies/backups, though slower and more delicate than an SSD because it has spinning parts inside.',
       ),
     ),
     NoteSection(
@@ -172,6 +190,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'SSD (Solid State Drive) आधुनिक कंप्यूटरों की सबसे लोकप्रिय स्थायी ड्राइव है। इसमें कोई घूमने वाला पुर्जा नहीं होता, बल्कि डेटा इलेक्ट्रॉनिक फ्लैश मेमोरी चिप में स्टोर होता है। इसलिए SSD में कंप्यूटर कुछ ही सेकंड में बूट होता है, आवाज नहीं होती और झटके लगने पर डेटा सुरक्षित रहता है। पेन ड्राइव (USB Flash Drive) और SD/MicroSD कार्ड भी इसी तकनीक के पोर्टेबल रूप हैं।',
         en: 'An SSD (Solid State Drive) is the modern replacement for HDDs. Having no moving parts, it stores data on fast flash memory chips — enabling seconds-fast boot times, silent operation, and better shock resistance. USB pen drives and SD/MicroSD cards use the same portable flash technology.',
+        simpleHi: 'नया लैपटॉप लेते वक्त हमेशा SSD वाला ही चुनना! SSD में कोई घूमने वाला पुर्जा नहीं होता, इसलिए Windows बस कुछ सेकंड में चालू हो जाता है, आवाज नहीं आती और फाइलें पलक झपकते खुलती हैं। HDD के मुकाबले यह बहुत तेज और मजबूत है। और आपकी जेब वाली Pen Drive व फोन का Memory Card भी इसी Flash चिप तकनीक से बने हैं!',
+        simpleEn: 'Pro tip when buying a PC or laptop: always pick an SSD! With zero moving parts, Windows boots in seconds, apps open instantly, and it runs completely silent. Your pocket Pen Drive and phone Memory Card use this exact same flash memory technology for easy everyday file carrying.',
       ),
     ),
     NoteSection(
@@ -184,6 +204,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'ऑप्टिकल डिस्क गोल प्लास्टिक की चमकदार डिस्क होती हैं जिन्हें लेजर किरणों से पढ़ा व लिखा जाता है। CD की क्षमता लगभग 700 MB होती है, DVD की 4.7 GB (सिंगल लेयर) और Blu-ray डिस्क की 25 GB से 50 GB तक होती है। आजकल पेन ड्राइव और ऑनलाइन स्ट्रीमिंग के कारण इनका उपयोग कम हो गया है।',
         en: 'Optical discs are shiny circular plastic media read and written using laser beams. Standard CDs store around 700 MB, single-layer DVDs hold 4.7 GB, and Blu-ray discs reach 25 GB to 50 GB. Though largely overtaken by flash drives and streaming today, they remain key exam topics.',
+        simpleHi: 'चमकीली गोल CD (लगभग 700 MB) और DVD (4.7 GB) अब बहुत कम दिखती हैं — इनकी जगह Pen Drive और ऑनलाइन वीडियो स्ट्रीमिंग ने ले ली है। फिर भी एग्जाम में इनका साइज जरूर पूछते हैं, इसलिए CD = 700 MB, DVD = 4.7 GB और Blu-ray = 25–50 GB बस याद रख लीजिए!',
+        simpleEn: 'Shiny CDs (700 MB) and DVDs (4.7 GB) are mostly retired today thanks to Pen Drives and streaming. Still, exams love asking their sizes — so just keep CD = 700 MB, DVD = 4.7 GB, and Blu-ray = 25–50 GB in the back of your mind!',
       ),
     ),
     NoteSection(
@@ -196,6 +218,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'क्लाउड स्टोरेज का अर्थ है अपनी फाइलों को केवल कंप्यूटर की हार्ड डिस्क पर रखने के बजाय इंटरनेट के माध्यम से सुरक्षित ऑनलाइन सर्वरों पर सहेजना। Google Drive, Microsoft OneDrive और Dropbox इसके प्रसिद्ध उदाहरण हैं। इससे आप किसी भी फोन या कंप्यूटर से कभी भी अपनी फाइलें एक्सेस और शेयर कर सकते हैं तथा कंप्यूटर खराब होने पर भी डेटा सुरक्षित रहता है।',
         en: 'Cloud storage lets you save files on secure remote servers over the internet rather than relying only on your local drive. Popular services include Google Drive, Microsoft OneDrive, and Dropbox. You can access, sync, and share files from any device anywhere — protecting your work even if your PC is lost or damaged.',
+        simpleHi: 'Cloud Drive मतलब इंटरनेट पर आपकी अपनी सुरक्षित अलमारी — जैसे Google Drive या Microsoft OneDrive! इसका सबसे बड़ा फायदा ये है कि अगर आपका फोन या लैपटॉप खराब भी हो जाए, तो भी आपके जरूरी फोटो और डॉक्यूमेंट सुरक्षित रहते हैं और कहीं से भी दूसरे फोन पर खुल जाते हैं। बस इंटरनेट और पासवर्ड की जरूरत है!',
+        simpleEn: 'Cloud Drive is like your personal online locker — think Google Drive or OneDrive! Save important documents and photos there over the internet, and you can open them from any phone or PC anytime. Even if your laptop breaks or gets lost, your files stay safe!',
       ),
       advantages: [
         BilingualText(
@@ -224,6 +248,8 @@ const Chapter basicCh04 = Chapter(
       content: BilingualText(
         hi: 'जब RAM भर जाती है तो ऑपरेटिंग सिस्टम हार्ड डिस्क/SSD का एक छोटा हिस्सा अस्थायी रूप से RAM की तरह उपयोग करता है, जिसे वर्चुअल मेमोरी कहते हैं। महत्वपूर्ण फाइलों को नुकसान से बचाने के लिए नियमित बैकअप (3-2-1 नियम: 3 प्रतियां, 2 अलग माध्यम, 1 ऑफ-साइट/क्लाउड) लेना चाहिए। पेन ड्राइव सीधे न खींचें — हमेशा "Safely Remove Hardware" विकल्प का प्रयोग करें।',
         en: 'When RAM fills up, the operating system temporarily borrows a slice of your SSD/HDD as virtual memory to keep apps running. To safeguard important work, follow regular backups (such as keeping a local copy plus a cloud copy). Never yank a USB flash drive mid-transfer — always click "Safely Remove Hardware" first.',
+        simpleHi: 'स्टोरेज की 3 स्मार्ट आदतें अपनाइए: 1) जब RAM भर जाती है तो Windows थोड़ी मदद SSD/HDD से लेता है (इसे Virtual Memory कहते हैं), इसलिए C: ड्राइव को बिल्कुल फुल मत होने दीजिए। 2) जरूरी फाइलों की एक कॉपी हमेशा Cloud Drive या Pen Drive में रखिए। 3) काम खत्म होने पर Pen Drive सीधे मत खींचिए — राइट-क्लिक करके Eject / Safely Remove दबाइए ताकि फाइल खराब न हो!',
+        simpleEn: 'Three smart everyday habits: 1) Don\'t fill your main C: drive completely — Windows borrows a little free space when RAM gets tight (Virtual Memory). 2) Keep backups of important files on a Cloud Drive or Pen Drive. 3) Always click Eject / Safely Remove before unplugging a Pen Drive so files never corrupt!',
       ),
     ),
   ],

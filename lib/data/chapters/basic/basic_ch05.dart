@@ -15,6 +15,8 @@ const Chapter basicCh05 = Chapter(
   introduction: BilingualText(
     hi: 'ऑपरेटिंग सिस्टम (OS) किसी भी कंप्यूटर या स्मार्टफोन का सबसे महत्वपूर्ण सिस्टम सॉफ्टवेयर है। बिना OS के कंप्यूटर हार्डवेयर सिर्फ बिजली से चलने वाले पुर्जों का ढेर है। इस अध्याय में हम समझेंगे कि OS उपयोगकर्ता और हार्डवेयर के बीच सेतु की तरह कैसे काम करता है, और विश्व के सबसे लोकप्रिय डेस्कटॉप ऑपरेटिंग सिस्टम Windows में डेस्कटॉप, फाइल, फोल्डर, Recycle Bin व प्रमुख टूल्स का उपयोग कैसे करते हैं।',
     en: 'The operating system (OS) is the most essential system software on any computer or smartphone. Without an OS, hardware is simply a silent collection of electronic parts. In this chapter, we learn how an OS bridges users and hardware, compare CLI and GUI interfaces, and master everyday Windows skills — including the desktop, files, folders, File Explorer, Recycle Bin, and core utilities.',
+    simpleHi: 'अब मजेदार हिस्सा शुरू होता है — कंप्यूटर असल में चलाना! जैसे फोन में Android या iPhone में iOS होता है, वैसे ही कंप्यूटर में Windows ऑपरेटिंग सिस्टम होता है। इस चैप्टर में हम साथ-साथ स्टेप-बाय-स्टेप सीखेंगे कि Desktop क्या है, File और Folder कैसे बनाते-सजाते हैं, गलती से डिलीट हुई फाइल Recycle Bin से वापस कैसे लाएं, और Windows के छोटे-बड़े शॉर्टकट कैसे काम आते हैं।',
+    simpleEn: 'Now for the fun hands-on part — actually using a computer! Just as your phone runs Android or iOS, most PCs run Windows. Step by step, we will explore the Desktop, organize Files and Folders, rescue deleted files from the Recycle Bin, and learn handy everyday Windows tricks and shortcuts.',
   ),
   durationMinutes: 85,
   notes: [
@@ -27,7 +29,9 @@ const Chapter basicCh05 = Chapter(
       ),
       content: BilingualText(
         hi: 'ऑपरेटिंग सिस्टम (OS) एक मुख्य सिस्टम सॉफ्टवेयर है जो कंप्यूटर के सभी हार्डवेयर और एप्लीकेशन प्रोग्रामों को नियंत्रित करता है। यह उपयोगकर्ता और कंप्यूटर हार्डवेयर के बीच एक मध्यस्थ (Interface) के रूप में काम करता है। Windows, macOS, Linux, Android और iOS आज के सबसे लोकप्रिय ऑपरेटिंग सिस्टम हैं।',
-        en: 'An operating system (OS) is core system software that manages all computer hardware and application programs. It acts as an intermediary interface between the user and the machine. Popular operating systems include Microsoft Windows, macOS, Linux, Android, and iOS.',
+        en: 'An operating system (OS) is core system software that manages all computer hardware and application programs. It acts as an intermediary interface between the user and the machine. Microsoft Windows, macOS, Linux, Android, and iOS are among the most popular operating systems today.',
+        simpleHi: 'ऑपरेटिंग सिस्टम (OS) आपके कंप्यूटर का असली बॉस है! जब आप माउस हिलाते हैं या कोई ऐप खोलते हैं, तो OS ही पीछे से सारी बात हार्डवेयर को समझाता है। इसके बिना कंप्यूटर बस खाली डिब्बा है। Windows, Linux, macOS, Android और iOS — ये सब OS के ही अलग-अलग नाम हैं।',
+        simpleEn: 'The Operating System (OS) is the friendly boss of your computer! Whenever you click an icon or open an app, the OS tells the hardware what to do behind the scenes. Windows, macOS, Linux, Android, and iOS are the most popular operating systems you see today.',
       ),
       example: BilingualText(
         hi: 'एक स्कूल के प्रधानाचार्य की तरह OS सभी शिक्षकों (ऐप्स) और संसाधनों (हार्डवेयर) का सही तालमेल बनाए रखता है।',
@@ -44,6 +48,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'एक आधुनिक OS पीछे रहकर लगातार कई महत्वपूर्ण कार्य संभालता है। जब आप एक साथ गाना सुनते हैं, फाइल डाउनलोड करते हैं और नोट्स लिखते हैं, तो OS ही CPU का समय, RAM की जगह, प्रिंटर जैसे उपकरणों की पहुंच और फाइलों की सुरक्षा का बंटवारा बिना टकराव के करता है।',
         en: 'A modern OS quietly handles dozens of vital duties behind the scenes. While you play music, download a file, and type notes together, the OS divides CPU time, allocates RAM, controls printers and storage, and enforces file security without conflicts.',
+        simpleHi: 'सोचिए आप एक साथ गाना सुन रहे हैं, टाइप कर रहे हैं और नेट से फाइल भी डाउनलोड हो रही है — सब कुछ आराम से कैसे चल रहा है? इसका क्रेडिट OS को जाता है! वही हर ऐप को बारी-बारी CPU और RAM देता है, आपकी फाइलें सही जगह रखता है, प्रिंटर चलवाता है और पासवर्ड से सुरक्षा भी करता है।',
+        simpleEn: 'Ever wonder how you can listen to music, type notes, and download a file all at once without chaos? That is your OS juggling behind the scenes — giving each app CPU time and RAM, keeping files organized, running printers, and guarding your login password.',
       ),
       keyPoints: [
         BilingualText(
@@ -78,6 +84,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'उपयोग और क्षमता के अनुसार OS विभिन्न प्रकार के होते हैं। मल्टी-टास्किंग OS (जैसे Windows) एक समय में कई ऐप चलाने देता है। मल्टी-यूज़र OS (जैसे Linux सर्वर) एक साथ अनेक उपयोगकर्ताओं को संसाधन देता है। रियल-टाइम OS (RTOS) हवाई जहाज या मेडिकल मशीनों में सटीक तुरंत प्रतिक्रिया देता है। मोबाइल OS (Android, iOS) टचस्क्रीन और बैटरी बचत हेतु बने हैं।',
         en: 'Operating systems vary based on purpose. Multitasking OSs (like Windows) run several apps simultaneously. Multi-user OSs (like Linux servers) serve many accounts together. Real-Time OSs (RTOS) respond instantaneously for medical devices and aviation. Mobile OSs (Android, iOS) optimize for touchscreens and battery life.',
+        simpleHi: 'अलग-अलग काम के लिए अलग OS होते हैं। आपके लैपटॉप वाला Windows एक साथ कई काम (Multitasking) कराता है। बड़े ऑफिस सर्वर पर Linux (Multi-user) एक साथ कई लोगों को जोड़ता है। अस्पताल या हवाई जहाज में तुरंत काम करने वाला Real-Time OS लगता है। और आपके फोन में बैटरी बचाने वाला Mobile OS (Android/iOS) चलता है।',
+        simpleEn: 'Different devices need different OS styles: Windows handles multiple apps at once (Multitasking), Linux servers serve many people together (Multi-user), planes and medical gear use instant Real-Time OSs, and smartphones run touch-friendly Mobile OSs like Android and iOS.',
       ),
     ),
     NoteSection(
@@ -90,6 +98,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर को कमांड देने के दो मुख्य तरीके हैं। CLI (Command Line Interface) में उपयोगकर्ता कीबोर्ड से टेक्स्ट कमांड टाइप करता है (जैसे MS-DOS, Command Prompt)। वहीं GUI (Graphical User Interface) में आइकन, मेन्यू, बटन और माउस क्लिक की मदद से काम होता है (जैसे Windows), जिसे शुरुआती व्यक्ति भी मिनटों में सीख सकता है।',
         en: 'Users interact with an OS through two primary interface styles. A CLI (Command Line Interface) requires typing exact text commands (e.g., MS-DOS, Command Prompt). A GUI (Graphical User Interface) displays visual windows, icons, menus, and buttons controlled with a mouse (e.g., Windows), making computing friendly for beginners.',
+        simpleHi: 'कंप्यूटर से बात करने के दो रास्ते हैं! CLI में सिर्फ काली स्क्रीन पर कमांड टाइप करके काम करना पड़ता था (जैसे पुराना DOS) — याद करना मुश्किल! और GUI (जैसे Windows) में साफ-सुथरे आइकन, बटन और फोटो दिखते हैं — बस माउस से क्लिक करो और काम हो जाए। इसीलिए GUI सीखना सबसे आसान है!',
+        simpleEn: 'There are two ways to tell a PC what to do: CLI means typing exact text commands on a plain screen (tricky for beginners!). GUI (like Windows) gives you colorful icons, buttons, and menus you just click with a mouse — super easy to pick up in minutes!',
       ),
     ),
     NoteSection(
@@ -102,6 +112,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर बूट होने के बाद पहली मुख्य स्क्रीन को डेस्कटॉप (Desktop) कहते हैं। इसकी पृष्ठभूमि पर लगी तस्वीर वॉलपेपर (Wallpaper) है। बाईं ओर मौजूद छोटे चित्र आइकन (Icons) हैं जो फाइलों या ऐप्स के शॉर्टकट हैं। नीचे की लंबी पट्टी टास्कबार (Taskbar) कहलाती है, जिस पर Start बटन, सर्च बॉक्स, खुले ऐप्स और दाईं ओर घड़ी/वॉल्यूम/वाई-फाई (Notification Area / System Tray) होते हैं।',
         en: 'The primary screen shown after Windows finishes booting is the Desktop. Its background image is called the wallpaper. The small labeled symbols are icons linking to apps, files, or folders. Along the bottom runs the Taskbar holding the Start button, search bar, pinned/open apps, and the Notification Area (System Tray) showing clock, Wi-Fi, battery, and volume.',
+        simpleHi: 'कंप्यूटर खुलते ही जो पहली स्क्रीन दिखे, वही Desktop है! पीछे वाली फोटो को Wallpaper, छोटे-छोटे बटन वाले चित्रों को Icons, और नीचे वाली लंबी पट्टी को Taskbar कहते हैं। Taskbar के बाईं ओर Start बटन (जहां से सारे ऐप्स खुलते हैं) और दाईं ओर घड़ी, Wi-Fi व वॉल्यूम का निशान होता है।',
+        simpleEn: 'The first screen after turning on your PC is your Desktop. The pretty background photo is Wallpaper, the tiny clickable shortcuts are Icons, and the strip along the bottom is the Taskbar — with the Start button to open apps and the clock, Wi-Fi, and volume icons tucked on the right.',
       ),
     ),
     NoteSection(
@@ -114,6 +126,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर में हर दस्तावेज, फोटो, गीत या वीडियो एक "फाइल" के रूप में सेव होता है। संबंधित फाइलों को व्यवस्थित रखने के लिए बनाए गए डिजिटल डिब्बे को "फोल्डर" (या डायरेक्टरी) कहते हैं। किसी फाइल के नाम के अंत में डॉट (.) के बाद लगे छोटे अक्षर फाइल एक्सटेंशन कहलाते हैं, जो बताते हैं कि फाइल किस प्रकार की है।',
         en: 'Every document, photo, song, or video is saved as a "file". A "folder" (directory) works like a digital container keeping related files neatly grouped. The short letters after the dot at the end of a filename form its file extension, telling Windows which app opens it.',
+        simpleHi: 'जैसे आप कागज के पन्ने अलग-अलग लिफाफे या फाइल बॉक्स में सजाकर रखते हैं, वैसे ही कंप्यूटर में हर फोटो/लेटर एक File है और उन्हें रखने वाला डिब्बा Folder है। नाम के आखिर में डॉट (.) के बाद वाले अक्षर (जैसे .jpg, .pdf, .docx) Extension कहलाते हैं — इन्हीं से Windows समझता है कि फाइल फोटो है, PDF है या Word डॉक्यूमेंट!',
+        simpleEn: 'Just like putting papers neatly inside a labeled box, each photo or letter is a File, and the container holding them together is a Folder. The short letters after the dot (like .jpg, .pdf, or .docx) are File Extensions — telling Windows which app should open that file!',
       ),
       keyPoints: [
         BilingualText(
@@ -140,6 +154,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'File Explorer (शॉर्टकट: Windows + E) Windows का मुख्य फाइल प्रबंधक है। यहां से आप नया फोल्डर बना सकते हैं (Ctrl + Shift + N), नाम बदल सकते हैं (F2), फाइल कॉपी (Ctrl + C), कट/मूव (Ctrl + X), पेस्ट (Ctrl + V), और डिलीट (Delete) कर सकते हैं। नाम रखते समय कुछ विशेष चिह्नों (/ \\ : * ? " < > |) का उपयोग मना है।',
         en: 'File Explorer (shortcut: Windows + E) is Windows\' built-in file manager. Inside it, you can create a new folder (Ctrl + Shift + N), rename (F2), copy (Ctrl + C), move/cut (Ctrl + X), paste (Ctrl + V), and delete files. Windows forbids special characters (/ \\ : * ? " < > |) inside filenames.',
+        simpleHi: 'आइए रोज़ काम आने वाले शॉर्टकट याद कर लें! Win + E दबाते ही File Explorer खुल जाता है। अब किसी भी फाइल/फोल्डर पर बस ये दबाएं: Ctrl + Shift + N (नया फोल्डर), F2 (नाम बदलना), Ctrl + C (कॉपी), Ctrl + X (कट/एक जगह से दूसरी जगह ले जाना), और Ctrl + V (पेस्ट)। नाम में / \\ : * ? जैसे चिह्न मत डालिएगा, Windows मना कर देगा।',
+        simpleEn: 'Here are the everyday shortcuts you will love: press Win + E to open File Explorer. Inside, hit Ctrl + Shift + N for a new folder, F2 to rename, Ctrl + C to copy, Ctrl + X to move (cut), and Ctrl + V to paste. Just skip symbols like / \\ : * ? in filenames — Windows won\'t allow them!',
       ),
       steps: [
         BilingualText(
@@ -166,6 +182,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'जब आप सामान्य रूप से किसी फाइल को Delete कुंजी से हटाते हैं, तो वह तुरंत नष्ट नहीं होती बल्कि Recycle Bin में चली जाती है। यदि गलती से जरूरी फाइल डिलीट हो जाए, तो Recycle Bin खोलकर उसे Restore (वापस पाना) कर सकते हैं। वहीं Shift + Delete दबाने पर फाइल बिना Recycle Bin में जाए स्थायी रूप से डिलीट हो जाती है।',
         en: 'When you press Delete normally, Windows moves the file into the Recycle Bin instead of erasing it immediately. You can open Recycle Bin and click Restore to recover accidental deletions. However, pressing Shift + Delete bypasses the Recycle Bin and permanently removes the file.',
+        simpleHi: 'गलती से कोई फाइल डिलीट हो गई? घबराइए मत! आम Delete दबाने पर फाइल पहले घर के डस्टबिन यानी Recycle Bin में जाती है — उसे खोलकर राइट-क्लिक → Restore दबाइए, फाइल वापस आ जाएगी! हाँ, Shift + Delete सोच-समझकर दबाइएगा, क्योंकि उससे फाइल हमेशा के लिए उड़ जाती है।',
+        simpleEn: 'Accidentally deleted an important file? Don\'t panic! Normal Delete drops it into the Recycle Bin — like your desk wastebasket. Open Recycle Bin, right-click the file, and hit Restore to bring it right back. Be careful with Shift + Delete though — that erases it for good!',
       ),
     ),
     NoteSection(
@@ -178,6 +196,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'Windows को अपनी जरूरत के हिसाब से सेट करने के लिए दो केंद्र हैं: आधुनिक Settings ऐप (Windows + I) और पारंपरिक Control Panel। यहां से आप वॉलपेपर, भाषा, कीबोर्ड, वाई-फाई, ब्लूटूथ, डिस्प्ले ब्राइटनेस, यूजर अकाउंट, तारीख-समय और इंस्टॉल किए गए प्रोग्रामों को जोड़ या हटा सकते हैं।',
         en: 'Windows provides two hubs for customization: the modern Settings app (Windows + I) and the classic Control Panel. From here, you manage wallpapers, language, Wi-Fi, Bluetooth, screen brightness, date/time, user accounts, and installed applications.',
+        simpleHi: 'स्क्रीन की चमक कम करनी हो, Wi-Fi जोड़ना हो, वॉलपेपर बदलना हो या कोई ऐप हटाना हो — बस Win + I दबाकर Settings खोल लीजिए! यह बिल्कुल फोन की Settings जैसा आसान है। कुछ पुराने ऑप्शन Control Panel में भी मिलते हैं, जो Start मेन्यू में सर्च करने से खुल जाता है।',
+        simpleEn: 'Want to connect Wi-Fi, dim your screen, change wallpaper, or uninstall an app? Just press Win + I to open Settings — it feels just like your phone\'s settings menu! Some classic options also live in Control Panel if you search for it.',
       ),
     ),
     NoteSection(
@@ -190,6 +210,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'Windows में दैनिक कार्य को आसान बनाने वाले कई मुफ्त टूल्स पहले से आते हैं। Task Manager (Ctrl + Shift + Esc) बताता है कि कौन-सा ऐप कितना CPU व RAM ले रहा है और हैंग हुए ऐप को बंद करता है। Snipping Tool से स्क्रीनशॉट लेते हैं। Disk Cleanup अनावश्यक अस्थायी फाइलें हटाकर स्टोरेज खाली करता है।',
         en: 'Windows ships with practical free utilities. Task Manager (Ctrl + Shift + Esc) monitors CPU and RAM usage and closes frozen apps. Snipping Tool (Windows + Shift + S) captures screenshots cleanly. Disk Cleanup removes temporary junk files to reclaim storage space.',
+        simpleHi: 'Windows के साथ 3 बड़े काम के मुफ्त टूल मिलते हैं: 1) कोई ऐप हैंग हो जाए तो Ctrl + Shift + Esc दबाकर Task Manager खोलिए और End Task कर दीजिए। 2) स्क्रीन का फोटो (स्क्रीनशॉट) लेना हो तो Win + Shift + S दबाइए (Snipping Tool)। 3) फालतू कचरा फाइलें हटाने के लिए Disk Cleanup चलाइए।',
+        simpleEn: 'Three free built-in lifesavers in Windows: 1) App frozen? Press Ctrl + Shift + Esc for Task Manager and hit End Task. 2) Need a screenshot? Press Win + Shift + S (Snipping Tool). 3) Low on space? Run Disk Cleanup to clear temporary junk files.',
       ),
     ),
     NoteSection(
@@ -202,6 +224,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'यदि एक ही कंप्यूटर का उपयोग घर या लैब में कई लोग करते हैं, तो अलग-अलग User Accounts बनाना सुरक्षित रहता है ताकि सभी की फाइलें और सेटिंग अलग रहें। Administrator खाता सॉफ्टवेयर इंस्टॉल व सिस्टम सेटिंग बदल सकता है, जबकि Standard खाता सामान्य सुरक्षित उपयोग के लिए होता है। काम छोड़ते समय Windows + L से स्क्रीन लॉक करें।',
         en: 'When multiple people share one PC, separate user accounts keep each person\'s files and preferences private. An Administrator account can install software and alter system settings, while a Standard account offers safer daily access. Press Windows + L whenever stepping away to lock the screen.',
+        simpleHi: 'घर में एक ही PC कई लोग चलाते हैं तो अलग-अलग User Account बना लीजिए — सबकी फाइलें और पासवर्ड अलग-अलग सुरक्षित रहेंगे। Administrator अकाउंट को सब कुछ बदलने का हक होता है, जबकि Standard अकाउंट रोज़ के काम के लिए सुरक्षित है। और हां, कुर्सी से उठते समय Win + L दबाकर स्क्रीन लॉक करने की आदत डाल लीजिए!',
+        simpleEn: 'Sharing one PC with family or classmates? Separate User Accounts keep everyone\'s files private! Administrator accounts can install apps and change system settings; Standard accounts are safer for everyday work. Always tap Win + L to lock the screen when you step away.',
       ),
     ),
     NoteSection(
@@ -214,6 +238,8 @@ const Chapter basicCh05 = Chapter(
       content: BilingualText(
         hi: 'खुले हुए ऐप्स के बीच तुरंत बदलने के लिए Alt + Tab दबाएं और सभी विंडो मिनिमाइज कर डेस्कटॉप देखने के लिए Windows + D दबाएं। काम खत्म होने पर सही पावर विकल्प चुनें: Lock (स्क्रीन सुरक्षा), Sleep (कम बिजली में कार्य रोकना ताकि तुरंत वापस आ सकें), Restart (वॉर्म बूट, अपडेट के बाद उपयोगी) और Shut Down (पूर्ण सुरक्षित बंद)।',
         en: 'Switch rapidly between open windows using Alt + Tab, and reveal the desktop immediately with Windows + D. Choose the right power option when pausing or finishing: Lock (secure screen), Sleep (low-power pause preserving open work), Restart (warm boot after updates), and Shut Down (complete safe power off).',
+        simpleHi: 'जल्दी काम करना हो तो Alt + Tab से एक ऐप से दूसरे ऐप पर कूदिए, और Win + D दबाकर एक झटके में Desktop देखिए। काम बंद करते समय सही बटन चुनें: थोड़ी देर के लिए उठ रहे हैं तो Lock या Sleep; PC धीमा चल रहा है या अपडेट हुआ है तो Restart; और दिन भर का काम खत्म हो गया तो हमेशा Shut Down!',
+        simpleEn: 'Jump between open apps quickly with Alt + Tab, or peek at the Desktop instantly with Win + D. When stepping away, pick the right option: Lock or Sleep for a quick break, Restart if the PC acts sluggish or updates, and Shut Down when you are completely done for the day!',
       ),
     ),
   ],

@@ -15,6 +15,8 @@ const Chapter dcaCh01 = Chapter(
   introduction: BilingualText(
     hi: 'कंप्यूटर केवल विद्युत संकेतों (ON और OFF) को समझता है, जिन्हें गणितीय रूप में 1 और 0 से दर्शाया जाता है। किसी भी प्रोग्राम, टेक्स्ट, इमेज या वीडियो को प्रोसेस करने के लिए कंप्यूटर की आंतरिक संरचना (आर्किटेक्चर) और नंबर सिस्टम का सटीक तालमेल आवश्यक होता है। इस अध्याय में आप वॉन न्यूमैन मॉडल, CPU के घटकों, सिस्टम बस, चारों प्रमुख नंबर सिस्टम, उनके आपसी रूपांतरण तथा डिजिटल सर्किट के मूल निर्माण खंड लॉजिक गेट्स का व्यावहारिक अध्ययन करेंगे। यह अध्याय DCA के सभी आगे के तकनीकी विषयों की मजबूत नींव तैयार करता है।',
     en: 'A computer understands only electrical signals (ON and OFF), represented mathematically as 1 and 0. Processing any program, text, image, or video depends on the precise coordination between internal computer architecture and number systems. In this chapter, you will study the Von Neumann model, CPU components, the system bus, the four major number systems, step-by-step base conversions, binary arithmetic, and logic gates—the building blocks of digital circuits. This chapter establishes a strong technical foundation for all subsequent DCA modules.',
+    simpleHi: 'सोचकर देखिए, बिजली के एक स्विच की तरह कंप्यूटर भी अंदर से सिर्फ दो ही चीज़ें समझता है — ON (1) और OFF (0)! फिर भी वही कंप्यूटर गाना भी बजाता है, वीडियो भी चलाता है और बड़े-बड़े हिसाब भी लगाता है। कैसे? इसी का असली राज़ हम इस चैप्टर में समझेंगे। यहाँ आप जानेंगे कि कंप्यूटर अंदर से कैसे बना है (Von Neumann model और CPU के हिस्से), डेटा किन तारों (System Bus) से घूमता है, Binary से Decimal या Hexadecimal में नंबर आसानी से कैसे बदलते हैं, और छोटे-छोटे Logic Gates मिलकर कैसे पूरा प्रोसेसर चलाते हैं। एक बार ये नींव पक्की हो गई, तो आगे पूरा DCA आपके लिए बहुत आसान लगेगा।',
+    simpleEn: 'Think of a light switch—deep inside, a computer only understands two states: ON (1) and OFF (0). Yet it somehow plays videos, renders Hindi fonts, and crunches huge spreadsheets! In this chapter, we pull back the hood to see how that actually works. You will learn how a computer is organized inside (the Von Neumann model and CPU parts), how data travels over the System Bus, how to convert smoothly between Binary, Octal, Decimal, and Hexadecimal, and how tiny Logic Gates power every decision the processor makes. Master this chapter, and the rest of DCA will click into place.',
   ),
   durationMinutes: 110,
   notes: [
@@ -28,6 +30,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: '1945 में जॉन वॉन न्यूमैन द्वारा प्रस्तावित आर्किटेक्चर को स्टोर्ड-प्रोग्राम कंप्यूटर मॉडल कहा जाता है। इसकी मुख्य विशेषता यह है कि निर्देश (Instructions) और डेटा (Data) दोनों एक ही मुख्य मेमोरी (RAM) में बाइनरी रूप में संग्रहीत होते हैं। CPU मेमोरी से निर्देशों को एक-एक करके प्राप्त (Fetch), डीकोड (Decode) और निष्पादित (Execute) करता है।',
         en: 'Proposed by John von Neumann in 1945, this architecture is known as the stored-program computer model. Its defining principle is that both program instructions and data reside together in the same main memory (RAM) in binary form. The CPU fetches, decodes, and executes instructions sequentially from memory.',
+        simpleHi: 'इसे एक रसोई की तरह समझिए। जॉन वॉन न्यूमैन ने 1945 में बड़ा कमाल का आइडिया दिया: रेसिपी (Instructions) और कच्चा सामान (Data), दोनों को एक ही किचन अलमारी यानी RAM में 0 और 1 के रूप में रख दो! फिर CPU एक-एक करके काम उठाता है (Fetch), समझता है कि क्या करना है (Decode), और उसे पूरा करता है (Execute)। आज का लगभग हर लैपटॉप और फोन इसी स्मार्ट आइडिया पर चलता है। बस एक छोटी कमी है—एक ही रास्ते से सामान और रेसिपी दोनों आने-जाने के कारण कभी-कभी ट्रैफिक जाम जैसा असर पड़ता है, जिसे Von Neumann Bottleneck कहते हैं।',
+        simpleEn: 'Picture a kitchen where both the recipe (instructions) and the ingredients (data) sit together on the same main shelf—that shelf is RAM. John von Neumann\'s 1945 breakthrough was storing programs right alongside data in binary form. The CPU simply grabs one step at a time (Fetch), figures out what it means (Decode), and carries it out (Execute). Almost every modern laptop and phone still follows this design. Its only catch is traffic on that single shared path, known as the Von Neumann Bottleneck.',
       ),
       keyPoints: [
         BilingualText(
@@ -79,6 +83,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'CPU के भीतर ALU (Arithmetic Logic Unit) सभी गणितीय (+, -, *, /) और तार्किक (=, <, >, AND, OR, NOT) गणनाएँ करती है। Control Unit (CU) ट्रैफिक पुलिस की तरह कार्य करते हुए टाइमिंग और कंट्रोल सिग्नल भेजती है ताकि हर घटक सही क्रम में चले। रजिस्टर्स CPU के अंदर स्थित अत्यंत तेज़, कम क्षमता वाली मेमोरी इकाइयाँ होती हैं जो वर्तमान निर्देश और मध्यवर्ती परिणाम रखती हैं।',
         en: 'Inside the CPU, the ALU (Arithmetic Logic Unit) performs all arithmetic (+, -, *, /) and logical (=, <, >, AND, OR, NOT) operations. The Control Unit (CU) acts as a coordinator, issuing timing and control signals so every unit works in order. Registers are ultra-fast, tiny storage cells inside the CPU holding the active instruction, addresses, and intermediate results.',
+        simpleHi: 'चलिए CPU के अंदर झाँककर देखते हैं—यहाँ तीन पक्के साथी काम करते हैं। पहला है ALU, जो असली हिसाब-किताब और तुलना (जैसे कौन बड़ा है, कौन छोटा) करता है। दूसरा है Control Unit (CU), जो बिल्कुल चौराहे की ट्रैफिक पुलिस जैसा है; ये खुद हिसाब नहीं करता, बल्कि सबको सही समय पर सिग्नल देता है कि किसको कब काम करना है। और तीसरा है Registers—ये CPU की जेब में रखी सुपर-फास्ट छोटी नोटबुक जैसी होती हैं, जहाँ अभी चल रहा काम और तुरंत वाला रिज़ल्ट रखा जाता है ताकि बार-बार RAM तक भागना न पड़े।',
+        simpleEn: 'Peek inside the CPU and you will find a tight three-part team. The ALU is the math whiz handling calculations (+, -, *, /) and comparisons (<, >, =, AND, OR, NOT). The Control Unit (CU) works like a traffic cop—it does not do the math itself, it sends timing signals so every part moves in sync. Registers are tiny, blazing-fast scratchpads right inside the CPU, holding the exact instruction and numbers being worked on right now.',
       ),
       keyPoints: [
         BilingualText(
@@ -109,6 +115,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'जब CPU किसी प्रोग्राम को चलाता है, तो वह प्रति सेकंड अरबों बार एक चार-चरणीय मशीन चक्र दोहराता है। यह चक्र सुनिश्चित करता है कि हर निर्देश मेमोरी से सही ढंग से लाया जाए, उसका अर्थ समझा जाए, उस पर क्रिया हो और परिणाम सही स्थान पर सुरक्षित हो।',
         en: 'Whenever the CPU executes a program, it repeats a four-stage machine cycle billions of times per second. This cycle guarantees that each instruction is fetched accurately from memory, decoded into control signals, executed by the ALU or other units, and its result stored properly.',
+        simpleHi: 'जब भी आप कोई ऐप या गाना चलाते हैं, CPU सेकंड के अंदर अरबों बार एक ही 4-स्टेप लूप दोहराता है। पहले मेमोरी से अगला निर्देश उठाकर लाता है (Fetch), फिर पढ़कर समझता है कि काम जोड़ने का है या कुछ और (Decode), उसके बाद ALU से वह काम करवाता है (Execute), और आखिर में जवाब वापस संभालकर रख देता है (Store)। बिल्कुल वैसे ही जैसे आप सवाल पढ़ें, समझें, हल करें और कॉपी में उत्तर लिखें—बस CPU यही काम बिजली की रफ़्तार से करता है!',
+        simpleEn: 'Every time you open an app or click a button, the CPU runs the exact same four-beat rhythm billions of times per second. First it grabs the next instruction from RAM (Fetch), then figures out what action is needed (Decode), carries it out (Execute), and finally saves the answer back (Store). It is just like reading an exam question, understanding it, solving it, and writing down the answer—only at lightning speed.',
       ),
       steps: [
         BilingualText(
@@ -143,6 +151,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'मदरबोर्ड पर तांबे की समानांतर विद्युत लाइनों का वह समूह जो CPU, RAM और I/O डिवाइस को आपस में जोड़ता है, सिस्टम बस कहलाता है। कार्य के आधार पर इसे तीन भागों में बाँटा जाता है: डेटा बस, एड्रेस बस और कंट्रोल बस।',
         en: 'A system bus is a collection of parallel electrical pathways on the motherboard that interconnects the CPU, RAM, and I/O devices. Based on function, it is divided into three buses: the Data Bus, Address Bus, and Control Bus.',
+        simpleHi: 'System Bus को मदरबोर्ड पर बनी तीन-लेन वाली सड़क समझ लीजिए, जिस पर CPU, RAM और बाकी डिवाइस आपस में बातचीत करते हैं। Data Bus दोनों तरफ जाती है—इसी से असली डेटा आता-जाता है (64-bit बस मतलब एक बार में 64 लेन का बड़ा ट्रक!)। Address Bus एकतरफ़ा है—सिर्फ CPU बताता है कि किस घर (memory address) पर जाना है। और Control Bus "Read करो", "Write करो" या "रुको" जैसे ट्रैफिक सिग्नल भेजती है।',
+        simpleEn: 'Think of the System Bus as a three-lane highway etched onto the motherboard linking the CPU, RAM, and peripherals. The Data Bus is two-way and hauls the actual cargo—a 64-bit bus is like a wider highway moving more bits at once. The Address Bus is one-way from the CPU, telling memory exactly which house number to visit. And the Control Bus carries command signals like Read, Write, and Interrupt to keep traffic safe.',
       ),
       keyPoints: [
         BilingualText(
@@ -173,6 +183,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर में सभी डेटा को एक ही प्रकार की मेमोरी में रखना या तो बहुत महंगा या बहुत धीमा होता है। इसलिए गति, कीमत और क्षमता के संतुलन हेतु मेमोरी पदानुक्रम (Hierarchy) बनाया जाता है—शीर्ष पर अत्यंत तेज़ रजिस्टर्स व कैश, बीच में RAM और नीचे बड़ी लेकिन धीमी सेकेंडरी स्टोरेज।',
         en: 'Storing all data in a single memory type would be either prohibitively expensive or far too slow. A memory hierarchy balances speed, cost, and capacity: ultra-fast registers and cache sit at the top, main memory (RAM) in the middle, and large non-volatile secondary storage at the bottom.',
+        simpleHi: 'जैसे हम पढ़ाई करते वक्त सबसे ज़रूरी किताब हाथ में रखते हैं (Registers), बाकी किताबें स्टडी टेबल पर (Cache), कुछ बैग में (RAM) और पूरी लाइब्रेरी अलमारी में (HDD/SSD)—कंप्यूटर भी बिल्कुल यही चाल चलता है! पूरी मेमोरी को सुपर-फास्ट बनाना बहुत महंगा पड़ता, और सिर्फ धीमी डिस्क से काम चलाना बोरिंग हो जाता। इसलिए ऊपर तेज़ लेकिन छोटी मेमोरी (L1/L2/L3 Cache) और नीचे बड़ी लेकिन सस्ती स्टोरेज रखकर स्पीड और बजट दोनों का बेस्ट बैलेंस बनाया जाता है।',
+        simpleEn: 'Just like you keep a pen in your hand (Registers), today\'s notes on your desk (Cache), a few textbooks in your bag (RAM), and the rest on a bookshelf (SSD/HDD), computers organize memory in smart layers. Making everything ultra-fast would cost a fortune, while running off a slow disk would crawl. So the hierarchy puts tiny, super-fast memory right next to the CPU and massive, affordable storage at the bottom.',
       ),
       keyPoints: [
         BilingualText(
@@ -199,6 +211,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'किसी नंबर सिस्टम का आधार या रेडिक्स (Base/Radix) यह बताता है कि उसमें कुल कितने विशिष्ट अंक (Digits/Symbols) उपयोग किए जाते हैं। आधुनिक डिजिटल सिस्टम पोजिशनल नंबर सिस्टम पर कार्य करते हैं, जहाँ प्रत्येक अंक का मान उसके स्थान (base की घात) से गुणा होकर निर्धारित होता है।',
         en: 'The base or radix of a number system indicates the total count of unique digits/symbols it uses. Modern digital systems rely on positional notation, where each digit\'s contribution equals the digit multiplied by the base raised to its position power.',
+        simpleHi: 'आसान भाषा में Base (या Radix) बस यह बताता है कि गिनती लिखने के लिए आपके पास कितने अलग-अलग निशान (symbols) हैं। हमारे रोज़ वाले Decimal में 10 अंक (0–9) हैं, इसलिए Base 10। कंप्यूटर के Binary में सिर्फ 2 (0 और 1), Octal में 8 (0–7), और Hexadecimal में 16 (0–9 और फिर A से F)। हर अंक की कीमत उसकी जगह से तय होती है—जैसे Decimal में 345 का 3 असल में 300 है, वैसे ही Binary में हर कदम बाईं ओर बढ़ने पर जगह की कीमत 2 गुना बढ़ती जाती है।',
+        simpleEn: 'Base (or Radix) simply tells you how many unique symbols a counting system has. Everyday Decimal uses 10 digits (0–9), so it is Base 10. Binary uses just 2 (0 and 1), Octal uses 8 (0–7), and Hexadecimal uses 16 (0–9 plus A–F for 10–15). What matters most is position: just like the 3 in 345 actually means 300 in Decimal, every step left in Binary multiplies a digit\'s value by 2 instead of 10.',
       ),
       keyPoints: [
         BilingualText(
@@ -233,6 +247,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'किसी भी डेसिमल पूर्णांक को अन्य आधार (b) में बदलने के लिए बार-बार विभाजन (Repeated Division) विधि का उपयोग किया जाता है। भागफल शून्य होने तक संख्या को नए आधार से भाग देते रहें और शेषफलों (Remainders) को नीचे से ऊपर (MSB से LSB) क्रम में लिखें। भिन्नात्मक भाग (Fractional part) को बार-बार आधार से गुणा करके ऊपर से नीचे पूर्णांक भाग लिया जाता है।',
         en: 'To convert a decimal integer to another base (b), apply the repeated division method. Divide successively by the target base until the quotient reaches 0, then read the remainders from bottom to top (MSB to LSB). For fractional parts, repeatedly multiply by the target base and collect integer carries from top to bottom.',
+        simpleHi: 'डेसिमल से किसी भी दूसरे बेस (Binary में 2, Octal में 8, Hex में 16) में बदलना बहुत मज़ेदार है—बस दो ही आसान ट्रिक याद रखो! पूरे नंबर (integer) को तब तक नए बेस से भाग देते जाओ जब तक नीचे 0 न आ जाए, और साइड में जो Remainders बचें उन्हें नीचे से ऊपर उल्टा पढ़ लो। और अगर दशमलव के बाद वाला हिस्सा (fraction) हो, तो भाग की जगह बार-बार गुणा करो और पॉइंट के आगे आए नंबरों को ऊपर से नीचे लिख लो। थोड़ी प्रैक्टिस में आप ये मन में करने लगोगे!',
+        simpleEn: 'Converting a Decimal number to Binary (÷2), Octal (÷8), or Hex (÷16) comes down to one repeatable recipe. For the whole-number part, keep dividing by the target base until the quotient hits 0, save every remainder on the side, and read those remainders from bottom to top (never top to bottom!). For decimals after the point, flip it: multiply repeatedly by the target base and read the whole-number digits from top to bottom.',
       ),
       steps: [
         BilingualText(
@@ -263,6 +279,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'बाइनरी, ऑक्टल या हेक्साडेसिमल को डेसिमल में बदलने के लिए प्रत्येक अंक को उसके स्थानीय भार (base^position) से गुणा कर जोड़ दिया जाता है। चूँकि 8 = 2^3 और 16 = 2^4 होता है, इसलिए बाइनरी और ऑक्टल/हेक्स के बीच रूपांतरण सीधे बिट समूह बनाकर बेहद तेज़ी से किया जा सकता है।',
         en: 'To convert binary, octal, or hexadecimal back to decimal, multiply each digit by its positional weight (base^position) and sum the products. Because 8 = 2^3 and 16 = 2^4, direct conversion between binary and octal/hex uses fast 3-bit or 4-bit grouping without passing through decimal.',
+        simpleHi: 'वापस Decimal में आना तो और भी सीधा है—हर अंक को उसकी जगह की पावर (Binary में 1, 2, 4, 8, 16...) से गुणा करके सब जोड़ दो। और हाँ, एक शॉर्टकट जो परीक्षा और प्रैक्टिकल दोनों में बहुत समय बचाता है: Binary से Octal बदलने के लिए दाईं ओर से 3-3 बिट के जोड़े बनाओ (क्योंकि 2³ = 8), और Binary से Hex के लिए 4-4 बिट के जोड़े बनाओ (क्योंकि 2⁴ = 16)। डेसिमल के चक्कर में पड़ने की कोई ज़रूरत ही नहीं!',
+        simpleEn: 'Going back to Decimal is super straightforward: multiply each digit by its place weight (in Binary that is 1, 2, 4, 8, 16... from right to left) and add them up. And here is the exam-saving shortcut: because 8 = 2³ and 16 = 2⁴, you can jump straight between Binary and Octal by grouping bits in threes from the right, and between Binary and Hex by grouping bits in fours—no Decimal detour required!',
       ),
       keyPoints: [
         BilingualText(
@@ -293,6 +311,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'बाइनरी जोड़ में केवल चार नियम होते हैं: 0+0=0, 0+1=1, 1+0=1 और 1+1=10 (0 लिखें, 1 कैरी)। कंप्यूटर नकारात्मक संख्याओं को दर्शाने और घटाव को जोड़ के रूप में हल करने के लिए कॉम्प्लिमेंट प्रणाली का उपयोग करते हैं। 1\'s कॉम्प्लिमेंट में हर 0 को 1 और 1 को 0 बदला जाता है, जबकि 2\'s कॉम्प्लिमेंट में 1\'s कॉम्प्लिमेंट में 1 जोड़ा जाता है।',
         en: 'Binary addition follows four basic rules: 0+0=0, 0+1=1, 1+0=1, and 1+1=10 (write 0, carry 1). Computers represent signed negative integers and convert subtraction into addition using complements. The 1\'s complement flips every bit (0↔1), and the 2\'s complement equals the 1\'s complement plus 1.',
+        simpleHi: 'Binary जोड़ने का नियम तो सिर्फ एक लाइन में याद हो जाएगा: 1+1 होता है 10 (यानी 0 लिखो और 1 हासिल आगे भेज दो)। मज़ेदार बात यह है कि कंप्यूटर के अंदर अलग से "घटाने" वाला सर्किट नहीं होता—वह 2\'s Complement की ट्रिक से घटाव को भी जोड़ बनाकर हल कर लेता है! बस दो स्टेप हैं: पहले हर बिट पलट दो (0 को 1 और 1 को 0 — यही 1\'s complement है), और फिर उसमें 1 जोड़ दो (यही 2\'s complement है)। इससे नेगेटिव नंबर भी एकदम साफ-सुथरे ढंग से स्टोर होते हैं।',
+        simpleEn: 'You only need one quirk to add in Binary: 1 + 1 equals 10 (write down 0, carry 1 to the next column). Here is the clever part: computers do not even need a separate subtraction circuit! Using 2\'s complement, they turn subtraction into simple addition. Just flip every bit (0 becomes 1, 1 becomes 0—that is 1\'s complement), then add 1 to get the 2\'s complement. It also gives zero one clean representation, so modern CPUs love it.',
       ),
       codeSnippet: '''Binary Addition Example:
     1 0 1 1  (11)
@@ -324,6 +344,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'कंप्यूटर केवल संख्याएँ संग्रहीत कर सकता है, इसलिए अक्षरों और चिह्नों को विशेष कोडिंग मानकों द्वारा बाइनरी में बदला जाता है। ASCII (American Standard Code for Information Interchange) 7-बिट कोड है जो 128 कैरेक्टर दर्शाता है। Unicode (जैसे UTF-8, UTF-16) विश्व की सभी भाषाओं, जिनमें हिंदी देवनागरी भी शामिल है, के लाखों चिह्नों को मानक कोड देता है।',
         en: 'Because computers store only numbers, text characters and symbols are mapped to binary codes via encoding standards. ASCII is a 7-bit standard representing 128 characters. Unicode (e.g., UTF-8, UTF-16) assigns unique code points to characters across nearly every world writing system, including Hindi Devanagari and emojis.',
+        simpleHi: 'कंप्यूटर को "A", "क" या इमोजी कुछ समझ नहीं आता—उसे तो बस नंबर की चिट चाहिए! इसी के लिए Character Encoding बनी है। ASCII एक पुराना और आसान टेबल है जिसमें इंग्लिश के अक्षरों, नंबरों और चिह्नों के 128 कोड तय हैं (जैसे A का मतलब 65 और a का 97)। लेकिन दुनिया में हिंदी, अरबी, जापानी और इमोजी भी तो हैं! इसलिए Unicode (खासकर UTF-8) बनाया गया, जो एक विशाल इंटरनेशनल डिक्शनरी की तरह हर भाषा के हर अक्षर को अपना यूनिक नंबर देता है।',
+        simpleEn: 'A computer has no idea what the letter "A", a Hindi character, or a smiley emoji looks like—it only stores numbers. Encoding standards act like a secret codebook. ASCII is the classic 7-bit codebook with 128 English letters and symbols (A = 65, a = 97, 0 = 48). To cover Hindi Devanagari, Japanese, Arabic, and emojis too, the world adopted Unicode (especially UTF-8), a giant universal codebook giving every character its own unique number.',
       ),
       keyPoints: [
         BilingualText(
@@ -350,6 +372,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'लॉजिक गेट्स इलेक्ट्रॉनिक सर्किट होते हैं जो एक या अधिक बाइनरी इनपुट पर बूलियन लॉजिक नियम लगाकर एक बाइनरी आउटपुट देते हैं। AND, OR और NOT तीन मूलभूत गेट्स हैं जिनसे जटिल सर्किट जैसे Adder, Multiplexer और ALU बनाए जाते हैं।',
         en: 'Logic gates are electronic circuits that apply Boolean algebra to one or more binary inputs to produce a single binary output. AND, OR, and NOT are the three fundamental gates from which adders, multiplexers, and complete ALUs are constructed.',
+        simpleHi: 'लॉजिक गेट्स को तीन छोटे पहरेदार समझ लीजिए जो 0 और 1 पर फैसला लेते हैं। AND गेट बड़ा सख्त है—जब तक सारे इनपुट 1 (ON) न हों, यह आउटपुट 1 नहीं देगा (जैसे दो ताले एक साथ खुलें तभी दरवाज़ा खुले)। OR गेट उदार है—कोई भी एक इनपुट 1 हो गया तो आउटपुट 1 दे देता है। और NOT गेट हमेशा उल्टा चलता है—1 दोगे तो 0, और 0 दोगे तो 1! इन्हीं तीन छोटे टुकड़ों को जोड़कर CPU का पूरा ALU तैयार होता है।',
+        simpleEn: 'Picture Logic Gates as tiny decision-making switches for 0s and 1s. The AND gate is strict: it outputs 1 only when ALL inputs are 1 (like needing two keys at once to open a vault). The OR gate is relaxed: if at least ONE input is 1, it outputs 1. And the NOT gate is a pure rebel—feed it 1 and it returns 0, feed it 0 and it returns 1. Stack enough of these three simple gates together and you can build an entire CPU!',
       ),
       keyPoints: [
         BilingualText(
@@ -376,6 +400,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'NAND और NOR को यूनिवर्सल गेट्स कहा जाता है क्योंकि केवल इन्हीं में से किसी एक का उपयोग करके AND, OR, NOT सहित कोई भी डिजिटल लॉजिक सर्किट बनाया जा सकता है। XOR (Exclusive-OR) का आउटपुट तब 1 होता है जब दोनों इनपुट भिन्न हों, इसलिए यह बाइनरी जोड़ (Half Adder) और पेरिटी जाँच में महत्वपूर्ण है।',
         en: 'NAND and NOR are called Universal Gates because any Boolean function—including AND, OR, and NOT—can be implemented using only NAND gates or only NOR gates. The XOR (Exclusive-OR) gate outputs 1 when its inputs differ, making it vital for binary adders and parity error checking.',
+        simpleHi: 'NAND और NOR को "ऑल-राउंडर" या Universal Gates कहते हैं—क्योंकि सिर्फ अकेले NAND (या सिर्फ अकेले NOR) की मदद से आप AND, OR, NOT और यहाँ तक कि पूरा कंप्यूटर सर्किट बना सकते हैं! फैक्ट्री में चिप बनाना इससे सस्ता और आसान हो जाता है। और XOR गेट बड़ा खास है—यह तभी 1 देता है जब दोनों इनपुट एक-दूसरे से अलग हों (जैसे एक 0 और दूसरा 1)। इसीलिए बाइनरी जोड़ने वाले Adder सर्किट और गलती पकड़ने (parity check) में XOR खूब काम आता है।',
+        simpleEn: 'NAND and NOR are the LEGO bricks of electronics—called Universal Gates because you can build ANY circuit (including AND, OR, and NOT) using only NAND gates or only NOR gates, which makes manufacturing chips cheaper and simpler. Then there is XOR, the "different-detector": it outputs 1 only when its two inputs do not match (one 0, one 1). That makes XOR perfect for binary addition and error checking.',
       ),
       advantages: [
         BilingualText(
@@ -404,6 +430,8 @@ const Chapter dcaCh01 = Chapter(
       content: BilingualText(
         hi: 'बूलियन बीजगणित डिजिटल सर्किट को सरल (simplify) करने की गणितीय विधि है, जिससे कम गेट्स और कम बिजली खपत में वही कार्य होता है। डी मॉर्गन के दोनों प्रमेय NAND/NOR रूपांतरण के लिए अत्यंत महत्वपूर्ण हैं।',
         en: 'Boolean algebra provides rules to simplify digital logic expressions, reducing gate count and power consumption without changing circuit behavior. De Morgan\'s two theorems are essential for converting between AND/OR and NAND/NOR forms.',
+        simpleHi: 'बूलियन अलजेब्रा को सर्किट को "शॉर्ट और स्मार्ट" बनाने की गणित समझ लीजिए। अगर कोई काम 10 गेट्स की बजाय सिर्फ 3 गेट्स से हो जाए, तो चिप सस्ती भी बनेगी, तेज़ भी चलेगी और बिजली भी कम खाएगी! इसमें De Morgan\'s Laws सबसे काम की ट्रिक हैं—आसान भाषा में याद रखो: "लाइन तोड़ो और निशान पलट दो" (Break the bar, change the sign)। बस इसी नियम से AND वाला काम OR में और NAND/NOR में चुटकियों में बदल जाता है।',
+        simpleEn: 'Boolean algebra is basically a shortcut toolkit for shrinking bulky circuits. If 3 logic gates can do the exact same job as 10, your chip becomes cheaper, faster, and cooler! The star players here are De Morgan\'s Laws. Remember the handy classroom chant: "Break the bar, flip the sign"—turn a barred AND into OR of bars, and a barred OR into AND of bars. That simple rule makes converting circuits to NAND/NOR effortless.',
       ),
       keyPoints: [
         BilingualText(

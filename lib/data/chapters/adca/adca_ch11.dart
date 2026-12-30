@@ -15,6 +15,8 @@ const Chapter adcaCh11 = Chapter(
   introduction: BilingualText(
     hi: 'अलग-अलग टूल्स सीखना पहला कदम है, लेकिन वास्तविक नौकरी में उन्हें जोड़कर एक पूर्ण, विश्वसनीय और डिलीवरी-योग्य उत्पाद बनाना असली कौशल है। कैपस्टोन प्रोजेक्ट्स वह सेतु हैं जो कक्षा के अभ्यास को पेशेवर पोर्टफ़ोलियो में बदलते हैं। इस अध्याय में आप सीखेंगे कि किसी व्यावसायिक समस्या को सॉफ्टवेयर डेवलपमेंट लाइफ़ साइकिल (SDLC) के माध्यम से कैसे नियोजित किया जाता है, वायरफ़्रेम व साफ़ फ़ोल्डर संरचना कैसे बनाई जाती है, HTML/CSS, Photoshop ग्राफ़िक्स, Excel डैशबोर्ड और SQL डेटाबेस को एक साथ कैसे जोड़ा जाता है, और Git तथा प्रभावी README डॉक्यूमेंटेशन के साथ प्रोजेक्ट को दुनिया के सामने कैसे प्रस्तुत किया जाता है।',
     en: 'Learning individual tools is only half the journey; industry rewards professionals who combine them into polished, working deliverables. Capstone projects bridge classroom theory and hireable portfolio proof. In this chapter, you will master SDLC project planning, low-fidelity wireframing, maintainable directory structures, cross-tool integration across HTML5/CSS3, Photoshop, Excel, and SQL, systematic QA testing, Git version control, crisp README documentation, and professional portfolio presentation.',
+    simpleHi: 'इंटरव्यू में "मुझे HTML, SQL और Excel आता है" बोलने से उतना असर नहीं पड़ता जितना एक चलता हुआ असली प्रोजेक्ट दिखाने से पड़ता है! इस अध्याय में हम सीखेंगे कि एक बिखरे हुए आइडिया को प्रोफेशनल प्रोडक्ट में कैसे बदलें — SDLC प्लानिंग और वायरफ़्रेमिंग से लेकर साफ़ फ़ोल्डर स्ट्रक्चर, QA टेस्टिंग, Git वर्ज़न कंट्रोल और ज़बरदस्त README के साथ अपना पोर्टफ़ोलियो सजाने तक।',
+    simpleEn: 'Saying "I know Excel, SQL, and HTML" gets polite nods — showing a working live project gets job offers. In this chapter, you learn how pros actually ship real work from scratch: SDLC planning, quick wireframes, clean folder trees, connecting Photoshop/SQL/Excel/Web together, QA testing, Git commits, and recruiter-ready READMEs.',
   ),
   durationMinutes: 140,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'सीधे कोडिंग या डिज़ाइनिंग शुरू करने से प्रोजेक्ट अधूरा रह जाता है। सॉफ्टवेयर डेवलपमेंट लाइफ़ साइकिल (SDLC) छह व्यवस्थित चरण देती है: आवश्यकता विश्लेषण (Requirements), डिज़ाइन, निर्माण (Development), परीक्षण (Testing), तैनाती (Deployment) और रखरखाव (Maintenance)। शुरुआती समय में स्पष्ट "MVP" (Minimum Viable Product) तय करने से Scope Creep रुकता है।',
         en: 'Jumping straight into code or Photoshop without planning leads to missed deadlines and tangled files. The Software Development Life Cycle (SDLC) organizes delivery across six phases: Requirements, Design, Development, Testing, Deployment, and Maintenance. Locking an achievable Minimum Viable Product (MVP) prevents uncontrolled scope creep.',
+        simpleHi: 'बिना प्लान बनाए सीधे कोड या Photoshop खोलने से 90% प्रोजेक्ट आधे में दम तोड़ देते हैं! SDLC बस एक समझदार रोडमैप है: पहले ज़रूरतें लिखो → नक्शा बनाओ → बनाओ → टेस्ट करो → लाइव करो → संभालो। और सबसे ज़रूरी ट्रिक: शुरुआत में छोटा MVP (सबसे काम का पहला वर्ज़न) लॉक कर लीजिए — बीच में "चलो ये फ़ीचर भी जोड़ देते हैं" वाला Scope Creep प्रोजेक्ट की जान ले लेता है!',
+        simpleEn: 'Opening VS Code or Photoshop before writing a plan is why most student projects stall halfway. SDLC keeps you grounded in six calm steps: Requirements -> Design -> Build -> Test -> Deploy -> Maintain. Lock down a lean MVP (version 1.0 that truly works) early so endless "oh let\'s add one more feature" scope creep never derails your deadline.',
       ),
       keyPoints: [
         BilingualText(hi: 'Scope Document में लिखें: प्रोजेक्ट क्या करेगा (In-Scope) और क्या अभी नहीं करेगा (Out-of-Scope)।', en: 'Document explicitly what is In-Scope versus Out-of-Scope for version 1.0.'),
@@ -44,6 +48,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'वायरफ़्रेम किसी वेबसाइट या डैशबोर्ड का सरल कंकाल (ब्लूप्रिंट) होता है, जिसे कागज़, Figma या ड्रॉइंग टूल पर बिना रंग-फ़ोटो लगाए बनाया जाता है। इससे पहले से स्पष्ट हो जाता है कि नेविगेशन बार, हीरो सेक्शन, टेबल, फ़िल्टर और कॉल-टू-एक्शन बटन कहाँ होंगे। कागज़ पर बदलाव करने में 30 सेकंड लगते हैं, जबकि कोड के बाद घंटों।',
         en: 'A wireframe is a stripped-back structural blueprint sketched on paper or tools like Figma before selecting colors or images. Mapping navigation bars, KPI cards, tables, and CTAs upfront validates usability in minutes rather than wasting hours refactoring HTML/CSS later.',
+        simpleHi: 'रंग और फ़ॉन्ट चुनने से पहले कागज़ पर 10 मिनट का पेंसिल स्केच बना लीजिए — वही Wireframe है! सोचिए कहाँ मेन्यू होगा, कहाँ बटन और कहाँ टेबल। कागज़ पर बॉक्स मिटाकर दोबारा बनाने में 30 सेकंड लगते हैं; पर HTML/CSS लिख देने के बाद लेआउट बदलने में पूरे 4 घंटे लग जाते हैं!',
+        simpleEn: 'Before picking pretty fonts or shadows, spend 10 minutes sketching boxes on paper — that is a Wireframe. Deciding where the navbar, filters, and CTA live on paper takes 30 seconds to erase and improve; changing your mind after coding CSS takes hours.',
       ),
       keyPoints: [
         BilingualText(hi: 'हमेशा Mobile-First वायरफ़्रेम से शुरू करें फिर Tablet और Desktop लेआउट बढ़ाएँ।', en: 'Sketch mobile layouts first to prioritize essential content before expanding to desktop grids.'),
@@ -60,6 +66,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'एक ही फ़ोल्डर में `final.html`, `final2_new.html`, `img1.png` और `db.sql` भर देने से टीम या क्लाइंट प्रोजेक्ट समझ नहीं पाते। उद्योग में साफ़ श्रेणीबद्ध फ़ोल्डर संरचना, छोटे अक्षर (lowercase), बिना स्पेस के नाम (kebab-case या snake_case) और रिलेटिव पाथ (`./assets/img/logo.webp`) उपयोग किए जाते हैं।',
         en: 'Dumping files named final_v2_new.html and untitled1.png into one directory breaks maintainability and relative links on Linux hosting servers. Always enforce clean subfolders, lowercase names, hyphens/underscores instead of spaces, and predictable relative paths.',
+        simpleHi: 'हम सबने कभी न कभी final_final_pakka2.html जैसी फ़ाइलें बनाई हैं! पर असली कंपनियों में सीनियर डेवलपर आपका GitHub फ़ोल्डर खोलते ही समझ जाते हैं कि आप प्रो हैं या नहीं। assets/, data/, design/, docs/ जैसे साफ़ सब-फ़ोल्डर रखिए, फ़ाइल के नाम छोटे अक्षरों में बिना स्पेस के लिखिए (hero-banner.webp), ताकि Linux सर्वर पर एक भी लिंक न टूटे!',
+        simpleEn: 'We have all been guilty of final_FINAL_v2.html once! Yet hiring managers judge craftsmanship within seconds of opening your folder tree. Separate assets/, data/, design/, and docs/, keep filenames lowercase with hyphens (hero-banner.webp), and avoid spaces so Linux hosting servers never throw surprise 404 errors.',
       ),
       codeSnippet: '''institute-capstone/
 ├── index.html
@@ -91,6 +99,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'ADCA की वास्तविक ताकत विभिन्न विषयों को एक साथ जोड़ने में है। उदाहरण के लिए एक कंप्यूटर संस्थान कैपस्टोन में: Photoshop से हल्का WebP बैनर व लोगो तैयार होता है; SQL में नॉर्मलाइज़्ड छात्र/कोर्स/शुल्क डेटाबेस बनता है; उसी CSV एक्सपोर्ट से Excel में डायनामिक PivotTable KPI डैशबोर्ड तैयार होता है; और HTML5/CSS3 में एक रिस्पॉन्सिव वेबसाइट सबको जोड़कर प्रस्तुत करती है।',
         en: 'True ADCA mastery appears when disciplines interlock: Photoshop produces crisp WebP banners and brand assets; SQL models normalized student, batch, and fee records; exported CSVs feed automated Excel PivotTable/XLOOKUP executive dashboards; and semantic HTML5/CSS3 wraps the public web portal cleanly.',
+        simpleHi: 'यहीं ADCA का असली पावरहाउस दिखता है — अलग-अलग सीखे सभी टूल्स को एक टीम की तरह काम पर लगाना! सोचिए एक कंप्यूटर कोचिंग का पूर्ण प्रोजेक्ट: Photoshop से हल्का बैनर → SQL में साफ़-सुथरा डेटाबेस → उसी डेटा से Excel का स्मार्ट KPI डैशबोर्ड → और HTML5/CSS3 में एक चमकती रिस्पॉन्सिव वेबसाइट। अब इसे देखकर कोई भी इंटरव्यूअर तुरंत इंप्रेस हो जाएगा!',
+        simpleEn: 'This is where ADCA stops feeling like separate subjects and becomes a real superpower. Picture one cohesive institute project: Photoshop creates crisp lightweight WebP visuals -> SQL holds normalized student and fee tables -> exported CSVs drive live Excel KPI dashboards -> and HTML5/CSS3 wraps it into a responsive web portal. Recruiters love seeing pieces work together!',
       ),
       keyPoints: [
         BilingualText(hi: 'इमेज वेब पर लगाने से पहले WebP/PNG में संपीड़ित कर 200KB के भीतर रखें।', en: 'Compress web-exported Photoshop assets under 200KB with descriptive alt attributes.'),
@@ -107,6 +117,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'जब डेटाबेस, Tally/Excel और वेब डैशबोर्ड अलग-अलग चलें, तो सबसे बड़ा जोखिम आँकड़ों का बेमेल (Mismatch) होना है। इसलिए हर रिपोर्टिंग चरण में "Reconciliation Check" रखें: जैसे SQL की SUM(fee_paid) राशि Excel डैशबोर्ड के कुल राजस्व और Tally वाउचर योग के बिल्कुल बराबर होनी चाहिए।',
         en: 'Whenever data moves across SQL, Excel, Tally, and HTML reporting layers, mismatches erode stakeholder trust. Build explicit reconciliation checks confirming that total records, fee revenue, and pending balances match identically across every output format.',
+        simpleHi: 'सोचिए बॉस को SQL रिपोर्ट में कुल कमाई ₹5,00,000 दिखे और Excel डैशबोर्ड में ₹4,85,000 — पूरा भरोसा एक सेकंड में टूट जाएगा! इसीलिए प्रोफेशनल हमेशा Reconciliation Check करते हैं: एक ही तारीख़ फ़ॉर्मेट (YYYY-MM-DD) रखो, डुप्लिकेट हटाओ, और हर जगह का टोटल मिलान करो ताकि एक पैसे का भी अंतर न रहे।',
+        simpleEn: 'Nothing loses a manager\'s trust faster than your SQL query showing ₹5,00,000 while your Excel dashboard shows ₹4,85,000! Build a quick Reconciliation Check every time data moves between tools: standardize dates as YYYY-MM-DD, trim stray spaces, deduplicate keys, and verify grand totals match to the exact rupee.',
       ),
       keyPoints: [
         BilingualText(hi: 'तारीख़ हमेशा अंतरराष्ट्रीय ISO मानक YYYY-MM-DD में रखें ताकि सॉर्टिंग व Excel/SQL में त्रुटि न हो।', en: 'Standardize exported dates in ISO format (YYYY-MM-DD) to eliminate locale ambiguity.'),
@@ -123,6 +135,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'प्रोजेक्ट डिलीवर करने से पहले स्वयं ही एक सख्त उपयोगकर्ता बनकर उसकी जाँच करें। मुख्य परीक्षण श्रेणियाँ हैं: Functional Testing (हर लिंक, बटन, फ़ॉर्म और SQL क्वेरी सही चले), Responsive Testing (360px मोबाइल से 1440px डेस्कटॉप तक लेआउट न टूटे), Cross-Browser जाँच, Performance (पेज लोड गति) और Accessibility (रंग कंट्रास्ट व कीबोर्ड नेविगेशन)।',
         en: 'Never ship an untested capstone. Act as an adversarial end user across five QA pillars: Functional testing (links, forms, SQL queries, Excel formulas), Responsive layout checks (360px mobile to 1440px desktop), Cross-browser consistency, Performance auditing (image weights), and Accessibility (contrast, alt text, keyboard tab order).',
+        simpleHi: 'डेमो से ठीक पहले प्रोजेक्ट को अपने सबसे बड़े आलोचक की तरह टेस्ट करिए — वरना पहला ही बग क्लाइंट या परीक्षक के सामने फूटेगा! Browser DevTools (F12) खोलकर मोबाइल साइज़ पर लेआउट चेक करिए, हर लिंक व बटन दबाकर देखिए, भारी फ़ोटो हल्की करिए और हर छोटी गलती एक Issue Log में लिखकर बारी-बारी ठीक करिए।',
+        simpleEn: 'Test your own work like a tough critic before anyone else touches it — bugs love hiding until demo day! Pop open DevTools (F12) to check mobile screens, click every single link and form, verify formula totals, check image weights, and log every bug until your QA checklist is green.',
       ),
       keyPoints: [
         BilingualText(hi: 'Chrome DevTools (F12) → Device Toolbar से विभिन्न स्क्रीन आकार तुरंत टेस्ट करें।', en: 'Use Browser DevTools (F12) device emulation to test mobile overflow and touch targets.'),
@@ -139,6 +153,8 @@ const Chapter adcaCh11 = Chapter(
       content: BilingualText(
         hi: 'Git आपके कोड व दस्तावेज़ों की समय-यात्रा मशीन है। `project_final_v3_REAL.zip` जैसी कॉपियाँ बनाने की बजाय हर सार्थक सुधार को छोटे स्पष्ट Commit संदेश के साथ सहेजें। GitHub/GitLab रिपॉज़िटरी आपके काम का लाइव ऑनलाइन प्रमाण बनती है जिसे भर्तीकर्ता सीधे जाँच सकते हैं।',
         en: 'Git replaces chaotic zip copies like final_v3_REAL.zip with a verifiable timeline of atomic commits. Hosting repositories on GitHub lets recruiters inspect your SQL schemas, HTML/CSS craftsmanship, commit discipline, and documentation directly.',
+        simpleHi: 'Git को अपने कोड की टाइम-मशीन समझिए — कभी कुछ टूट जाए तो सेकंड भर में पुराने सही वर्ज़न पर वापस! रोज़ाना ZIP फ़ाइलों का कचरा बनाने की बजाय छोटे-छोटे साफ़ Commits के साथ GitHub पर सेव करें। बस एक गांठ बाँध लीजिए: पासवर्ड, निजी डेटा या .env फ़ाइलें गलती से भी पब्लिक GitHub पर अपलोड मत करिए (.gitignore में डालें)!',
+        simpleEn: 'Git is basically a time machine for your project — mess something up today and jump right back to yesterday\'s working version. Skip messy zip folders and push crisp, meaningful commits to GitHub where recruiters can see your craft. One golden rule: always put passwords and .env secrets inside .gitignore so they never hit a public repo!',
       ),
       codeSnippet: '''git init
 git status
@@ -162,6 +178,8 @@ git push -u origin main''',
       content: BilingualText(
         hi: 'मुख्य `main` ब्रांच को हमेशा स्थिर व कार्यशील रखें। नया फ़ीचर जोड़ने या बग ठीक करने से पहले अलग ब्रांच (जैसे `git checkout -b fix/nav-menu`) बनाएँ। काम पूरा व टेस्ट होने के बाद ही उसे मुख्य ब्रांच में Merge करें ताकि गलती होने पर मुख्य प्रोजेक्ट सुरक्षित रहे।',
         en: 'Keep the main branch green and deployable at all times. Create dedicated feature or fix branches (git checkout -b feat/fee-report) for isolated changes, test thoroughly, and merge cleanly via Pull Requests.',
+        simpleHi: 'main ब्रांच को अपनी चलती हुई दुकान समझिए — वहाँ सीधे तोड़फोड़ नहीं करते! नया बदलाव हमेशा एक अलग Branch (जैसे fix/nav-menu) बनाकर टेस्ट करिए; जब सब परफेक्ट चले तभी उसे main में Merge कीजिए। इससे आपका लाइव प्रोजेक्ट कभी अधूरे प्रयोग की वजह से क्रैश नहीं होगा।',
+        simpleEn: 'Treat main like your live storefront — never tear out walls while customers are inside! Whenever you add a feature or chase a bug, hop onto a side branch (git checkout -b feat/fee-report), test until rock solid, and merge cleanly back into main.',
       ),
       keyPoints: [
         BilingualText(hi: 'अर्थपूर्ण Commit उपसर्ग: `feat:`, `fix:`, `docs:`, `style:`, `refactor:`।', en: 'Follow conventional commit prefixes: feat:, fix:, docs:, style:, refactor:.'),
@@ -178,6 +196,8 @@ git push -u origin main''',
       content: BilingualText(
         hi: 'शानदार प्रोजेक्ट भी बिना README के अधूरा माना जाता है। एक मजबूत `README.md` पाठक को 30 सेकंड में बताता है कि प्रोजेक्ट कौन-सी समस्या हल करता है, किन तकनीकों का उपयोग हुआ, प्रमुख स्क्रीनशॉट कैसे दिखते हैं, इसे लोकली कैसे चलाएँ और भविष्य में क्या सुधार जोड़े जा सकते हैं।',
         en: 'An undocumented repository looks unfinished to hiring managers. A crisp README.md explains in 30 seconds what problem the project solves, lists the tech stack, embeds clean screenshots, documents exact setup commands, and outlines future roadmap ideas.',
+        simpleHi: 'भर्तीकर्ता के पास आपका पूरा कोड पढ़ने के लिए 20 मिनट नहीं होते — वह पहले 30 सेकंड में आपका README.md देखता है! इसलिए इसे अपने प्रोजेक्ट का स्मार्ट विज़िटिंग कार्ड बनाइए: 2 लाइन में समस्या और हल, चमकते स्क्रीनशॉट, प्रयुक्त टूल्स, और इसे चलाने के आसान स्टेप्स।',
+        simpleEn: 'Recruiters don\'t have 20 minutes to dig through folders — they spend 30 seconds scanning your README.md. Make it your project\'s storefront: crisp 2-line pitch, clean screenshots, tech stack used, and exact commands to run it locally.',
       ),
       steps: [
         BilingualText(hi: 'शीर्षक और 2-वाक्य प्रोजेक्ट सारांश (कौन-सी वास्तविक समस्या हल हुई)।', en: 'Clear title and crisp 2-sentence problem/solution elevator pitch.'),
@@ -196,6 +216,8 @@ git push -u origin main''',
       content: BilingualText(
         hi: 'स्टैटिक वेब कैपस्टोन को GitHub Pages, Netlify या Cloudflare Pages पर निःशुल्क HTTPS लिंक सहित लाइव किया जा सकता है। क्लाइंट को प्रोजेक्ट सौंपते समय एक ज़िप आर्काइव के बजाय स्पष्ट हैंडओवर पैक दें जिसमें लाइव लिंक, Git रिपॉज़िटरी, मास्टर PSD/Excel फ़ाइलें, SQL स्क्रिप्ट्स और 1-पेज यूज़र मैनुअल शामिल हो।',
         en: 'Publish HTML/CSS capstone frontends effortlessly over free HTTPS using GitHub Pages, Netlify, or Cloudflare Pages. For client handovers, bundle organized source archives, live URLs, credentials guidance (sent securely outside public repos), and a concise 1-page operations guide.',
+        simpleHi: 'अपने लैपटॉप में बंद वेबसाइट किसी काम की नहीं — उसे GitHub Pages, Netlify या Cloudflare Pages पर बिल्कुल फ्री में लाइव HTTPS लिंक के साथ डालिए! बस अपलोड के बाद हर फ़ोटो ज़रूर चेक कर लेना, क्योंकि Linux सर्वर पर Logo.PNG और logo.png दो अलग फ़ाइलें मानी जाती हैं!',
+        simpleEn: 'A website trapped on your laptop impresses nobody — ship it free over HTTPS using GitHub Pages, Netlify, or Cloudflare Pages! One tiny check that saves huge embarrassment: click every image after deploying, because Linux servers treat Logo.PNG and logo.png as totally different files.',
       ),
       keyPoints: [
         BilingualText(hi: 'लाइव अपलोड के बाद हर छवि व पेज लिंक पुनः जाँचें (Linux सर्वर case-sensitive होते हैं!)।', en: 'Verify every link after hosting — Linux servers treat Logo.PNG and logo.png as different files!'),
@@ -211,6 +233,8 @@ git push -u origin main''',
       content: BilingualText(
         hi: 'साक्षात्कार या अंतिम परीक्षा में आपका डेमो 3 से 5 मिनट का होना चाहिए। कोड की हर लाइन पढ़ने के बजाय समस्या → आपका आर्किटेक्चर → मुख्य स्क्रीन व SQL क्वेरी परिणाम → आपने क्या चुनौती हल की, इस कथा-क्रम (Storytelling) में प्रस्तुत करें। इंटरनेट धोखा दे तो ऑफ़लाइन स्क्रीनशॉट/वीडियो बैकअप तैयार रखें।',
         en: 'Great capstone demos run 3–5 focused minutes. Rather than reading code line-by-line, present a compelling story: real-world problem -> design/architecture diagram -> live feature walkthrough -> one tricky bug solved -> measurable outcome. Always keep offline screenshots or a short screen recording ready in case Wi-Fi drops.',
+        simpleHi: 'इंटरव्यू या वाइवा में लाइन-बाय-लाइन कोड पढ़ना सबसे बोरिंग तरीका है! इसकी जगह 3–5 मिनट की दमदार कहानी सुनाइए: "ये असली दिक्कत थी → मैंने ऐसा डिज़ाइन चुना → देखिए लाइव काम → एक मज़ेदार बग ऐसे फिक्स किया।" और हाँ, हमेशा एक ऑफ़लाइन वीडियो/स्क्रीनशॉट बैकअप रखिए ताकि ऐन वक्त पर Wi-Fi धोखा दे तो आप आराम से मुस्कुराते रहें!',
+        simpleEn: 'Never read code line by line during a demo — nobody enjoys that. Tell a crisp 3–5 minute story instead: real problem -> smart design choice -> live walkthrough -> one tricky bug you crushed -> clear result. Always keep offline screenshots or a short recording handy in case Wi-Fi bails on you mid-pitch!',
       ),
       keyPoints: [
         BilingualText(hi: 'प्रत्येक डिज़ाइन निर्णय का "क्यों" (जैसे SQL में 3NF क्यों चुना) समझाने को तैयार रहें।', en: 'Be ready to defend trade-offs: why 3NF, why WebP, why CSS Grid over fixed tables.'),
@@ -226,6 +250,8 @@ git push -u origin main''',
       content: BilingualText(
         hi: 'साधारण प्रोजेक्ट सूची से बेहतर 3 गहरी "केस स्टडीज़" हैं: एक वेब + SQL पूर्ण पोर्टल, एक Excel/Tally व्यवसाय विश्लेषण डैशबोर्ड, और एक Photoshop ब्रांडिंग किट। प्रत्येक केस स्टडी में स्पष्ट Role, प्रयुक्त टूल्स, पहले बनाम बाद का सुधार (Before/After), और GitHub/लाइव लिंक जोड़ें।',
         en: 'Three deeply documented case studies beat ten trivial demos. Showcase variety across ADCA pillars: (1) a responsive Web + SQL portal, (2) an automated Excel/Tally business dashboard, and (3) a print/digital brand design pack. Highlight context, role, tools, visual proof, and live links.',
+        simpleHi: '10 आधे-अधूरे छोटे डेमो से हज़ार गुना बेहतर हैं 3 दमदार Case Studies — एक Web + SQL पोर्टल, एक Excel/Tally डैशबोर्ड, और एक Photoshop ब्रांड किट। हर केस स्टडी में Before/After अंतर और लाइव लिंक दिखाइए। बस किसी असली ग्राहक या संस्थान का असली फ़ोन नंबर व पैसे की डिटेल पब्लिक पोर्टफ़ोलियो में डालने से पहले बदलकर नकली (anonymized) कर दीजिए!',
+        simpleEn: 'Three polished Case Studies crush ten tiny half-finished demos: one Web + SQL portal, one automated Excel/Tally dashboard, and one Photoshop brand kit. Show the before-and-after impact plus live links — just remember to swap out any real customer names, phone numbers, or financials before publishing publicly!',
       ),
       keyPoints: [
         BilingualText(hi: 'क्लाइंट/संस्थान का संवेदनशील वास्तविक डेटा दिखाने से पहले हमेशा anonymize (नाम/फ़ोन बदलें) करें।', en: 'Always anonymize real customer names, phone numbers, and financials inside public portfolio samples.'),

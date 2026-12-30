@@ -15,6 +15,8 @@ const Chapter adcaCh07 = Chapter(
   introduction: BilingualText(
     hi: 'आधुनिक बैंकिंग, ई-कॉमर्स, अस्पताल प्रबंधन और कॉलेज ERP जैसी हर डिजिटल प्रणाली की नींव डेटाबेस मैनेजमेंट सिस्टम (DBMS) है। पारंपरिक फ़ाइल सिस्टम में डेटा दोहराव (Redundancy), असंगति (Inconsistency) और सुरक्षा की कमी जैसी गंभीर समस्याएँ होती हैं। रिलेशनल DBMS (RDBMS) और स्ट्रक्चर्ड क्वेरी लैंग्वेज (SQL) हमें डेटा को टेबल्स, संबंधों (Relationships) और नियमों (Constraints) के माध्यम से सटीक, सुरक्षित और तेज़ ढंग से प्रबंधित करने की शक्ति देते हैं। इस अध्याय में आप ER डायग्राम बनाने से लेकर जटिल SQL JOIN, Subquery, Normalization, ACID ट्रांज़ैक्शन और Indexing तक का उद्योग-स्तरीय ज्ञान प्राप्त करेंगे।',
     en: 'A Database Management System (DBMS) forms the backbone of every modern digital platform, from core banking and e-commerce to hospital information systems and college ERPs. Traditional flat-file storage suffers from data redundancy, update anomalies, weak concurrency control, and poor security. Relational DBMS (RDBMS) powered by Structured Query Language (SQL) organizes data into related tables governed by strict integrity constraints, enabling fast, accurate, and secure data management. In this chapter, you will master ER modeling, SQL command families (DDL/DML/DCL/TCL), advanced querying with JOINs and subqueries, normalization up to 3NF, ACID transactions, and indexing.',
+    simpleHi: 'सोचिए अगर किसी बैंक या Amazon के लाखों ग्राहकों का डेटा अलग-अलग Excel फ़ाइलों में पड़ा हो — कितना बड़ा कन्फ़्यूज़न और गड़बड़ हो जाएगी! बस इसी समस्या को सुलझाने के लिए DBMS और SQL बने हैं। इस अध्याय में हम बिल्कुल आसान भाषा में समझेंगे कि असली कंपनियाँ अपना डेटा कैसे सजाती हैं — ER डायग्राम का ब्लूप्रिंट बनाने से लेकर SQL JOIN, Normalization (1NF–3NF), ACID ट्रांज़ैक्शन और तेज़ Indexing तक, ताकि आप इंटरव्यू और असली प्रोजेक्ट दोनों में कॉन्फ़िडेंट रहें।',
+    simpleEn: 'Imagine a bank or Amazon tracking millions of customers across scattered spreadsheets — one edit mismatch and chaos breaks loose. That is exactly why DBMS and SQL exist. In this chapter, we break down how real companies organize production data cleanly: from sketching ER blueprints and writing sharp SQL JOINs to mastering 3NF Normalization, ACID transactions, and Indexes without feeling overwhelmed.',
   ),
   durationMinutes: 150,
   notes: [
@@ -28,6 +30,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'कच्चे तथ्यों और आँकड़ों को डेटा (Data) कहते हैं, जबकि प्रोसेस किए गए अर्थपूर्ण डेटा को सूचना (Information) कहा जाता है। DBMS एक ऐसा सॉफ्टवेयर पैकेज है (जैसे MySQL, PostgreSQL, Oracle, SQL Server) जो डेटाबेस को बनाने, संग्रहित करने, अद्यतन करने, खोजने और सुरक्षित रखने का नियंत्रित वातावरण देता है। पारंपरिक फ़ाइल सिस्टम में एक ही छात्र का पता तीन अलग फ़ाइलों में होने से डेटा दोहराव और असंगति बढ़ती थी, जिसे DBMS केंद्रीयकृत नियंत्रण से समाप्त करता है।',
         en: 'Raw facts and figures are called data, whereas processed, meaningful data ready for decision-making is information. A DBMS (such as MySQL, PostgreSQL, Oracle, or Microsoft SQL Server) is system software that provides a controlled environment to create, store, retrieve, update, and secure structured databases. Unlike legacy file systems where storing the same student address in multiple files caused redundancy and update anomalies, a DBMS enforces centralized control and data independence.',
+        simpleHi: 'बिखरे हुए नंबर जैसे "92, 85, 78" सिर्फ़ Data हैं, लेकिन जब वही बता दे कि "रोहित के औसत 85% आए", तो वह काम की Information बन जाती है। DBMS (जैसे MySQL या PostgreSQL) डेटा का स्मार्ट मैनेजर है — यह सब कुछ एक ही सुरक्षित जगह पर रखता है। पुराने फ़ाइल सिस्टम में एक छात्र का पता बदलना हो तो तीन अलग फ़ाइलें ठीक करनी पड़ती थीं; DBMS में एक जगह बदलो और हर जगह तुरंत सही!',
+        simpleEn: 'Loose numbers like "92, 85, 78" are raw Data; knowing "Rohit averaged 85%" is useful Information. A DBMS (like MySQL or PostgreSQL) acts like a smart central librarian for your records. In old file folders, changing one student\'s address meant editing three separate files and hoping none got missed — a DBMS updates it once and keeps every team in sync.',
       ),
       keyPoints: [
         BilingualText(
@@ -62,6 +66,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'रिलेशनल मॉडल (E.F. Codd, 1970) डेटा को द्वि-आयामी टेबल्स (Relations) में प्रस्तुत करता है। प्रत्येक पंक्ति को टपल (Tuple/Record) और प्रत्येक स्तंभ को एट्रीब्यूट (Attribute/Field) कहते हैं। कुल स्तंभों की संख्या Degree और कुल पंक्तियों की संख्या Cardinality कहलाती है। रिकॉर्ड को विशिष्ट रूप से पहचानने और दो टेबल्स को जोड़ने के लिए विभिन्न कुंजियाँ (Keys) प्रयुक्त होती हैं।',
         en: 'Proposed by E.F. Codd in 1970, the relational model organizes data into two-dimensional tables called relations. Each row is a tuple (record), each column is an attribute (field), the column count is the degree, and the row count is the cardinality. Relational keys uniquely identify tuples and establish reliable links between separate tables.',
+        simpleHi: 'RDBMS को बस स्मार्ट और आपस में जुड़ी हुई Excel शीट्स की तरह समझें। यहाँ Row को Tuple और Column को Attribute कहते हैं — कॉलम की गिनती Degree और रो की गिनती Cardinality होती है। और Keys? जैसे हर छात्र का Roll Number उसे बाकी क्लास से अलग पहचानता है, वैसे ही Primary Key हर रिकॉर्ड की यूनीक पहचान होती है, और Foreign Key दो अलग टेबल्स के बीच का पुल (Bridge) बनती है।',
+        simpleEn: 'Think of RDBMS as supercharged, connected tables. Developers call a row a Tuple and a column an Attribute — column count is Degree and row count is Cardinality. Keys are what hold the system together: a Primary Key acts like a unique Roll Number so no two rows collide, and a Foreign Key acts as the bridge linking one table cleanly to another.',
       ),
       keyPoints: [
         BilingualText(
@@ -96,6 +102,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'डेटाबेस को SQL में बनाने से पहले उसका ब्लूप्रिंट Entity-Relationship (ER) डायग्राम के रूप में तैयार किया जाता है। इसमें Entity (आयत - जैसे Student, Course), Attribute (अंडाकार - जैसे roll_no, name), Primary Key (रेखांकित नाम) और Relationship (डायमंड - जैसे Enrolls) दर्शाए जाते हैं। Cardinality यह तय करती है कि एक एंटिटी के रिकॉर्ड दूसरी एंटिटी के कितने रिकॉर्ड से जुड़ सकते हैं: 1:1, 1:N, या M:N।',
         en: 'Before writing CREATE TABLE statements, database architects design a visual blueprint called an Entity-Relationship (ER) diagram. Rectangles represent entities (Student, Course), ovals denote attributes (roll_no, name), underlined attributes mark primary keys, and diamonds express relationships (Enrolls). Cardinality defines numeric association rules: One-to-One (1:1), One-to-Many (1:N), and Many-to-Many (M:N).',
+        simpleHi: 'घर बनाने से पहले नक्शा बनाते हैं, ठीक वैसे ही SQL टेबल लिखने से पहले ER Diagram बनता है! Rectangle असली चीज़ें (Student, Course) दिखाता है, Oval उनकी जानकारी (नाम, ईमेल), और Diamond उनके बीच का रिश्ता। Cardinality बस यह गिनती है कि किसका किससे कितना नाता है — एक विभाग में कई कर्मचारी (1:N), या एक छात्र कई कोर्स ले सकता है और एक कोर्स में कई छात्र (M:N)।',
+        simpleEn: 'Just like architects draw a floor plan before pouring concrete, database pros sketch an ER Diagram before writing SQL. Rectangles show real-world things (Student, Course), ovals show their details (name, email), and diamonds show how they connect. Cardinality simply defines the "how many" rule — like one department having many employees (1:N) or students enrolling in many courses and vice versa (M:N).',
       ),
       keyPoints: [
         BilingualText(hi: '1:1 उदाहरण: प्रत्येक कर्मचारी के लिए एक ही पार्किंग स्लॉट।', en: '1:1 example: One employee assigned one dedicated access badge.'),
@@ -117,6 +125,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'SQL (Structured Query Language) एक डिक्लेरेटिव भाषा है जिसे पाँच मुख्य उप-भाषाओं में बाँटा गया है। आप बताते हैं कि "क्या" चाहिए, डेटाबेस इंजन तय करता है कि उसे "कैसे" प्राप्त करना है। सही श्रेणी की समझ साक्षात्कार और दैनिक एडमिनिस्ट्रेशन दोनों में अत्यंत आवश्यक है।',
         en: 'SQL is a declarative relational language organized into five sub-languages. Developers specify what result they need while the query optimizer determines how to fetch it efficiently. Knowing each command family is essential for exams, interviews, and production database administration.',
+        simpleHi: 'SQL की सबसे अच्छी बात यह है कि आपको डेटाबेस से बस इतना कहना है कि "मुझे क्या चाहिए" — अंदरूनी रास्ता वह खुद ढूँढ लेता है! इसे पाँच आसान ग्रुप में बाँटकर याद रखिए: DDL (ढाँचा बनाना/हटाना), DML (डेटा डालना/बदलना), DQL (SELECT से सवाल पूछना), DCL (किसको कितनी इजाज़त देनी है), और TCL (बदलाव पक्का करें या वापस पलटें)।',
+        simpleEn: 'The beauty of SQL is that you only tell the database what you want — its engine figures out how to grab it fastest. Memorize the five families by their job: DDL builds or drops table structure, DML inserts/edits/deletes rows, DQL queries with SELECT, DCL hands out permissions, and TCL saves or rolls back transactions.',
       ),
       keyPoints: [
         BilingualText(hi: 'DDL (Definition): CREATE, ALTER, DROP, TRUNCATE, RENAME — स्कीमा बदलता है (Auto-commit)।', en: 'DDL (Definition): CREATE, ALTER, DROP, TRUNCATE, RENAME — modifies structure (typically auto-committed).'),
@@ -136,6 +146,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'टेबल बनाते समय प्रत्येक कॉलम के लिए उपयुक्त डेटा टाइप (INT, DECIMAL, VARCHAR, CHAR, DATE, BOOLEAN) और नियम (Constraints) निर्धारित करना डेटा गुणवत्ता की पहली दीवार है। DECIMAL(10,2) वित्तीय राशियों के लिए सटीक है क्योंकि FLOAT में राउंडिंग त्रुटियाँ आ सकती हैं।',
         en: 'Selecting accurate data types (INT, DECIMAL, VARCHAR, CHAR, DATE, BOOLEAN) and declarative constraints during table creation is your first line of defense against corrupt data. Always prefer DECIMAL(10,2) for monetary amounts because floating-point types introduce rounding inaccuracies.',
+        simpleHi: 'टेबल बनाते समय ही सही Data Type और Constraints लगा देना गेट पर चौकीदार खड़ा करने जैसा है — गलत डेटा अंदर घुस ही नहीं पाएगा! प्रो टिप: पैसों और फीस के लिए कभी FLOAT इस्तेमाल मत करिए, वरना दशमलव की राउंडिंग में 1 पैसे का फ़र्क़ आ सकता है; हमेशा DECIMAL(10,2) ही चुनिए।',
+        simpleEn: 'Setting strict data types and constraints inside CREATE TABLE is like posting a bouncer at the door — junk data never gets in. Real-world pro tip: never store money or fees in FLOAT, because rounding quirks can quietly lose paise or cents; always use DECIMAL(10,2) for exact financial math.',
       ),
       codeSnippet: '''CREATE TABLE students (
   student_id INT PRIMARY KEY,
@@ -163,6 +175,8 @@ const Chapter adcaCh07 = Chapter(
       content: BilingualText(
         hi: 'डेटाबेस में नई पंक्तियाँ जोड़ने के लिए INSERT INTO, मौजूदा मान बदलने के लिए UPDATE और पंक्तियाँ हटाने के लिए DELETE FROM का उपयोग होता है। UPDATE या DELETE चलाते समय WHERE क्लॉज़ भूल जाना सबसे खतरनाक गलती है, क्योंकि इससे पूरी टेबल के सभी रिकॉर्ड प्रभावित हो सकते हैं।',
         en: 'Use INSERT INTO to add rows, UPDATE to modify existing records, and DELETE FROM to remove selected tuples. Omitting the WHERE clause in an UPDATE or DELETE statement is a classic production disaster that alters or wipes every row in the table.',
+        simpleHi: 'डेटा डालना (INSERT), बदलना (UPDATE), और हटाना (DELETE) सुनने में आसान हैं — पर हर सीनियर डेवलपर एक डरावनी कहानी जानता है: UPDATE या DELETE में WHERE लिखना भूल जाना! बिना WHERE के पूरी टेबल की हर लाइन बदल या उड़ जाती है। इसलिए हमेशा पहले वही WHERE लगाकर SELECT से चेक करें, फिर सुरक्षित Transaction में बदलाव करें।',
+        simpleEn: 'INSERT, UPDATE, and DELETE look simple — until someone forgets the WHERE clause and wipes an entire live table! Every seasoned engineer lives by one golden habit: run a SELECT with that exact WHERE clause first to inspect the rows you are about to touch, and wrap risky edits in a transaction so you can ROLLBACK if anything looks off.',
       ),
       codeSnippet: '''INSERT INTO students (student_id, full_name, email, course_id, fee_paid, joined_on)
 VALUES (101, 'Aarav Sharma', 'aarav@example.edu', 3, 15000.00, '2026-07-10');
@@ -189,6 +203,8 @@ WHERE student_id = 101;''',
       content: BilingualText(
         hi: 'SELECT कथन SQL का सबसे अधिक उपयोग होने वाला भाग है। WHERE पंक्तियों को फ़िल्टर करता है (AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL के साथ), DISTINCT डुप्लिकेट परिणाम हटाता है, और ORDER BY आउटपुट को आरोही (ASC) या अवरोही (DESC) क्रम में सजाता है। ध्यान रहे कि NULL की तुलना = NULL से नहीं बल्कि IS NULL से की जाती है।',
         en: 'SELECT is the workhorse of SQL analytics. WHERE filters rows using logical and pattern operators (AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL), DISTINCT eliminates duplicate result tuples, and ORDER BY sorts rows ascending (ASC) or descending (DESC). Remember to test missing values with IS NULL rather than = NULL.',
+        simpleHi: 'डेली जॉब में आपका 80% काम SELECT के आसपास घूमता है। WHERE से काम की लाइनें छानिए, DISTINCT से दोहराव हटाइए, और ORDER BY से लिस्ट को ऊपर-नीचे सजाइए। बस एक कॉमन ट्रिक याद रखिए जो इंटरव्यू में खूब पूछी जाती है: SQL में खाली (NULL) वैल्यू का मतलब "अज्ञात" होता है, इसलिए = NULL नहीं चलता — हमेशा IS NULL लिखिए।',
+        simpleEn: 'About 80% of daily SQL work revolves around SELECT. Use WHERE to filter what you care about, DISTINCT to drop duplicates, and ORDER BY to sort results neatly. One classic interview catch: NULL means "unknown," not zero or blank text, so = NULL will fail — always test missing values using IS NULL.',
       ),
       codeSnippet: '''SELECT DISTINCT full_name, fee_paid
 FROM students
@@ -212,6 +228,8 @@ LIMIT 10;''',
       content: BilingualText(
         hi: 'रिपोर्टिंग के लिए SQL पाँच प्रमुख एग्रीगेट फ़ंक्शन देता है: COUNT(), SUM(), AVG(), MIN() और MAX()। GROUP BY समान मान वाली पंक्तियों को समूह में बाँटता है ताकि प्रत्येक विभाग या कोर्स का कुल/औसत निकल सके। WHERE समूह बनने से पहले पंक्तियाँ फ़िल्टर करता है, जबकि HAVING समूह बनने के बाद एग्रीगेट परिणाम फ़िल्टर करता है।',
         en: 'SQL summarizes large datasets through five core aggregate functions: COUNT(), SUM(), AVG(), MIN(), and MAX(). GROUP BY partitions tuples into buckets so summaries are computed per category. Crucially, WHERE filters individual rows before grouping, whereas HAVING filters grouped summaries after aggregation.',
+        simpleHi: 'जब बॉस कहे "हर कोर्स की कुल फीस और छात्र संख्या निकालो", तो GROUP BY और Aggregate फ़ंक्शन (COUNT, SUM, AVG, MIN, MAX) आपके सबसे बड़े दोस्त बनते हैं। और WHERE बनाम HAVING का फ़र्क़ बिल्कुल सीधा है: ग्रुप बनने से पहले एक-एक रो छाननी हो तो WHERE, और ग्रुप बनने के बाद टोटल/काउंट पर शर्त लगानी हो तो HAVING!',
+        simpleEn: 'Whenever your manager asks for "total revenue and headcount per course," GROUP BY paired with COUNT, SUM, AVG, MIN, and MAX saves the day. And here is the effortless way to separate WHERE vs HAVING: WHERE filters raw rows before they enter buckets; HAVING filters the finished bucket totals afterward.',
       ),
       codeSnippet: '''SELECT course_id,
        COUNT(*) AS total_students,
@@ -237,6 +255,8 @@ ORDER BY revenue DESC;''',
       content: BilingualText(
         hi: 'नॉर्मलाइज़्ड डेटाबेस में जानकारी कई टेबल्स में बँटी रहती है, जिन्हें रिपोर्ट बनाते समय JOIN की सहायता से जोड़ा जाता है। INNER JOIN केवल मेल खाने वाली पंक्तियाँ लाता है। LEFT JOIN बाएँ टेबल की सभी पंक्तियाँ रखता है और मेल न मिलने पर दाएँ कॉलम NULL भरता है। SELF JOIN एक ही टेबल को दो अलग एलियास से जोड़ता है (जैसे कर्मचारी और उसका मैनेजर)।',
         en: 'Normalized schemas split entities across separate tables that are recombined during reporting via JOINs. INNER JOIN returns only matching pairs. LEFT JOIN preserves every row from the left table and fills unmatched right columns with NULLs. SELF JOIN joins a table to itself using distinct aliases, such as matching employees with their managers.',
+        simpleHi: 'असल डेटाबेस में एक ही टेबल में सब कुछ नहीं ठूँसते — छात्रों की डिटेल एक टेबल में और कोर्स की दूसरी में रहती है। रिपोर्ट निकालते वक्त JOIN उन्हें फिर से जोड़ देता है! INNER JOIN सिर्फ़ दोनों तरफ़ मैच होने वाले रिकॉर्ड लाता है। LEFT JOIN बाएँ टेबल का एक भी रिकॉर्ड नहीं छोड़ता (मैच न हो तो NULL दिखा देगा)। और SELF JOIN तो कमाल की ट्रिक है — एक ही कर्मचारी टेबल को दो नाम देकर बॉस और स्टाफ़ की जोड़ी निकालना!',
+        simpleEn: 'Real databases split data into neat tables — students here, courses there — and JOIN stitches them back together when you need a report. INNER JOIN keeps only rows that match on both sides. LEFT JOIN keeps every single row from the left table even if the right side comes back NULL. And SELF JOIN compares a table to itself with two aliases, like pairing each employee with their manager.',
       ),
       codeSnippet: '''SELECT s.full_name, c.course_name
 FROM students s
@@ -261,6 +281,8 @@ LEFT JOIN employees m ON e.manager_id = m.emp_id;''',
       content: BilingualText(
         hi: 'किसी एक SQL क्वेरी के भीतर लिखी दूसरी क्वेरी को Subquery (Nested Query) कहते हैं। आधुनिक SQL में पठनीयता बढ़ाने के लिए Common Table Expressions (WITH cte AS ...) उपयोग होते हैं। View एक वर्चुअल टेबल है जो केवल SQL क्वेरी की परिभाषा संग्रहित करती है और सुरक्षा (केवल चुनिंदा कॉलम दिखाना) व पुनः उपयोग में अत्यंत उपयोगी है।',
         en: 'A subquery is a query nested inside another SELECT, INSERT, UPDATE, or DELETE statement. Modern SQL favors Common Table Expressions (WITH cte AS ...) to break complex multi-step analytics into readable stages. A View is a saved virtual table storing only query logic, widely used for row/column security and simplified reporting.',
+        simpleHi: 'जब एक सवाल का जवाब दूसरे सवाल की इनपुट बने — जैसे "उन छात्रों के नाम जो औसत फीस से ज़्यादा भरते हैं" — तो हम क्वेरी के अंदर क्वेरी (Subquery) लिखते हैं। बड़ी रिपोर्ट को साफ़-सुथरे स्टेप्स में पढ़ने के लिए आजकल CTE (WITH ... AS) बहुत पसंद किया जाता है। और View को समझें एक सेव किए हुए फ़िल्टर शॉर्टकट की तरह — डेटा की कॉपी नहीं बनाता, पर टीम को सिर्फ़ वही कॉलम दिखाता है जिनकी ज़रूरत है।',
+        simpleEn: 'When one question feeds the next — like finding students paying above average — you nest a Subquery inside your main query. For messy multi-step analytics, CTEs (WITH ... AS) keep your SQL clean and readable like chapters of a story. And a View is simply a saved query shortcut: it stores no duplicate rows, just safe, reusable access to selected columns.',
       ),
       codeSnippet: '''-- Subquery: students paying above average fee
 SELECT full_name, fee_paid
@@ -288,6 +310,8 @@ GROUP BY c.course_name;''',
       content: BilingualText(
         hi: 'नॉर्मलाइज़ेशन एक व्यवस्थित प्रक्रिया है जिसमें बड़ी असंगठित टेबल्स को छोटे सुव्यवस्थित टेबल्स में बाँटा जाता है ताकि Insert, Update और Delete Anomalies समाप्त हों। प्रत्येक सामान्य रूप (Normal Form) पिछली शर्त को पूरा करते हुए नई डेटा शुद्धि शर्त जोड़ता है। अधिकांश व्यावसायिक OLTP सिस्टम 3NF तक नॉर्मलाइज़्ड होते हैं।',
         en: 'Normalization systematically decomposes large redundant tables into smaller, well-structured relations to eliminate insert, update, and delete anomalies. Each normal form builds on the rules of the previous level. Most production OLTP business databases target Third Normal Form (3NF).',
+        simpleHi: 'Normalization को बस डेटा की अलमारी साफ़ करने की कला समझिए ताकि एक ही जानकारी दस जगह दोहराकर गड़बड़ न करे। इसका आसान मंत्र याद रखिए: 1NF में हर सेल में सिर्फ़ एक ही मान रखो (कॉमा लगाकर लिस्ट नहीं), 2NF में हर कॉलम पूरी Primary Key से जुड़ा हो, और 3NF में कोई नॉन-की कॉलम दूसरे नॉन-की कॉलम पर निर्भर न रहे। ज़्यादातर असली कंपनियाँ 3NF पर ही टिकती हैं!',
+        simpleEn: 'Think of Normalization as decluttering your database so changing one fact never leaves stale copies behind. Remember this crisp rule of thumb: 1NF means one atomic value per cell (no comma-packed lists), 2NF means non-key columns depend on the entire composite key, and 3NF means no non-key column depends on another non-key column. Hit 3NF and most production OLTP systems are rock solid!',
       ),
       keyPoints: [
         BilingualText(hi: '1NF (First Normal Form): प्रत्येक सेल में परमाणु (Atomic/एकल) मान हो और कोई दोहराए जाने वाले कॉलम समूह न हों।', en: '1NF: Every cell holds a single atomic value with no repeating column groups or comma-separated lists.'),
@@ -309,6 +333,8 @@ GROUP BY c.course_name;''',
       content: BilingualText(
         hi: 'बैंक ट्रांसफ़र में एक खाते से पैसा कटना और दूसरे में जुड़ना दोनों काम एक इकाई (Transaction) में होते हैं। विश्वसनीयता के लिए RDBMS चार ACID गुणों का पालन करता है। वहीं बड़े टेबल्स में तेज़ खोज के लिए B-Tree इंडेक्स बनाए जाते हैं जो किताब की अनुक्रमणिका (Index) की तरह Full Table Scan को रोकते हैं।',
         en: 'A bank transfer must debit one account and credit another as one indivisible transaction. Relational engines preserve reliability via four ACID guarantees. For read performance on millions of rows, B-Tree indexes work like a textbook index to locate records in logarithmic time without performing a full table scan.',
+        simpleHi: 'सोचिए आप किसी को UPI भेज रहे हों — आपके खाते से पैसे कट जाएँ और सामने वाले को न मिलें, तो कैसा लगेगा! इसी से बचाने के लिए ACID होता है: पूरा काम एक साथ हो या बिल्कुल न हो (Atomicity), नियम न टूटें (Consistency), दो लोग एक-दूसरे का आधा काम न देखें (Isolation), और सेव होने के बाद बिजली जाए तब भी डेटा पक्का रहे (Durability)। वहीं Index मोटी किताब के पहले पन्ने वाली सूची जैसा है — हर पन्ना पलटने की बजाय सीधे सही रिकॉर्ड पर जंप!',
+        simpleEn: 'Imagine sending a bank transfer where money leaves your account and vanishes before reaching your friend — nightmare! ACID prevents that: all-or-nothing execution (Atomicity), valid rules always (Consistency), parallel users never stepping on half-finished edits (Isolation), and committed data surviving crashes (Durability). Meanwhile, an Index works like the index at the back of a textbook so queries jump straight to the row instead of reading millions of lines.',
       ),
       keyPoints: [
         BilingualText(hi: 'Atomicity (परमाणुकता): या तो पूरा ट्रांज़ैक्शन सफल होगा या कुछ भी नहीं।', en: 'Atomicity: All-or-nothing execution; partial changes roll back completely.'),
@@ -333,6 +359,8 @@ GROUP BY c.course_name;''',
       content: BilingualText(
         hi: 'किसी भी संगठन में हर कर्मचारी को DELETE या DROP का अधिकार नहीं देना चाहिए; इसे Principle of Least Privilege कहते हैं। इसके अलावा वेब एप्लिकेशन में यूज़र इनपुट को सीधे SQL स्ट्रिंग में जोड़ने से SQL Injection हमला हो सकता है। इससे बचने के लिए हमेशा Parameterized Queries (Prepared Statements) और नियमित बैकअप रणनीति उपयोग करें।',
         en: 'Follow the Principle of Least Privilege using GRANT and REVOKE so reporting accounts cannot execute DROP or DELETE. Concatenating raw user input into SQL strings exposes applications to devastating SQL Injection attacks. Always use parameterized queries (prepared statements) and maintain tested automated backups.',
+        simpleHi: 'ऑफिस के हर इंटर्न को तिजोरी की चाबी नहीं देते — डेटाबेस में यही नियम Principle of Least Privilege है (जितना काम, उतनी ही permission)। और वेबसाइट पर यूज़र का लिखा टेक्स्ट सीधे SQL में चिपका देना सबसे बड़ी सुरक्षा चूक है (SQL Injection — हैकर लॉगिन बायपास कर टेबल उड़ा सकता है!)। हमेशा Prepared Statements यूज़ करें और बैकअप सिर्फ़ लें नहीं, बीच-बीच में Restore करके भी टेस्ट करें।',
+        simpleEn: 'You wouldn\'t hand every intern the master vault key — databases follow the same Least Privilege rule using GRANT and REVOKE. And never glue raw user text straight into SQL strings, or attackers can sneak in SQL Injection commands and dump or wipe your tables. Always use parameterized queries, and remember: an untested backup isn\'t really a backup until you verify a restore.',
       ),
       codeSnippet: '''GRANT SELECT, INSERT ON college_db.students TO 'clerk_user'@'localhost';
 REVOKE DELETE ON college_db.students FROM 'clerk_user'@'localhost';

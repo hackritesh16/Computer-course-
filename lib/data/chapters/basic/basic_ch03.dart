@@ -15,6 +15,8 @@ const Chapter basicCh03 = Chapter(
   introduction: BilingualText(
     hi: 'कंप्यूटर स्वयं हमारे शब्द या इशारे तब तक नहीं समझ सकता जब तक इनपुट डिवाइस उन्हें डिजिटल रूप में न बदलें। इसी तरह प्रोसेसिंग पूरी होने के बाद परिणाम देखने, सुनने या कागज पर प्रिंट करने के लिए हमें आउटपुट डिवाइस की जरूरत पड़ती है। इस अध्याय में हम दैनिक जीवन में प्रयोग होने वाले सभी प्रमुख इनपुट और आउटपुट उपकरणों, उनकी कार्यप्रणाली और सही चयन के बारे में विस्तार से जानेंगे।',
     en: 'A computer cannot understand our words, clicks, or drawings until input devices convert them into digital signals. Likewise, once processing finishes, output devices let us see, hear, or print the results. In this chapter, we examine every major input and output device used in classrooms, offices, banks, and homes — including how each works and when to choose it.',
+    simpleHi: 'हम कंप्यूटर को अपना काम कैसे बताते हैं और वो हमें जवाब कैसे दिखाता है? इसी का नाम Input और Output डिवाइस है! इस चैप्टर में हम Keyboard, Mouse, Scanner, Monitor, Printer और Speaker जैसे हर रोज़ दिखने वाले उपकरणों को पहचानेंगे और ये भी जानेंगे कि आजकल कौन से प्रिंटर या स्कैनर सच में काम के हैं और कौन से पुराने हो चुके हैं।',
+    simpleEn: 'How do you give instructions to a computer, and how does it show you the answer? Through Input and Output devices! In this chapter, we meet everyday gear like keyboards, mice, scanners, monitors, printers, and speakers — and also clearly point out which older devices are rarely used today.',
   ),
   durationMinutes: 85,
   notes: [
@@ -28,6 +30,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'इनपुट डिवाइस वे हार्डवेयर उपकरण हैं जिनकी मदद से उपयोगकर्ता कंप्यूटर में कच्चा डेटा, निर्देश, चित्र या ध्वनि दर्ज करता है। ये उपकरण मानवीय भाषा और क्रियाओं (जैसे बटन दबाना, माउस हिलाना या बोलना) को कंप्यूटर की बाइनरी भाषा (0 और 1) में परिवर्तित करके CPU तक भेजते हैं।',
         en: 'Input devices are hardware peripherals that allow users to feed raw data, commands, images, or sound into a computer. They convert human actions — such as pressing keys, moving a pointer, or speaking — into binary signals (0 and 1) that the CPU can process.',
+        simpleHi: 'जिस भी चीज से आप कंप्यूटर के अंदर कुछ भेजते हो — जैसे कीबोर्ड से टाइप करना, माउस से क्लिक करना, या माइक में बोलना — वो सब Input Device है! ये आपकी बात को कंप्यूटर की समझ में आने वाले 0 और 1 सिग्नल में बदल देते हैं।',
+        simpleEn: 'Anything you use to put information into a computer — typing on a keyboard, clicking a mouse, or speaking into a mic — is an Input Device! It translates your actions into signals the CPU understands.',
       ),
       keyPoints: [
         BilingualText(
@@ -50,6 +54,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'कीबोर्ड सबसे प्रमुख टेक्स्ट इनपुट डिवाइस है, जिसका मानक लेआउट QWERTY कहलाता है (यह पहली पंक्ति के छह अक्षरों से बना है)। एक सामान्य डेस्कटॉप कीबोर्ड में लगभग 104 से 108 कुंजियां होती हैं, जिन्हें उपयोग के अनुसार अलग-अलग समूहों में बांटा जाता है।',
         en: 'The keyboard is the primary text input device, commonly built with the QWERTY layout (named after the first six letters on the top letter row). A standard full-size keyboard contains roughly 104 to 108 keys grouped logically by function.',
+        simpleHi: 'अपने कीबोर्ड की पहली अक्षर वाली लाइन देखिए — Q-W-E-R-T-Y! इसीलिए इसे QWERTY कीबोर्ड कहते हैं। पूरे कीबोर्ड में करीब 104 से 108 बटन होते हैं: A–Z व 0–9 टाइप करने के लिए, F1–F12 शॉर्टकट के लिए, Ctrl/Alt/Shift साथ में दबाने के लिए, और Arrow बटन इधर-उधर जाने के लिए।',
+        simpleEn: 'Look at the top letter row of your keyboard — Q-W-E-R-T-Y! That is why it is called a QWERTY layout. Standard keyboards pack 104–108 keys in handy groups: letters and numbers, F1–F12 shortcut keys, helper keys (Ctrl, Alt, Shift), lock keys, and arrow keys for moving around.',
       ),
       keyPoints: [
         BilingualText(
@@ -84,6 +90,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'माउस एक हाथ से चलने वाला पॉइंटिंग डिवाइस है जो स्क्रीन पर कर्सर (पॉइंटर) की स्थिति नियंत्रित करता है। आधुनिक ऑप्टिकल माउस LED सेंसर से सतह की गति पहचानता है। इसमें बायां बटन (चयन/ओपन), दायां बटन (कॉन्टेक्स्ट मेन्यू) और स्क्रॉल व्हील (पेज ऊपर-नीचे) होता है।',
         en: 'A mouse is a handheld pointing device that controls the cursor on screen. Modern optical mice track movement across a surface using an LED sensor. A standard mouse includes a left button (select/open), right button (context menu), and a scroll wheel (scroll pages smoothly).',
+        simpleHi: 'माउस स्क्रीन के तीर (Pointer) को घुमाने का काम करता है। बायां बटन चीजों को चुनने और खोलने के लिए, दायां बटन एक्स्ट्रा ऑप्शन मेन्यू खोलने के लिए, और बीच का पहिया (Scroll Wheel) पेज ऊपर-नीचे करने के लिए होता है। लैपटॉप में यही काम उंगली से Touchpad पर करते हैं।',
+        simpleEn: 'A mouse moves the pointer arrow around your screen. Left-click selects or opens things, right-click opens a quick options menu, and the scroll wheel moves pages up and down. On laptops, you do the same job with your finger on the Touchpad.',
       ),
       keyPoints: [
         BilingualText(
@@ -114,6 +122,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'बड़े पैमाने पर डेटा को तेज और बिना टाइपिंग गलती के दर्ज करने के लिए विशेष स्कैनिंग उपकरण प्रयोग होते हैं। सामान्य फ्लैटबेड स्कैनर कागज के दस्तावेज और फोटो को डिजिटल छवि में बदलता है। वहीं सुपरमार्केट में बारकोड रीडर, परीक्षा कॉपी जांचने में OMR, छपे टेक्स्ट को संपादन योग्य बनाने में OCR और बैंक चेक पढ़ने में MICR उपयोग होता है।',
         en: 'Specialized scanning devices speed up data entry while eliminating typing errors. A flatbed scanner digitizes printed documents and photos. Supermarkets rely on barcode readers, exams rely on OMR sheets, document digitization uses OCR, and banks clear cheques swiftly with MICR.',
+        simpleHi: 'हर चीज टाइप करनी पड़े तो कितना वक्त लगे! इसीलिए मॉल में दुकानदार तुरंत Barcode Reader से कीमत स्कैन कर लेते हैं, और कागज या फोटो कंप्यूटर में डालने के लिए Scanner या मोबाइल स्कैन ऐप चलता है। OMR गोले वाली परीक्षा शीट जांचता है और OCR फोटो वाले शब्दों को एडिट करने लायक बनाता है। हाँ, MICR सिर्फ बैंक के चेक पढ़ने के लिए एक खास मशीन है — आम घरों या दफ्तरों में ये नहीं दिखती।',
+        simpleEn: 'Typing everything by hand takes forever, so scanners do it in a snap! Flatbed scanners digitize paper forms, Barcode Readers beep prices at supermarkets, OMR checks exam bubble sheets, and OCR turns photo text into editable typing. Note that MICR is a very specialized machine used mainly inside banks to read cheques — you won\'t see it in normal homes or offices.',
       ),
       keyPoints: [
         BilingualText(
@@ -144,6 +154,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'आजकल टेक्स्ट के अलावा आवाज, चेहरे और उंगलियों के निशान भी महत्वपूर्ण इनपुट हैं। माइक्रोफोन ध्वनि तरंगों को डिजिटल ऑडियो में बदलता है (वॉयस कॉल, रिकॉर्डिंग)। वेबकैम ऑनलाइन मीटिंग और फोटो कैप्चर के काम आता है। बायोमेट्रिक फिंगरप्रिंट स्कैनर सुरक्षा लॉगिन, आधार सत्यापन और दफ्तर में उपस्थिति दर्ज करने में उपयोग होता है।',
         en: 'Modern computing relies on voice, video, and biometric input beyond text. A microphone converts sound waves into digital audio for calls and voice typing. A webcam captures live video for meetings and snapshots. Biometric scanners verify fingerprints or iris patterns for secure logins, attendance, and ID verification.',
+        simpleHi: 'अब सिर्फ टाइप करना काफी नहीं है! माइक (Microphone) आपकी आवाज लेता है — जैसे ऑनलाइन क्लास या वॉयस टाइपिंग में। Webcam वीडियो कॉल के लिए चेहरा दिखाता है। और Fingerprint / Biometric स्कैनर आपने दफ्तर, आधार सेंटर या अपने फोन के लॉक पर जरूर देखा होगा — ये भी एक तरह का इनपुट डिवाइस है।',
+        simpleEn: 'Input isn\'t just typing anymore! A microphone takes in your voice for calls and voice typing, a webcam captures your video for online meetings, and biometric fingerprint scanners (just like unlocking your phone or office attendance) read your thumbprint safely.',
       ),
     ),
     NoteSection(
@@ -156,6 +168,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'आउटपुट डिवाइस प्रोसेस किए गए बाइनरी परिणामों को मनुष्य के समझने योग्य रूप (टेक्स्ट, चित्र, वीडियो या आवाज) में प्रस्तुत करते हैं। आउटपुट दो रूपों में मिलता है: सॉफ्ट कॉपी (जो स्क्रीन या स्पीकर पर अस्थायी रूप से दिखती/सुनाई देती है) और हार्ड कॉपी (जो कागज पर स्थायी रूप से प्रिंट होती है)।',
         en: 'Output devices translate processed binary results back into human-friendly formats such as text, graphics, video, or sound. Output takes two primary forms: Soft Copy (electronic output viewed on a screen or heard via speakers) and Hard Copy (tangible permanent output printed on paper).',
+        simpleHi: 'Output मतलब कंप्यूटर का रिजल्ट आप तक पहुंचना! ये दो रूपों में मिलता है: जब तक फाइल स्क्रीन पर दिख रही है (या आवाज स्पीकर से आ रही है), उसे Soft Copy कहते हैं — छू नहीं सकते। जैसे ही आप उसे कागज पर प्रिंट निकाल लेते हैं, वो पक्की Hard Copy बन जाती है!',
+        simpleEn: 'Output is simply how the computer shows you the result! If you just view a resume on screen or hear audio from speakers, that is a Soft Copy. Once you print that resume onto paper you can hold in your hand, it becomes a Hard Copy.',
       ),
       example: BilingualText(
         hi: 'मॉनिटर पर खुला आपका रिज्यूमे सॉफ्ट कॉपी है, जबकि प्रिंटर से कागज पर निकला वही रिज्यूमे हार्ड कॉपी है।',
@@ -172,6 +186,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'मॉनिटर को VDU (Visual Display Unit) भी कहते हैं। यह सबसे महत्वपूर्ण सॉफ्ट कॉपी आउटपुट डिवाइस है। स्क्रीन पर दिखने वाली तस्वीर छोटे-छोटे बिंदुओं से बनती है जिन्हें पिक्सेल (Pixel) कहते हैं। पिक्सेल की संख्या जितनी अधिक होती है, तस्वीर उतनी ही साफ दिखती है — इसे रेज़ोल्यूशन (जैसे 1920 × 1080 Full HD) कहते हैं।',
         en: 'A monitor, also called a VDU (Visual Display Unit), is the primary soft-copy output device. Images on screen are built from thousands or millions of tiny dots called pixels. The total pixel grid determines clarity and is known as resolution (for example, 1920 × 1080 Full HD).',
+        simpleHi: 'Monitor आपकी स्क्रीन है — जिसे VDU भी बोलते हैं। तस्वीर लाखों नन्हे बिंदुओं (Pixels) से बनती है; जितने ज्यादा Pixels, उतनी ही साफ पिक्चर (जैसे Full HD या 4K)। पुराने मोटे डिब्बे वाले CRT मॉनिटर अब बंद हो चुके हैं — आजकल हल्के और बिजली बचाने वाले LED व शानदार रंगों वाले OLED स्क्रीन ही चलते हैं।',
+        simpleEn: 'Your monitor is simply your visual screen (also called VDU). Every picture is built from millions of tiny dots called pixels — more pixels means a sharper screen (like Full HD). Bulky old box CRT monitors are gone now; today we use slim, power-saving LED screens and vibrant OLED displays.',
       ),
       keyPoints: [
         BilingualText(
@@ -202,6 +218,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'प्रिंटर डिजिटल दस्तावेजों और चित्रों को कागज पर हार्ड कॉपी में बदलता है। प्रिंट गुणवत्ता को DPI (Dots Per Inch) और गति को PPM (Pages Per Minute) में मापा जाता है। कार्य तकनीक के आधार पर प्रिंटर दो प्रकार के होते हैं: Impact (जिसमें प्रिंट हेड स्याही रिबन व कागज से टकराता है) और Non-Impact (जो बिना टकराए शांत व तेज प्रिंटिंग करते हैं)।',
         en: 'A printer produces permanent hard copies of digital documents and images on paper. Print sharpness is measured in DPI (Dots Per Inch), while speed is measured in PPM (Pages Per Minute). Printers fall into two families: Impact (physically striking an inked ribbon) and Non-Impact (contactless, quieter, and sharper printing).',
+        simpleHi: 'प्रिंटर कंप्यूटर की फाइल को कागज पर उतारता है। दो बातें खरीदते वक्त काम आती हैं: DPI (छपाई कितनी साफ है) और PPM (1 मिनट में कितने पन्ने निकलते हैं)। पुराने Impact प्रिंटर टाइपराइटर की तरह कागज पर ठक-ठक मारकर छपते थे; आज के Non-Impact प्रिंटर बिल्कुल शांत, तेज और साफ प्रिंट देते हैं।',
+        simpleEn: 'A printer puts your screen work onto paper. Two quick numbers matter: DPI (how sharp the print looks) and PPM (how many pages come out per minute). Old Impact printers tapped against the paper noisily; modern Non-Impact printers print quietly, fast, and crystal clear.',
       ),
     ),
     NoteSection(
@@ -214,6 +232,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'डॉट मैट्रिक्स प्रिंटर (DMP) छोटे पिनों से रिबन पर प्रहार करके बिंदुओं द्वारा अक्षर छापता है। यह शोर तो करता है और ग्राफिक्स गुणवत्ता साधारण होती है, लेकिन एक साथ कार्बन कॉपी निकालने में बहुत सस्ता है — इसलिए रेलवे टिकट, बैंक रसीद और थोक बिलिंग में आज भी उपयोग होता है।',
         en: 'A Dot Matrix Printer (DMP) fires tiny metal pins against an inked ribbon to form characters out of dots. Although noisy with modest graphic quality, it prints multi-part carbon copies cheaply, making it popular for railway counters, bank receipts, and wholesale billing.',
+        simpleHi: 'ये पुराने ज़माने की प्रिंटिंग तकनीक है जो आजकल बहुत कम या खास जगहों पर ही दिखती है! Daisy Wheel प्रिंटर तो लगभग बंद हो चुका है। और Dot Matrix प्रिंटर (जो पिन से रिबन पर टकराकर आवाज करता है) सिर्फ रेलवे टिकट काउंटर या थोक बिलिंग जैसी जगहों पर बचा है क्योंकि इससे कार्बन कॉपी सस्ती निकलती है।',
+        simpleEn: 'Both of these are older printer styles that are rare today! Daisy Wheel printers are practically obsolete. Dot Matrix printers (noisy pin-based machines) still survive only in special counters like railway tickets or wholesale billing because they print cheap carbon copies.',
       ),
       keyPoints: [
         BilingualText(
@@ -240,6 +260,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'घरों और दफ्तरों में आज सबसे अधिक नॉन-इम्पैक्ट प्रिंटर प्रयुक्त होते हैं। इंकजेट प्रिंटर तरल स्याही की सूक्ष्म बूंदें छिड़कता है और रंगीन फोटो के लिए बढ़िया है। लेजर प्रिंटर सूखे टोनर पाउडर और लेजर बीम का उपयोग करता है तथा बड़ी मात्रा में तेज व सस्ते टेक्स्ट दस्तावेज छापता है। थर्मल प्रिंटर बिना स्याही के खास कागज पर मॉल/ATM की रसीदें निकालता है।',
         en: 'Non-impact printers dominate modern homes and offices. Inkjet printers spray tiny droplets of liquid ink, excelling at colorful photos and small jobs. Laser printers fuse dry toner powder with heat for fast, sharp, economical office printing. Thermal printers generate ATM and retail receipts silently using heat-sensitive paper without ink.',
+        simpleHi: 'असली काम के प्रिंटर यही हैं जो आज हर जगह दिखते हैं! घर में रंगीन फोटो व थोड़े प्रिंट के लिए Inkjet (गीली स्याही वाला)। ऑफिस या दुकान में ढेर सारे तेज व सस्ते टेक्स्ट पेज के लिए Laser (सूखे पाउडर/टोनर वाला)। और ATM या मॉल की पर्ची के लिए बिना स्याही वाला Thermal प्रिंटर!',
+        simpleEn: 'These are the printers you actually see everywhere today! Inkjet (liquid ink) is great for home use and color photos. Laser (dry toner powder) is the king of offices for super-fast, low-cost text pages. And Thermal printers quietly print ATM and store receipts on heat-sensitive paper without any ink.',
       ),
       keyPoints: [
         BilingualText(
@@ -270,6 +292,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'जब सामान्य A4 प्रिंटर से बड़े और अत्यंत सटीक नक्शे या इंजीनियरिंग ब्लूप्रिंट छापने हों, तो प्लॉटर (Plotter) का उपयोग किया जाता है। क्लासरूम व मीटिंग में स्क्रीन को बड़ी दीवार पर दिखाने के लिए प्रोजेक्टर काम आता है। स्पीकर व हेडफोन डिजिटल डेटा को ध्वनि तरंगों में बदलकर सुनाते हैं।',
         en: 'For oversized, ultra-precise architectural blueprints, maps, and CAD drawings beyond A4 size, professionals rely on a Plotter. Projectors enlarge the computer screen onto a wall or white screen for classrooms and seminars. Speakers and headphones turn digital audio signals into sound.',
+        simpleHi: 'बड़े घर का नक्शा या फ्लेक्स बैनर आम प्रिंटर में नहीं छपता — उसके लिए Plotter (बड़ा स्पेशल प्रिंटर) लगता है। क्लास या मीटिंग में दीवार पर बड़ी स्क्रीन दिखाने के लिए Projector, और गाना या क्लास की आवाज सुनने के लिए Speaker या Headphone काम आते हैं।',
+        simpleEn: 'Need a giant building blueprint or flex banner? That calls for a Plotter — a huge specialty printer. Projectors throw your laptop screen onto a big classroom wall, and speakers or headphones let you hear the audio.',
       ),
     ),
     NoteSection(
@@ -282,6 +306,8 @@ const Chapter basicCh03 = Chapter(
       content: BilingualText(
         hi: 'सही उपकरण चुनने से समय और पैसा दोनों बचता है। जैसे, फोटो स्टूडियो के लिए उच्च-रेज़ोल्यूशन कलर इंकजेट प्रिंटर और बड़ा रंग-सटीक LED/OLED मॉनिटर श्रेष्ठ है, जबकि कॉलेज दफ्तर के रोजाना सैकड़ों नोट्स के लिए ब्लैक-एंड-व्हाइट लेजर प्रिंटर सबसे किफायती रहता है। टचस्क्रीन एक ऐसा उपकरण है जो इनपुट और आउटपुट दोनों का काम एक साथ करता है।',
         en: 'Choosing the right peripheral saves both money and time. A photo studio benefits from a color inkjet printer and a sharp LED/OLED monitor, while a college office printing hundreds of handouts daily saves heavily with a monochrome laser printer. Notably, a touchscreen acts as both an input and an output device at the same time.',
+        simpleHi: 'सही चीज चुनेंगे तो पैसे बचेंगे! रोज़ सैकड़ों नोट्स छापने हैं तो सस्ता ब्लैक-एंड-व्हाइट Laser प्रिंटर लीजिए। कभी-कभार रंगीन फोटो छापने हैं तो Inkjet बढ़िया है। और हाँ, आपके फोन की Touchscreen को याद रखिए — वो छूने से Input लेती है और दिखाने से Output भी देती है, यानी डबल रोल!',
+        simpleEn: 'Pick the right tool and save money! Printing hundreds of black-and-white notes? Grab a Laser printer. Printing occasional color photos at home? Go with an Inkjet. And remember your phone\'s Touchscreen — it works as both Input (when you tap) and Output (when it displays)!',
       ),
       keyPoints: [
         BilingualText(
