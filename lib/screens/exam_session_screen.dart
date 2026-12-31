@@ -400,7 +400,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(26),
                     child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
@@ -466,7 +466,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
       builder: (ctx) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(

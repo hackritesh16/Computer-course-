@@ -67,6 +67,7 @@ class ExamResultScreen extends StatelessWidget {
           ],
         ),
         body: ListView(
+          cacheExtent: 650,
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),

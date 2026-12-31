@@ -16,54 +16,17 @@ Route<T> liquidRoute<T>(Widget page) => CupertinoPageRoute<T>(
       builder: (_) => page,
     );
 
-/// Subtle frosted obsidian + warm champagne-gold ambient canvas that gives
-/// Liquid Glass cards and the floating nav bar real light to refract.
-class LiquidAmbientBackground extends StatefulWidget {
+/// Subtle frosted obsidian + warm champagne-gold ambient canvas cached once in
+/// a [RepaintBoundary] so scrolling stays locked at 60–120 FPS on Android.
+class LiquidAmbientBackground extends StatelessWidget {
   final Widget child;
   final bool animate;
 
   const LiquidAmbientBackground({
     super.key,
     required this.child,
-    this.animate = true,
+    this.animate = false,
   });
-
-  @override
-  State<LiquidAmbientBackground> createState() =>
-      _LiquidAmbientBackgroundState();
-}
-
-class _LiquidAmbientBackgroundState extends State<LiquidAmbientBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _orbController;
-
-  @override
-  void initState() {
-    super.initState();
-    _orbController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 14),
-    );
-    if (widget.animate) {
-      _orbController.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (isReducedMotion(context) || !widget.animate) {
-      _orbController.stop();
-    } else if (!_orbController.isAnimating) {
-      _orbController.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _orbController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,18 +35,15 @@ class _LiquidAmbientBackgroundState extends State<LiquidAmbientBackground>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          AnimatedBuilder(
-            animation: _orbController,
-            builder: (context, _) {
-              final t = _orbController.value;
-              final drift = math.sin(t * math.pi) * 0.14;
-              return CustomPaint(
-                painter: _AmbientOrbsPainter(drift: drift),
-                child: const SizedBox.expand(),
-              );
-            },
+          const RepaintBoundary(
+            child: CustomPaint(
+              isComplex: true,
+              willChange: false,
+              painter: _AmbientOrbsPainter(),
+              child: SizedBox.expand(),
+            ),
           ),
-          widget.child,
+          child,
         ],
       ),
     );
@@ -91,17 +51,12 @@ class _LiquidAmbientBackgroundState extends State<LiquidAmbientBackground>
 }
 
 class _AmbientOrbsPainter extends CustomPainter {
-  final double drift;
-
-  const _AmbientOrbsPainter({required this.drift});
+  const _AmbientOrbsPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     // Primary liquid gold bloom top-right
-    final goldCenter = Offset(
-      size.width * (0.82 - drift * 0.45),
-      size.height * (0.10 + drift * 0.35),
-    );
+    final goldCenter = Offset(size.width * 0.80, size.height * 0.11);
     final goldRadius = size.width * 0.85;
     final goldPaint = Paint()
       ..shader = RadialGradient(
@@ -115,10 +70,7 @@ class _AmbientOrbsPainter extends CustomPainter {
     canvas.drawCircle(goldCenter, goldRadius, goldPaint);
 
     // Soft warm amber refraction bottom-left
-    final lowerCenter = Offset(
-      size.width * (0.12 + drift * 0.4),
-      size.height * (0.82 - drift * 0.25),
-    );
+    final lowerCenter = Offset(size.width * 0.14, size.height * 0.80);
     final lowerRadius = size.width * 0.78;
     final lowerPaint = Paint()
       ..shader = RadialGradient(
@@ -132,10 +84,7 @@ class _AmbientOrbsPainter extends CustomPainter {
     canvas.drawCircle(lowerCenter, lowerRadius, lowerPaint);
 
     // Subtle cool midnight depth mid-left for realistic chromatic separation
-    final coolCenter = Offset(
-      size.width * 0.08,
-      size.height * (0.36 + drift * 0.3),
-    );
+    final coolCenter = Offset(size.width * 0.08, size.height * 0.36);
     final coolRadius = size.width * 0.62;
     final coolPaint = Paint()
       ..shader = RadialGradient(
@@ -148,16 +97,18 @@ class _AmbientOrbsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _AmbientOrbsPainter oldDelegate) =>
-      oldDelegate.drift != drift;
+  bool shouldRepaint(covariant _AmbientOrbsPainter oldDelegate) => false;
 }
 
-/// True iOS Liquid Glass translucent container with optical blur,
-/// specular rim highlight, and optional warm gold tint.
+/// High-performance iOS Liquid Glass translucent container.
+/// Uses zero-cost optical gradients & specular hairline borders by default
+/// for silky 60–120 FPS scrolling on Android; pass [useBlur]: true only on
+/// static/fixed hero chrome where real backdrop refraction is desired.
 class LiquidGlassCard extends StatelessWidget {
   final Widget child;
   final double radius;
   final double blur;
+  final bool useBlur;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
   final Color? tintColor;
@@ -170,7 +121,8 @@ class LiquidGlassCard extends StatelessWidget {
     super.key,
     required this.child,
     this.radius = AppRadii.lg,
-    this.blur = 18,
+    this.blur = 12,
+    this.useBlur = false,
     this.padding,
     this.margin,
     this.tintColor,
@@ -185,44 +137,48 @@ class LiquidGlassCard extends StatelessWidget {
     final borderRadius = BorderRadius.circular(radius);
     final baseTint = tintColor ??
         (goldHighlight
-            ? const Color(0xFF2B2010).withOpacity(.55)
-            : Colors.white.withOpacity(.065));
+            ? const Color(0xFF281E0E).withOpacity(.82)
+            : const Color(0xFF141419).withOpacity(.78));
 
-    Widget glassBody = ClipRRect(
-      borderRadius: borderRadius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            borderRadius: borderRadius,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: goldHighlight
-                  ? [
-                      AppColors.goldLight.withOpacity(.17),
-                      baseTint,
-                      Colors.black.withOpacity(.42),
-                    ]
-                  : [
-                      Colors.white.withOpacity(.11),
-                      baseTint,
-                      Colors.white.withOpacity(.025),
-                    ],
-            ),
-            border: Border.all(
-              color: borderColor ??
-                  (goldHighlight
-                      ? AppColors.goldLight.withOpacity(.38)
-                      : Colors.white.withOpacity(.16)),
-              width: borderWidth,
-            ),
-          ),
-          child: child,
+    final innerContent = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: goldHighlight
+              ? [
+                  const Color(0xFF3E2E14).withOpacity(.88),
+                  baseTint,
+                  const Color(0xFF0E0D0B).withOpacity(.90),
+                ]
+              : [
+                  Colors.white.withOpacity(.105),
+                  baseTint,
+                  Colors.white.withOpacity(.035),
+                ],
+        ),
+        border: Border.all(
+          color: borderColor ??
+              (goldHighlight
+                  ? AppColors.goldLight.withOpacity(.38)
+                  : Colors.white.withOpacity(.15)),
+          width: borderWidth,
         ),
       ),
+      child: child,
     );
+
+    Widget glassBody = useBlur
+        ? ClipRRect(
+            borderRadius: borderRadius,
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+              child: innerContent,
+            ),
+          )
+        : innerContent;
 
     if (onTap != null) {
       glassBody = SpringPressable(onTap: onTap!, child: glassBody);
@@ -235,10 +191,10 @@ class LiquidGlassCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: goldHighlight
-                ? AppColors.gold.withOpacity(.12)
-                : Colors.black.withOpacity(.38),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
+                ? AppColors.gold.withOpacity(.10)
+                : Colors.black.withOpacity(.28),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -570,27 +526,32 @@ class LiquidIconButton extends StatelessWidget {
         child: SpringPressable(
           onTap: onTap,
           pressedScale: 0.90,
-          child: ClipOval(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: active
-                      ? AppColors.gold.withOpacity(.22)
-                      : Colors.white.withOpacity(.08),
-                  border: Border.all(
-                    color: active
-                        ? AppColors.goldLight.withOpacity(.55)
-                        : Colors.white.withOpacity(.18),
-                    width: 0.9,
-                  ),
-                ),
-                child: Icon(icon, color: color, size: 20),
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: active
+                    ? [
+                        AppColors.goldLight.withOpacity(.30),
+                        AppColors.gold.withOpacity(.18),
+                      ]
+                    : [
+                        Colors.white.withOpacity(.13),
+                        Colors.white.withOpacity(.05),
+                      ],
+              ),
+              border: Border.all(
+                color: active
+                    ? AppColors.goldLight.withOpacity(.55)
+                    : Colors.white.withOpacity(.18),
+                width: 0.9,
               ),
             ),
+            child: Icon(icon, color: color, size: 20),
           ),
         ),
       ),
@@ -630,13 +591,14 @@ class LiquidGlassBottomBar extends StatelessWidget {
     final reduced = isReducedMotion(context);
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, math.max(12, bottomPadding + 6)),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(32),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 26, sigmaY: 26),
-          child: Container(
+    return RepaintBoundary(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, math.max(12, bottomPadding + 6)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            child: Container(
             height: 66,
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
@@ -763,6 +725,7 @@ class LiquidGlassBottomBar extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -775,7 +738,7 @@ PreferredSizeWidget liquidAppBar({
   PreferredSizeWidget? bottom,
 }) {
   return AppBar(
-    backgroundColor: Colors.black.withOpacity(.28),
+    backgroundColor: const Color(0xCC0A0A0D),
     elevation: 0,
     scrolledUnderElevation: 0,
     leading: leading,
@@ -792,13 +755,15 @@ PreferredSizeWidget liquidAppBar({
     ),
     actions: actions,
     bottom: bottom,
-    flexibleSpace: ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: Colors.white.withOpacity(.08)),
+    flexibleSpace: RepaintBoundary(
+      child: ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: Colors.white.withOpacity(.08)),
+              ),
             ),
           ),
         ),

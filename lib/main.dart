@@ -122,23 +122,26 @@ class _ComputerCourseAppState extends State<ComputerCourseApp> {
                     extendBody: true,
                     body: SafeArea(
                       bottom: false,
-                      child: AnimatedSwitcher(
-                        duration: isReducedMotion(context)
-                            ? Duration.zero
-                            : AppMotion.standard,
-                        switchInCurve: AppMotion.iosCurve,
-                        switchOutCurve: AppMotion.exitCurve,
-                        transitionBuilder: (child, animation) => FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0, 0.02),
-                              end: Offset.zero,
-                            ).animate(animation),
-                            child: child,
+                      child: RepaintBoundary(
+                        child: AnimatedSwitcher(
+                          duration: isReducedMotion(context)
+                              ? Duration.zero
+                              : AppMotion.standard,
+                          switchInCurve: AppMotion.iosCurve,
+                          switchOutCurve: AppMotion.exitCurve,
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0, 0.02),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
+                            ),
                           ),
+                          child: pages[tab],
                         ),
-                        child: pages[tab],
                       ),
                     ),
                     bottomNavigationBar: LiquidGlassBottomBar(

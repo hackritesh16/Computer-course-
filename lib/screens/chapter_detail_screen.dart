@@ -120,9 +120,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(26),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                      child: Container(
+                    child: RepaintBoundary(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                        child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(26),
@@ -218,6 +219,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         ),
                       ),
                     ),
+                    ),
                   ),
                 ),
               ),
@@ -245,6 +247,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     ];
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
@@ -1162,6 +1165,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final chapter = widget.chapter;
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
@@ -1471,6 +1475,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     final chapter = widget.chapter;
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
@@ -1600,6 +1605,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     }).toList();
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),

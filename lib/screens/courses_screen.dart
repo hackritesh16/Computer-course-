@@ -51,6 +51,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),

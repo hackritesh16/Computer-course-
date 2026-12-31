@@ -288,8 +288,8 @@ BoxDecoration goldCardDecoration({
     boxShadow: [
       BoxShadow(
         color: Colors.black.withOpacity(.34),
-        blurRadius: 18,
-        offset: const Offset(0, 8),
+        blurRadius: 10,
+        offset: const Offset(0, 4),
       ),
     ],
   );

@@ -29,6 +29,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
     final results = c.examResults;
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),

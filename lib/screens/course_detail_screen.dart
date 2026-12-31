@@ -46,6 +46,7 @@ class CourseDetailScreen extends StatelessWidget {
               ],
             ),
             body: ListView(
+              cacheExtent: 650,
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),
@@ -222,13 +223,9 @@ class CourseDetailScreen extends StatelessWidget {
                     controller.tr('क्विज़', 'Quiz'),
                   ];
 
-                  return GlassEntrance(
-                    delayMs: (entry.key * 28).clamp(0, 260),
-                    offsetY: 10,
-                    child: LiquidGlassCard(
+                  return LiquidGlassCard(
                       margin: const EdgeInsets.only(bottom: 10),
                       radius: 19,
-                      blur: 14,
                       borderColor: done
                           ? AppColors.success.withOpacity(.44)
                           : accent.withOpacity(.20),
@@ -323,8 +320,7 @@ class CourseDetailScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                    ),
-                  );
+                    );
                 }),
               ],
             ),

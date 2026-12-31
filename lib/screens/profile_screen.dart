@@ -27,6 +27,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         : c.lastBackupAt!.toLocal().toString().split('.').first;
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),

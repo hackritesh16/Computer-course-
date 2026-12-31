@@ -24,6 +24,7 @@ class HomeScreen extends StatelessWidget {
         lastChapter != null ? CourseCatalog.byId(lastChapter.courseId) : null;
 
     return ListView(
+      cacheExtent: 650,
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
@@ -302,12 +303,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        ...CourseCatalog.courses.asMap().entries.map(
-              (entry) => GlassEntrance(
-                delayMs: 140 + (entry.key * 55),
-                child: _courseCard(context, entry.value),
-              ),
-            ),
+        ...CourseCatalog.courses.map((course) => _courseCard(context, course)),
         const SizedBox(height: 12),
         Text(
           controller.tr('सीखने का तरीका', 'Learning Path'),
