@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -138,7 +136,7 @@ ThemeData buildAppTheme() {
     brightness: Brightness.dark,
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.background,
-    splashColor: AppColors.gold.withOpacity(.10),
+    splashColor: AppColors.gold.withValues(alpha: .10),
     highlightColor: Colors.transparent,
     colorScheme: const ColorScheme.dark(
       primary: AppColors.gold,
@@ -195,22 +193,22 @@ ThemeData buildAppTheme() {
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: AppColors.gold.withOpacity(.35)),
+        side: BorderSide(color: AppColors.gold.withValues(alpha: .35)),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white.withOpacity(.055),
+      fillColor: Colors.white.withValues(alpha: .055),
       hintStyle: const TextStyle(color: AppColors.muted, fontSize: 13),
       labelStyle: const TextStyle(color: AppColors.goldLight, fontSize: 13),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.white.withOpacity(.14)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: .14)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: Colors.white.withOpacity(.14)),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: .14)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -221,7 +219,7 @@ ThemeData buildAppTheme() {
       activeTrackColor: AppColors.gold,
       inactiveTrackColor: Colors.white12,
       thumbColor: AppColors.goldLight,
-      overlayColor: AppColors.gold.withOpacity(.18),
+      overlayColor: AppColors.gold.withValues(alpha: .18),
       trackHeight: 4,
     ),
     textButtonTheme: TextButtonThemeData(
@@ -235,7 +233,7 @@ ThemeData buildAppTheme() {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.goldLight,
         minimumSize: const Size(48, 48),
-        side: BorderSide(color: AppColors.gold.withOpacity(.42)),
+        side: BorderSide(color: AppColors.gold.withValues(alpha: .42)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
@@ -261,33 +259,33 @@ BoxDecoration goldCardDecoration({
   bool gradient = false,
 }) {
   return BoxDecoration(
-    color: gradient ? null : Colors.white.withOpacity(.055),
+    color: gradient ? null : Colors.white.withValues(alpha: .055),
     gradient: gradient
         ? LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF352815).withOpacity(.82),
-              const Color(0xFF17130C).withOpacity(.78),
-              const Color(0xFF0E0E12).withOpacity(.88),
+              const Color(0xFF352815).withValues(alpha: .82),
+              const Color(0xFF17130C).withValues(alpha: .78),
+              const Color(0xFF0E0E12).withValues(alpha: .88),
             ],
           )
         : LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.white.withOpacity(.085),
-              Colors.white.withOpacity(.032),
+              Colors.white.withValues(alpha: .085),
+              Colors.white.withValues(alpha: .032),
             ],
           ),
     borderRadius: BorderRadius.circular(radius),
     border: Border.all(
-      color: AppColors.goldLight.withOpacity(borderOpacity),
+      color: AppColors.goldLight.withValues(alpha: borderOpacity),
       width: 0.9,
     ),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withOpacity(.34),
+        color: Colors.black.withValues(alpha: .34),
         blurRadius: 10,
         offset: const Offset(0, 4),
       ),

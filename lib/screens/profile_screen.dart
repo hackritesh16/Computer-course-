@@ -51,7 +51,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.gold.withOpacity(.28),
+                        color: AppColors.gold.withValues(alpha: .28),
                         blurRadius: 16,
                       ),
                     ],
@@ -103,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Column(
             children: [
               SwitchListTile(
-                activeColor: AppColors.goldLight,
+                activeThumbColor: AppColors.goldLight,
                 title: Text(c.tr('हिंदी भाषा', 'Hindi Language')),
                 subtitle: Text(
                   c.tr('हिंदी / English बदलें', 'Switch between Hindi & English'),
@@ -112,9 +112,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 value: c.hindi,
                 onChanged: (_) => c.toggleLanguage(),
               ),
-              Divider(height: 1, color: Colors.white.withOpacity(.08)),
+              Divider(height: 1, color: Colors.white.withValues(alpha: .08)),
               SwitchListTile(
-                activeColor: AppColors.goldLight,
+                activeThumbColor: AppColors.goldLight,
                 title: Text(c.tr('टीचर मोड', 'Teacher Mode')),
                 subtitle: Text(
                   c.tr(
@@ -166,6 +166,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'Formal academic wording, structured definitions, and detailed exam-ready explanations.',
           ),
         ),
+        const SizedBox(height: 14),
+        LiquidGlassCard(
+          radius: 20,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    c.tr('पढ़ने का फ़ॉन्ट साइज़', 'Lesson Font Size'),
+                    style: AppText.titleMedium.copyWith(fontSize: 14),
+                  ),
+                  LiquidPillBadge(
+                    label: '${(c.fontScale * 100).round()}%',
+                    color: AppColors.goldLight,
+                  ),
+                ],
+              ),
+              Slider(
+                value: c.fontScale,
+                min: AppController.minFontScale,
+                max: AppController.maxFontScale,
+                divisions: 5,
+                onChanged: c.setFontScale,
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 22),
         Text(
           c.tr('सीखने की प्रगति', 'Progress Overview'),
@@ -175,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Row(
           children: [
             _statCard(
-              '${c.completedChapterIds.length}/${c.totalChaptersCount}',
+              '${c.validCompletedChaptersCount}/${c.totalChaptersCount}',
               c.tr('अध्याय पूर्ण', 'Chapters'),
               AppColors.goldShimmer,
             ),
@@ -256,6 +286,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     onPressed: () => c.markAttendance(s.id, present: false),
                   ),
+                  IconButton(
+                    tooltip: c.tr('छात्र हटाएँ', 'Remove student'),
+                    icon: const Icon(
+                      Icons.delete_outline_rounded,
+                      color: AppColors.muted,
+                      size: 20,
+                    ),
+                    onPressed: () => _confirmRemoveStudent(s),
+                  ),
                 ],
               ),
             );
@@ -274,6 +313,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ),
+          if (c.customQuestions.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              c.tr(
+                'जोड़े गए कस्टम प्रश्न (${c.customQuestions.length})',
+                'Custom Teacher Questions (${c.customQuestions.length})',
+              ),
+              style: AppText.titleMedium.copyWith(fontSize: 14),
+            ),
+            const SizedBox(height: 8),
+            ...c.customQuestions.map(
+              (q) => LiquidGlassCard(
+                margin: const EdgeInsets.only(bottom: 8),
+                radius: 16,
+                padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            q.prompt.resolve(c.hindi),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${q.courseId.toUpperCase()} • ${q.chapterId} • ${q.options.length} options',
+                            style: AppText.numeric.copyWith(
+                              color: AppColors.muted,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: c.tr('प्रश्न हटाएँ', 'Delete question'),
+                      icon: const Icon(
+                        Icons.delete_outline_rounded,
+                        color: AppColors.danger,
+                        size: 20,
+                      ),
+                      onPressed: () => c.deleteCustomQuestion(q.id),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ],
         const SizedBox(height: 22),
         Text(
@@ -422,8 +516,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       blur: 16,
       goldHighlight: active,
       borderColor: active
-          ? AppColors.goldLight.withOpacity(.62)
-          : Colors.white.withOpacity(.14),
+          ? AppColors.goldLight.withValues(alpha: .62)
+          : Colors.white.withValues(alpha: .14),
       padding: const EdgeInsets.all(15),
       onTap: () => controller.setLearningStyle(style),
       child: Row(
@@ -435,12 +529,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13),
               color: active
-                  ? AppColors.gold.withOpacity(.28)
-                  : Colors.white.withOpacity(.08),
+                  ? AppColors.gold.withValues(alpha: .28)
+                  : Colors.white.withValues(alpha: .08),
               border: Border.all(
                 color: active
-                    ? AppColors.goldLight.withOpacity(.55)
-                    : Colors.white.withOpacity(.14),
+                    ? AppColors.goldLight.withValues(alpha: .55)
+                    : Colors.white.withValues(alpha: .14),
               ),
             ),
             child: Icon(
@@ -504,10 +598,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(.05),
+            color: Colors.white.withValues(alpha: .05),
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: Colors.white.withOpacity(.10),
+              color: Colors.white.withValues(alpha: .10),
               width: 0.8,
             ),
           ),
@@ -541,7 +635,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor: const Color(0xF0151310),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
         ),
         title: Text(c.tr('बैकअप तैयार व कॉपी हुआ', 'Backup Exported & Copied')),
         content: SizedBox(
@@ -566,317 +660,64 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _showRestoreDialog() {
     final c = widget.controller;
-    final textCtrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (_) => _RestoreBackupDialog(controller: c),
+    );
+  }
+
+  void _showEditProfileDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => _EditProfileDialog(controller: widget.controller),
+    );
+  }
+
+  void _showAddStudentDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => _AddStudentDialog(controller: widget.controller),
+    );
+  }
+
+  void _showAddQuestionDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => _AddQuestionDialog(controller: widget.controller),
+    );
+  }
+
+  void _confirmRemoveStudent(StudentRecord student) {
+    final c = widget.controller;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: const Color(0xF0151310),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
         ),
-        title: Text(c.tr('बैकअप JSON पेस्ट करें', 'Paste Backup JSON')),
-        content: TextField(
-          controller: textCtrl,
-          maxLines: 7,
-          decoration: const InputDecoration(
-            hintText: '{"schemaVersion": 2, ...}',
+        title: Text(c.tr('छात्र हटाएँ?', 'Remove Student?')),
+        content: Text(
+          c.tr(
+            '${student.name} (${student.rollNumber}) को सूची से हटाएँ?',
+            'Remove ${student.name} (${student.rollNumber}) from roster?',
           ),
         ),
         actions: [
           TextButton(
-            onPressed: () async {
-              final data = await Clipboard.getData('text/plain');
-              if (data?.text != null) {
-                textCtrl.text = data!.text!;
-              }
-            },
-            child: Text(c.tr('पेस्ट', 'Paste')),
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(c.tr('रद्द', 'Cancel')),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
             onPressed: () {
-              final err = c.restoreFromBackupJson(textCtrl.text);
+              c.removeStudent(student.id);
               Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    err ??
-                        c.tr(
-                          'डेटा सफलतापूर्वक रीस्टोर हो गया!',
-                          'Backup restored successfully!',
-                        ),
-                  ),
-                ),
-              );
             },
-            child: Text(c.tr('रीस्टोर', 'Restore')),
+            child: Text(c.tr('हटाएँ', 'Remove')),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showEditProfileDialog() {
-    final c = widget.controller;
-    final nameCtrl = TextEditingController(text: c.studentName);
-    final rollCtrl = TextEditingController(text: c.rollNumber);
-    String courseId = c.activeCourseId;
-
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: const Color(0xF0151310),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
-          ),
-          title: Text(c.tr('प्रोफाइल अपडेट करें', 'Edit Profile')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: InputDecoration(labelText: c.tr('नाम', 'Name')),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: rollCtrl,
-                decoration: InputDecoration(
-                  labelText: c.tr('रोल नंबर', 'Roll Number'),
-                ),
-              ),
-              const SizedBox(height: 10),
-              DropdownButtonFormField<String>(
-                value: courseId,
-                dropdownColor: AppColors.surfaceElevated,
-                items: CourseCatalog.courses
-                    .map(
-                      (co) => DropdownMenuItem(
-                        value: co.id,
-                        child: Text(co.name),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (v) {
-                  if (v != null) setLocal(() => courseId = v);
-                },
-                decoration: InputDecoration(
-                  labelText: c.tr('मुख्य कोर्स', 'Primary Course'),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(c.tr('रद्द', 'Cancel')),
-            ),
-            FilledButton(
-              onPressed: () {
-                c.updateProfile(
-                  name: nameCtrl.text,
-                  roll: rollCtrl.text,
-                  courseId: courseId,
-                );
-                Navigator.pop(ctx);
-              },
-              child: Text(c.tr('सेव', 'Save')),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showAddStudentDialog() {
-    final c = widget.controller;
-    final nameCtrl = TextEditingController();
-    final rollCtrl = TextEditingController();
-    String courseId = 'basic';
-
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: const Color(0xF0151310),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
-          ),
-          title: Text(c.tr('नया छात्र जोड़ें', 'Add Student')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: InputDecoration(labelText: c.tr('छात्र नाम', 'Name')),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: rollCtrl,
-                decoration: InputDecoration(labelText: c.tr('रोल नंबर', 'Roll No')),
-              ),
-              const SizedBox(height: 10),
-              DropdownButtonFormField<String>(
-                value: courseId,
-                dropdownColor: AppColors.surfaceElevated,
-                items: const [
-                  DropdownMenuItem(value: 'basic', child: Text('Basic')),
-                  DropdownMenuItem(value: 'dca', child: Text('DCA')),
-                  DropdownMenuItem(value: 'adca', child: Text('ADCA')),
-                ],
-                onChanged: (v) {
-                  if (v != null) setLocal(() => courseId = v);
-                },
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(c.tr('रद्द', 'Cancel')),
-            ),
-            FilledButton(
-              onPressed: () {
-                if (nameCtrl.text.trim().isNotEmpty &&
-                    rollCtrl.text.trim().isNotEmpty) {
-                  c.addStudent(
-                    name: nameCtrl.text,
-                    rollNumber: rollCtrl.text,
-                    courseId: courseId,
-                  );
-                }
-                Navigator.pop(ctx);
-              },
-              child: Text(c.tr('जोड़ें', 'Add')),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showAddQuestionDialog() {
-    final c = widget.controller;
-    final qCtrl = TextEditingController();
-    final aCtrl = TextEditingController();
-    final bCtrl = TextEditingController();
-    final expCtrl = TextEditingController();
-    String courseId = 'basic';
-    int correctIdx = 0;
-
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          backgroundColor: const Color(0xF0151310),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
-          ),
-          title: Text(c.tr('नया MCQ जोड़ें', 'Add Custom MCQ')),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DropdownButtonFormField<String>(
-                  value: courseId,
-                  dropdownColor: AppColors.surfaceElevated,
-                  items: const [
-                    DropdownMenuItem(value: 'basic', child: Text('Basic')),
-                    DropdownMenuItem(value: 'dca', child: Text('DCA')),
-                    DropdownMenuItem(value: 'adca', child: Text('ADCA')),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) setLocal(() => courseId = v);
-                  },
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: qCtrl,
-                  decoration: InputDecoration(labelText: c.tr('प्रश्न', 'Question')),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: aCtrl,
-                  decoration: const InputDecoration(labelText: 'Option A'),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: bCtrl,
-                  decoration: const InputDecoration(labelText: 'Option B'),
-                ),
-                const SizedBox(height: 8),
-                DropdownButtonFormField<int>(
-                  value: correctIdx,
-                  dropdownColor: AppColors.surfaceElevated,
-                  items: const [
-                    DropdownMenuItem(value: 0, child: Text('Correct: Option A')),
-                    DropdownMenuItem(value: 1, child: Text('Correct: Option B')),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) setLocal(() => correctIdx = v);
-                  },
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: expCtrl,
-                  decoration: InputDecoration(
-                    labelText: c.tr('व्याख्या', 'Explanation'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(c.tr('रद्द', 'Cancel')),
-            ),
-            FilledButton(
-              onPressed: () {
-                if (qCtrl.text.trim().isNotEmpty &&
-                    aCtrl.text.trim().isNotEmpty &&
-                    bCtrl.text.trim().isNotEmpty) {
-                  c.addCustomQuestion(
-                    ExamQuestion(
-                      id: 'custom_${DateTime.now().millisecondsSinceEpoch}',
-                      courseId: courseId,
-                      chapterId: '${courseId}_1',
-                      prompt: BilingualText(
-                        hi: qCtrl.text.trim(),
-                        en: qCtrl.text.trim(),
-                      ),
-                      options: [
-                        BilingualText(
-                          hi: aCtrl.text.trim(),
-                          en: aCtrl.text.trim(),
-                        ),
-                        BilingualText(
-                          hi: bCtrl.text.trim(),
-                          en: bCtrl.text.trim(),
-                        ),
-                      ],
-                      correctOptionIndex: correctIdx,
-                      explanation: BilingualText(
-                        hi: expCtrl.text.trim().isEmpty
-                            ? 'शिक्षक द्वारा जोड़ा गया प्रश्न।'
-                            : expCtrl.text.trim(),
-                        en: expCtrl.text.trim().isEmpty
-                            ? 'Custom teacher question.'
-                            : expCtrl.text.trim(),
-                      ),
-                      isCustom: true,
-                    ),
-                  );
-                }
-                Navigator.pop(ctx);
-              },
-              child: Text(c.tr('सेव', 'Save')),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -889,7 +730,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor: const Color(0xF0151310),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
         ),
         title: Text(c.tr('सभी डेटा रीसेट करें?', 'Reset All Data?')),
         content: Text(
@@ -919,6 +760,473 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _RestoreBackupDialog extends StatefulWidget {
+  final AppController controller;
+
+  const _RestoreBackupDialog({required this.controller});
+
+  @override
+  State<_RestoreBackupDialog> createState() => _RestoreBackupDialogState();
+}
+
+class _RestoreBackupDialogState extends State<_RestoreBackupDialog> {
+  late final TextEditingController _textCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _textCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _textCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return AlertDialog(
+      backgroundColor: const Color(0xF0151310),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
+      ),
+      title: Text(c.tr('बैकअप JSON पेस्ट करें', 'Paste Backup JSON')),
+      content: TextField(
+        controller: _textCtrl,
+        maxLines: 7,
+        decoration: const InputDecoration(
+          hintText: '{"schemaVersion": 2, ...}',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () async {
+            final data = await Clipboard.getData('text/plain');
+            if (mounted && data?.text != null) {
+              _textCtrl.text = data!.text!;
+            }
+          },
+          child: Text(c.tr('पेस्ट', 'Paste')),
+        ),
+        FilledButton(
+          onPressed: () {
+            final err = c.restoreFromBackupJson(_textCtrl.text);
+            final messenger = ScaffoldMessenger.of(context);
+            Navigator.pop(context);
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(
+                  err ??
+                      c.tr(
+                        'डेटा सफलतापूर्वक रीस्टोर हो गया!',
+                        'Backup restored successfully!',
+                      ),
+                ),
+              ),
+            );
+          },
+          child: Text(c.tr('रीस्टोर', 'Restore')),
+        ),
+      ],
+    );
+  }
+}
+
+class _EditProfileDialog extends StatefulWidget {
+  final AppController controller;
+
+  const _EditProfileDialog({required this.controller});
+
+  @override
+  State<_EditProfileDialog> createState() => _EditProfileDialogState();
+}
+
+class _EditProfileDialogState extends State<_EditProfileDialog> {
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _rollCtrl;
+  late String _courseId;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController(text: widget.controller.studentName);
+    _rollCtrl = TextEditingController(text: widget.controller.rollNumber);
+    _courseId = CourseCatalog.byId(widget.controller.activeCourseId) != null
+        ? widget.controller.activeCourseId
+        : 'basic';
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _rollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return AlertDialog(
+      backgroundColor: const Color(0xF0151310),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
+      ),
+      title: Text(c.tr('प्रोफाइल अपडेट करें', 'Edit Profile')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _nameCtrl,
+            decoration: InputDecoration(labelText: c.tr('नाम', 'Name')),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _rollCtrl,
+            decoration: InputDecoration(
+              labelText: c.tr('रोल नंबर', 'Roll Number'),
+            ),
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(
+            initialValue: _courseId,
+            dropdownColor: AppColors.surfaceElevated,
+            items: CourseCatalog.courses
+                .map(
+                  (co) => DropdownMenuItem(
+                    value: co.id,
+                    child: Text(co.name),
+                  ),
+                )
+                .toList(),
+            onChanged: (v) {
+              if (v != null) setState(() => _courseId = v);
+            },
+            decoration: InputDecoration(
+              labelText: c.tr('मुख्य कोर्स', 'Primary Course'),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(c.tr('रद्द', 'Cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            c.updateProfile(
+              name: _nameCtrl.text,
+              roll: _rollCtrl.text,
+              courseId: _courseId,
+            );
+            Navigator.pop(context);
+          },
+          child: Text(c.tr('सेव', 'Save')),
+        ),
+      ],
+    );
+  }
+}
+
+class _AddStudentDialog extends StatefulWidget {
+  final AppController controller;
+
+  const _AddStudentDialog({required this.controller});
+
+  @override
+  State<_AddStudentDialog> createState() => _AddStudentDialogState();
+}
+
+class _AddStudentDialogState extends State<_AddStudentDialog> {
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _rollCtrl;
+  String _courseId = 'basic';
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController();
+    _rollCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _rollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return AlertDialog(
+      backgroundColor: const Color(0xF0151310),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
+      ),
+      title: Text(c.tr('नया छात्र जोड़ें', 'Add Student')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _nameCtrl,
+            decoration: InputDecoration(labelText: c.tr('छात्र नाम', 'Name')),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _rollCtrl,
+            decoration: InputDecoration(labelText: c.tr('रोल नंबर', 'Roll No')),
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(
+            initialValue: _courseId,
+            dropdownColor: AppColors.surfaceElevated,
+            items: const [
+              DropdownMenuItem(value: 'basic', child: Text('Basic')),
+              DropdownMenuItem(value: 'dca', child: Text('DCA')),
+              DropdownMenuItem(value: 'adca', child: Text('ADCA')),
+            ],
+            onChanged: (v) {
+              if (v != null) setState(() => _courseId = v);
+            },
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(c.tr('रद्द', 'Cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (_nameCtrl.text.trim().isNotEmpty &&
+                _rollCtrl.text.trim().isNotEmpty) {
+              c.addStudent(
+                name: _nameCtrl.text,
+                rollNumber: _rollCtrl.text,
+                courseId: _courseId,
+              );
+            }
+            Navigator.pop(context);
+          },
+          child: Text(c.tr('जोड़ें', 'Add')),
+        ),
+      ],
+    );
+  }
+}
+
+class _AddQuestionDialog extends StatefulWidget {
+  final AppController controller;
+
+  const _AddQuestionDialog({required this.controller});
+
+  @override
+  State<_AddQuestionDialog> createState() => _AddQuestionDialogState();
+}
+
+class _AddQuestionDialogState extends State<_AddQuestionDialog> {
+  late final TextEditingController _qCtrl;
+  late final TextEditingController _aCtrl;
+  late final TextEditingController _bCtrl;
+  late final TextEditingController _cCtrl;
+  late final TextEditingController _dCtrl;
+  late final TextEditingController _expCtrl;
+  String _courseId = 'basic';
+  int _chapterNumber = 1;
+  int _correctIdx = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _qCtrl = TextEditingController();
+    _aCtrl = TextEditingController();
+    _bCtrl = TextEditingController();
+    _cCtrl = TextEditingController();
+    _dCtrl = TextEditingController();
+    _expCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _qCtrl.dispose();
+    _aCtrl.dispose();
+    _bCtrl.dispose();
+    _cCtrl.dispose();
+    _dCtrl.dispose();
+    _expCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final selectedCourse = CourseCatalog.byId(_courseId) ?? CourseCatalog.courses.first;
+    final chapters = selectedCourse.chapters;
+    final canSave = _qCtrl.text.trim().isNotEmpty &&
+        _aCtrl.text.trim().isNotEmpty &&
+        _bCtrl.text.trim().isNotEmpty &&
+        _cCtrl.text.trim().isNotEmpty &&
+        _dCtrl.text.trim().isNotEmpty;
+
+    return AlertDialog(
+      backgroundColor: const Color(0xF0151310),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
+      ),
+      title: Text(c.tr('नया 4-Option MCQ जोड़ें', 'Add Custom MCQ')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: _courseId,
+              dropdownColor: AppColors.surfaceElevated,
+              items: const [
+                DropdownMenuItem(value: 'basic', child: Text('Basic')),
+                DropdownMenuItem(value: 'dca', child: Text('DCA')),
+                DropdownMenuItem(value: 'adca', child: Text('ADCA')),
+              ],
+              onChanged: (v) {
+                if (v != null) {
+                  setState(() {
+                    _courseId = v;
+                    _chapterNumber = 1;
+                  });
+                }
+              },
+              decoration: InputDecoration(labelText: c.tr('कोर्स', 'Course')),
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<int>(
+              key: ValueKey('ch_$_courseId'),
+              initialValue: _chapterNumber,
+              dropdownColor: AppColors.surfaceElevated,
+              isExpanded: true,
+              items: chapters
+                  .map(
+                    (ch) => DropdownMenuItem(
+                      value: ch.number,
+                      child: Text(
+                        'Ch ${ch.number}: ${ch.title.resolve(c.hindi)}',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (v) {
+                if (v != null) setState(() => _chapterNumber = v);
+              },
+              decoration: InputDecoration(labelText: c.tr('अध्याय', 'Chapter')),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _qCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: c.tr('प्रश्न', 'Question')),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _aCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(labelText: 'Option A'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _bCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(labelText: 'Option B'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _cCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(labelText: 'Option C'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _dCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: const InputDecoration(labelText: 'Option D'),
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<int>(
+              initialValue: _correctIdx,
+              dropdownColor: AppColors.surfaceElevated,
+              items: const [
+                DropdownMenuItem(value: 0, child: Text('Correct: Option A')),
+                DropdownMenuItem(value: 1, child: Text('Correct: Option B')),
+                DropdownMenuItem(value: 2, child: Text('Correct: Option C')),
+                DropdownMenuItem(value: 3, child: Text('Correct: Option D')),
+              ],
+              onChanged: (v) {
+                if (v != null) setState(() => _correctIdx = v);
+              },
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _expCtrl,
+              decoration: InputDecoration(
+                labelText: c.tr('व्याख्या', 'Explanation'),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(c.tr('रद्द', 'Cancel')),
+        ),
+        FilledButton(
+          onPressed: !canSave
+              ? null
+              : () {
+                  final opts = [
+                    _aCtrl.text.trim(),
+                    _bCtrl.text.trim(),
+                    _cCtrl.text.trim(),
+                    _dCtrl.text.trim(),
+                  ];
+                  c.addCustomQuestion(
+                    ExamQuestion(
+                      id: AppController.generateId('custom'),
+                      courseId: _courseId,
+                      chapterId: '${_courseId}_$_chapterNumber',
+                      prompt: BilingualText(
+                        hi: _qCtrl.text.trim(),
+                        en: _qCtrl.text.trim(),
+                      ),
+                      options: opts
+                          .map((o) => BilingualText(hi: o, en: o))
+                          .toList(),
+                      correctOptionIndex: _correctIdx,
+                      explanation: BilingualText(
+                        hi: _expCtrl.text.trim().isEmpty
+                            ? 'शिक्षक द्वारा जोड़ा गया प्रश्न।'
+                            : _expCtrl.text.trim(),
+                        en: _expCtrl.text.trim().isEmpty
+                            ? 'Custom teacher question.'
+                            : _expCtrl.text.trim(),
+                      ),
+                      isCustom: true,
+                    ),
+                  );
+                  Navigator.pop(context);
+                },
+          child: Text(c.tr('सेव', 'Save')),
+        ),
+      ],
     );
   }
 }

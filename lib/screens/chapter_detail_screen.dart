@@ -7,18 +7,21 @@ import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_glass.dart';
+import '../widgets/styled_lesson_text.dart';
 import 'exam_session_screen.dart';
 
 class ChapterDetailScreen extends StatefulWidget {
   final Course course;
   final Chapter chapter;
   final AppController controller;
+  final String? highlightTopicKey;
 
   const ChapterDetailScreen({
     super.key,
     required this.course,
     required this.chapter,
     required this.controller,
+    this.highlightTopicKey,
   });
 
   @override
@@ -127,9 +130,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(26),
-                          color: const Color(0xFF14110D).withOpacity(.76),
+                          color: const Color(0xFF14110D).withValues(alpha: .76),
                           border: Border.all(
-                            color: AppColors.goldLight.withOpacity(.28),
+                            color: AppColors.goldLight.withValues(alpha: .28),
                           ),
                         ),
                         child: Row(
@@ -143,12 +146,12 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(18),
                                     color: done
-                                        ? AppColors.success.withOpacity(.20)
-                                        : Colors.white.withOpacity(.08),
+                                        ? AppColors.success.withValues(alpha: .20)
+                                        : Colors.white.withValues(alpha: .08),
                                     border: Border.all(
                                       color: done
-                                          ? AppColors.success.withOpacity(.6)
-                                          : AppColors.goldLight.withOpacity(.32),
+                                          ? AppColors.success.withValues(alpha: .6)
+                                          : AppColors.goldLight.withValues(alpha: .32),
                                     ),
                                   ),
                                   child: Row(
@@ -245,19 +248,13 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
       c.tr('प्रश्न', 'Q&A'),
       c.tr('टेस्ट', 'Test'),
     ];
+    final fs = c.fontScale;
 
-    return ListView(
-      cacheExtent: 650,
-      physics: const BouncingScrollPhysics(
-        parent: AlwaysScrollableScrollPhysics(),
-      ),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
-      children: [
-        // Chapter Header Card
-        LiquidGlassCard(
+    final itemBuilders = <Widget Function()>[
+      () => LiquidGlassCard(
           radius: 22,
           goldHighlight: true,
-          borderColor: accent.withOpacity(.36),
+          borderColor: accent.withValues(alpha: .36),
           padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,10 +264,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 style: AppText.displayMedium.copyWith(fontSize: 20.5),
               ),
               const SizedBox(height: 6),
-              Text(
+              StyledLessonText(
                 chapter.summary.resolve(hindi, style: widget.controller.learningStyle),
                 style: AppText.bodyMuted.copyWith(
                   color: AppColors.textSecondary,
+                  fontSize: 12.5 * fs,
                 ),
               ),
               const SizedBox(height: 12),
@@ -288,9 +286,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           gradient: c.isSimpleStyle
                               ? const LinearGradient(colors: [AppColors.goldShimmer, AppColors.gold])
                               : null,
-                          color: c.isSimpleStyle ? null : Colors.white.withOpacity(.06),
+                          color: c.isSimpleStyle ? null : Colors.white.withValues(alpha: .06),
                           border: Border.all(
-                            color: c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withOpacity(.14),
+                            color: c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withValues(alpha: .14),
                           ),
                         ),
                         child: Text(
@@ -318,9 +316,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           gradient: !c.isSimpleStyle
                               ? const LinearGradient(colors: [AppColors.goldShimmer, AppColors.gold])
                               : null,
-                          color: !c.isSimpleStyle ? null : Colors.white.withOpacity(.06),
+                          color: !c.isSimpleStyle ? null : Colors.white.withValues(alpha: .06),
                           border: Border.all(
-                            color: !c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withOpacity(.14),
+                            color: !c.isSimpleStyle ? AppColors.goldShimmer : Colors.white.withValues(alpha: .14),
                           ),
                         ),
                         child: Text(
@@ -334,6 +332,18 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         ),
                       ),
                     ),
+                  ),
+                  const SizedBox(width: 8),
+                  _fontStepButton(
+                    label: 'A−',
+                    onTap: () => c.setFontScale(c.fontScale - 0.1),
+                    enabled: c.fontScale > AppController.minFontScale + 0.01,
+                  ),
+                  const SizedBox(width: 4),
+                  _fontStepButton(
+                    label: 'A+',
+                    onTap: () => c.setFontScale(c.fontScale + 0.1),
+                    enabled: c.fontScale < AppController.maxFontScale - 0.01,
                   ),
                 ],
               ),
@@ -367,10 +377,8 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-
-        // Learning Sequence Strip
-        SingleChildScrollView(
+      () => const SizedBox(height: 12),
+      () => SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
           child: Row(
@@ -383,10 +391,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.06),
+                      color: Colors.white.withValues(alpha: .06),
                       borderRadius: BorderRadius.circular(AppRadii.pill),
                       border: Border.all(
-                        color: accent.withOpacity(.28),
+                        color: accent.withValues(alpha: .28),
                         width: 0.8,
                       ),
                     ),
@@ -405,7 +413,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       child: Icon(
                         Icons.chevron_right_rounded,
                         size: 14,
-                        color: AppColors.muted.withOpacity(.6),
+                        color: AppColors.muted.withValues(alpha: .6),
                       ),
                     ),
                 ],
@@ -413,13 +421,13 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             }).toList(),
           ),
         ),
-        const SizedBox(height: 14),
-
-        // Detailed Introduction Card
-        if (chapter.introduction != null) ...[
-          LiquidGlassCard(
+      () => const SizedBox(height: 14),
+      if (chapter.introduction != null)
+        () => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: LiquidGlassCard(
             radius: 20,
-            borderColor: accent.withOpacity(.30),
+            borderColor: accent.withValues(alpha: .30),
             padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,38 +443,45 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 9),
-                Text(
+                StyledLessonText(
                   chapter.introduction!.resolve(hindi, style: widget.controller.learningStyle),
-                  style: AppText.body.copyWith(height: 1.62),
+                  style: AppText.body.copyWith(
+                    height: 1.62,
+                    fontSize: 13.5 * fs,
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-        ],
-
-        // All Structured Subtopics (12-20 per chapter)
-        Text(
+        ),
+      () => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Text(
           c.tr(
             'विस्तृत विषय (${chapter.notes.length})',
             'Detailed Topics (${chapter.notes.length})',
           ),
           style: AppText.titleLarge,
         ),
-        const SizedBox(height: 10),
-        ...chapter.notes.asMap().entries.map((entry) {
+      ),
+      ...chapter.notes.asMap().entries.map((entry) => () {
           final idx = entry.key;
           final note = entry.value;
           final topicKey = note.id ?? '${chapter.id}_t${idx + 1}';
           final topicSaved = c.isTopicBookmarked(topicKey);
+          final highlighted = widget.highlightTopicKey == topicKey;
 
           return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 13),
             radius: 20,
             blur: 14,
-            borderColor: topicSaved
-                ? AppColors.goldShimmer.withOpacity(.42)
-                : Colors.white.withOpacity(.13),
+            goldHighlight: highlighted,
+            borderColor: highlighted
+                ? AppColors.goldShimmer.withValues(alpha: .72)
+                : topicSaved
+                    ? AppColors.goldShimmer.withValues(alpha: .42)
+                    : Colors.white.withValues(alpha: .13),
+            borderWidth: highlighted ? 1.5 : 0.9,
             padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -480,7 +495,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: accent.withOpacity(.18),
+                        color: accent.withValues(alpha: .18),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
@@ -497,11 +512,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          StyledLessonText(
                             note.heading.resolve(hindi, style: widget.controller.learningStyle),
                             style: AppText.titleMedium.copyWith(
                               color: AppColors.textPrimary,
-                              fontSize: 15,
+                              fontSize: 15 * fs,
                             ),
                           ),
                           if (note.tag != null) ...[
@@ -535,9 +550,12 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text(
+                StyledLessonText(
                   note.content.resolve(hindi, style: widget.controller.learningStyle),
-                  style: AppText.body.copyWith(height: 1.62),
+                  style: AppText.body.copyWith(
+                    height: 1.62,
+                    fontSize: 13.5 * fs,
+                  ),
                 ),
                 if (note.codeSnippet != null) ...[
                   const SizedBox(height: 12),
@@ -545,17 +563,17 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(13),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(.70),
+                      color: Colors.black.withValues(alpha: .70),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: AppColors.goldLight.withOpacity(.24),
+                        color: AppColors.goldLight.withValues(alpha: .24),
                       ),
                     ),
                     child: SelectableText(
                       note.codeSnippet!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'monospace',
-                        fontSize: 11.8,
+                        fontSize: 11.8 * fs,
                         color: AppColors.goldShimmer,
                         height: 1.5,
                       ),
@@ -584,15 +602,15 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                                 style: AppText.numeric.copyWith(
                                   color: accent,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: 12.5,
+                                  fontSize: 12.5 * fs,
                                 ),
                               ),
                               Expanded(
-                                child: Text(
+                                child: StyledLessonText(
                                   se.value.resolve(hindi, style: widget.controller.learningStyle),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppColors.textPrimary,
-                                    fontSize: 12.8,
+                                    fontSize: 12.8 * fs,
                                     height: 1.48,
                                   ),
                                 ),
@@ -616,11 +634,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             color: accent,
                           ),
                           Expanded(
-                            child: Text(
+                            child: StyledLessonText(
                               kp.resolve(hindi, style: widget.controller.learningStyle),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textSecondary,
-                                fontSize: 12.6,
+                                fontSize: 12.6 * fs,
                                 height: 1.48,
                               ),
                             ),
@@ -636,10 +654,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.info.withOpacity(.10),
+                      color: AppColors.info.withValues(alpha: .10),
                       borderRadius: BorderRadius.circular(13),
                       border: Border.all(
-                        color: AppColors.info.withOpacity(.28),
+                        color: AppColors.info.withValues(alpha: .28),
                       ),
                     ),
                     child: Column(
@@ -654,11 +672,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(
+                        StyledLessonText(
                           note.example!.resolve(hindi, style: widget.controller.learningStyle),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textPrimary,
-                            fontSize: 12.4,
+                            fontSize: 12.4 * fs,
                             height: 1.48,
                           ),
                         ),
@@ -675,10 +693,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       margin: const EdgeInsets.only(bottom: 8),
                       padding: const EdgeInsets.all(11),
                       decoration: BoxDecoration(
-                        color: AppColors.success.withOpacity(.10),
+                        color: AppColors.success.withValues(alpha: .10),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.success.withOpacity(.26),
+                          color: AppColors.success.withValues(alpha: .26),
                         ),
                       ),
                       child: Column(
@@ -696,10 +714,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           ...note.advantages.map(
                             (a) => Padding(
                               padding: const EdgeInsets.only(bottom: 3),
-                              child: Text(
+                              child: StyledLessonText(
                                 '• ${a.resolve(hindi, style: widget.controller.learningStyle)}',
-                                style: const TextStyle(
-                                  fontSize: 12.2,
+                                style: TextStyle(
+                                  fontSize: 12.2 * fs,
                                   height: 1.42,
                                 ),
                               ),
@@ -713,10 +731,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(11),
                       decoration: BoxDecoration(
-                        color: AppColors.danger.withOpacity(.10),
+                        color: AppColors.danger.withValues(alpha: .10),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.danger.withOpacity(.26),
+                          color: AppColors.danger.withValues(alpha: .26),
                         ),
                       ),
                       child: Column(
@@ -734,10 +752,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                           ...note.disadvantages.map(
                             (d) => Padding(
                               padding: const EdgeInsets.only(bottom: 3),
-                              child: Text(
+                              child: StyledLessonText(
                                 '• ${d.resolve(hindi, style: widget.controller.learningStyle)}',
-                                style: const TextStyle(
-                                  fontSize: 12.2,
+                                style: TextStyle(
+                                  fontSize: 12.2 * fs,
                                   height: 1.42,
                                 ),
                               ),
@@ -760,49 +778,51 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           );
         }),
 
-        // Chapter-level Comparison Tables
-        if (chapter.comparisonTables.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(
+      if (chapter.comparisonTables.isNotEmpty) ...[
+        () => Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 10),
+          child: Text(
             c.tr('तुलनात्मक तालिकाएँ', 'Comparison Tables'),
             style: AppText.titleLarge,
           ),
-          const SizedBox(height: 10),
-          ...chapter.comparisonTables.map(
-            (t) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: _buildTableCard(t, hindi, accent),
-            ),
+        ),
+        ...chapter.comparisonTables.map(
+          (t) => () => Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _buildTableCard(t, hindi, accent),
           ),
-        ],
+        ),
+      ],
 
-        // Chapter-level Visual Diagrams
-        if (chapter.diagrams.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(
+      if (chapter.diagrams.isNotEmpty) ...[
+        () => Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 10),
+          child: Text(
             c.tr('दृश्य आरेख (Diagrams)', 'Visual Diagrams'),
             style: AppText.titleLarge,
           ),
-          const SizedBox(height: 10),
-          ...chapter.diagrams.map(
-            (d) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: _buildDiagramCard(d, hindi, accent),
-            ),
+        ),
+        ...chapter.diagrams.map(
+          (d) => () => Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _buildDiagramCard(d, hindi, accent),
           ),
-        ],
+        ),
+      ],
 
-        // Key Terminology & Definitions
-        if (chapter.terminology.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(
+      if (chapter.terminology.isNotEmpty) ...[
+        () => Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 10),
+          child: Text(
             c.tr('मुख्य परिभाषाएँ व शब्दावली', 'Key Definitions & Glossary'),
             style: AppText.titleLarge,
           ),
-          const SizedBox(height: 10),
-          LiquidGlassCard(
+        ),
+        () => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: LiquidGlassCard(
             radius: 20,
-            borderColor: accent.withOpacity(.24),
+            borderColor: accent.withValues(alpha: .24),
             padding: const EdgeInsets.all(15),
             child: Column(
               children: chapter.terminology.asMap().entries.map((entry) {
@@ -814,26 +834,26 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      StyledLessonText(
                         item.term.resolve(hindi, style: widget.controller.learningStyle),
                         style: TextStyle(
                           color: accent,
-                          fontSize: 13,
+                          fontSize: 13 * fs,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                      StyledLessonText(
                         item.definition.resolve(hindi, style: widget.controller.learningStyle),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 12.5,
+                          fontSize: 12.5 * fs,
                           height: 1.45,
                         ),
                       ),
                       if (entry.key < chapter.terminology.length - 1) ...[
                         const SizedBox(height: 9),
-                        Divider(height: 1, color: Colors.white.withOpacity(.08)),
+                        Divider(height: 1, color: Colors.white.withValues(alpha: .08)),
                       ],
                     ],
                   ),
@@ -841,14 +861,15 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               }).toList(),
             ),
           ),
-          const SizedBox(height: 16),
-        ],
+        ),
+      ],
 
-        // Keyboard Shortcuts
-        if (chapter.shortcuts.isNotEmpty) ...[
-          LiquidGlassCard(
+      if (chapter.shortcuts.isNotEmpty)
+        () => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: LiquidGlassCard(
             radius: 18,
-            borderColor: AppColors.goldLight.withOpacity(.28),
+            borderColor: AppColors.goldLight.withValues(alpha: .28),
             padding: const EdgeInsets.all(15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -872,10 +893,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.gold.withOpacity(.14),
+                            color: AppColors.gold.withValues(alpha: .14),
                             borderRadius: BorderRadius.circular(11),
                             border: Border.all(
-                              color: AppColors.goldLight.withOpacity(.30),
+                              color: AppColors.goldLight.withValues(alpha: .30),
                             ),
                           ),
                           child: Text(
@@ -893,15 +914,15 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-        ],
+        ),
 
-        // Chapter Summary & Important Points
-        if (chapter.summaryPoints.isNotEmpty) ...[
-          LiquidGlassCard(
+      if (chapter.summaryPoints.isNotEmpty)
+        () => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: LiquidGlassCard(
             radius: 20,
             goldHighlight: true,
-            borderColor: AppColors.goldShimmer.withOpacity(.36),
+            borderColor: AppColors.goldShimmer.withValues(alpha: .36),
             padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -937,10 +958,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               ),
                             ),
                             Expanded(
-                              child: Text(
+                              child: StyledLessonText(
                                 se.value.resolve(hindi, style: widget.controller.learningStyle),
-                                style: const TextStyle(
-                                  fontSize: 12.8,
+                                style: TextStyle(
+                                  fontSize: 12.8 * fs,
                                   height: 1.48,
                                 ),
                               ),
@@ -952,64 +973,100 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-        ],
+        ),
 
-        // Teacher / Custom Notes
-        if (customNotes.isNotEmpty || c.teacherMode) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                c.tr('शिक्षक / व्यक्तिगत नोट्स', 'Teacher & Custom Notes'),
-                style: AppText.titleMedium,
+      if (customNotes.isNotEmpty || c.teacherMode) ...[
+        () => Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              c.tr('शिक्षक / व्यक्तिगत नोट्स', 'Teacher & Custom Notes'),
+              style: AppText.titleMedium,
+            ),
+            if (c.teacherMode)
+              TextButton.icon(
+                onPressed: () => _showAddNoteDialog(context),
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: Text(c.tr('जोड़ें', 'Add')),
               ),
-              if (c.teacherMode)
-                TextButton.icon(
-                  onPressed: () => _showAddNoteDialog(context),
-                  icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(c.tr('जोड़ें', 'Add')),
-                ),
-            ],
-          ),
-          ...customNotes.map(
-            (n) => LiquidGlassCard(
-              margin: const EdgeInsets.only(bottom: 10),
-              radius: 16,
-              borderColor: AppColors.goldLight.withOpacity(.3),
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          n.title,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.goldLight,
-                          ),
+          ],
+        ),
+        ...customNotes.map(
+          (n) => () => LiquidGlassCard(
+            margin: const EdgeInsets.only(bottom: 10),
+            radius: 16,
+            borderColor: AppColors.goldLight.withValues(alpha: .3),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        n.title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.goldLight,
                         ),
                       ),
-                      if (c.teacherMode)
-                        IconButton(
-                          icon: const Icon(
-                            Icons.delete_outline_rounded,
-                            size: 18,
-                            color: AppColors.danger,
-                          ),
-                          onPressed: () => c.deleteCustomNote(n.id),
+                    ),
+                    if (c.teacherMode)
+                      IconButton(
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 18,
+                          color: AppColors.danger,
                         ),
-                    ],
-                  ),
-                  Text(n.body, style: AppText.body),
-                ],
-              ),
+                        onPressed: () => c.deleteCustomNote(n.id),
+                      ),
+                  ],
+                ),
+                Text(n.body, style: AppText.body.copyWith(fontSize: 13.5 * fs)),
+              ],
             ),
           ),
-        ],
+        ),
       ],
+    ];
+
+    return ListView.builder(
+      cacheExtent: 650,
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 114),
+      itemCount: itemBuilders.length,
+      itemBuilder: (_, index) => itemBuilders[index](),
+    );
+  }
+
+  Widget _fontStepButton({
+    required String label,
+    required VoidCallback onTap,
+    required bool enabled,
+  }) {
+    return SpringPressable(
+      pressedScale: 0.92,
+      onTap: enabled ? onTap : () {},
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white.withValues(alpha: enabled ? .08 : .03),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: enabled ? .20 : .08),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
+            color: enabled ? AppColors.goldLight : AppColors.muted,
+          ),
+        ),
+      ),
     );
   }
 
@@ -1017,7 +1074,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     return LiquidGlassCard(
       radius: 16,
       blur: 10,
-      borderColor: accent.withOpacity(.28),
+      borderColor: accent.withValues(alpha: .28),
       padding: const EdgeInsets.all(13),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1048,11 +1105,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               dataRowMaxHeight: 72,
               horizontalMargin: 10,
               columnSpacing: 16,
-              headingRowColor: MaterialStateProperty.all(
-                accent.withOpacity(.14),
+              headingRowColor: WidgetStateProperty.all(
+                accent.withValues(alpha: .14),
               ),
               border: TableBorder.all(
-                color: Colors.white.withOpacity(.10),
+                color: Colors.white.withValues(alpha: .10),
                 borderRadius: BorderRadius.circular(10),
               ),
               columns: table.headers
@@ -1077,7 +1134,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                             (cell) => DataCell(
                               ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 180),
-                                child: Text(
+                                child: StyledLessonText(
                                   cell.resolve(hindi, style: widget.controller.learningStyle),
                                   style: const TextStyle(
                                     color: AppColors.textPrimary,
@@ -1103,7 +1160,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
     return LiquidGlassCard(
       radius: 16,
       blur: 10,
-      borderColor: AppColors.goldLight.withOpacity(.28),
+      borderColor: AppColors.goldLight.withValues(alpha: .28),
       padding: const EdgeInsets.all(13),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1129,9 +1186,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(.72),
+              color: Colors.black.withValues(alpha: .72),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white.withOpacity(.12)),
+              border: Border.all(color: Colors.white.withValues(alpha: .12)),
             ),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -1147,7 +1204,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
             ),
           ),
           const SizedBox(height: 7),
-          Text(
+          StyledLessonText(
             diagram.caption.resolve(hindi, style: widget.controller.learningStyle),
             style: const TextStyle(
               color: AppColors.muted,
@@ -1176,7 +1233,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 14),
             radius: 22,
-            borderColor: accent.withOpacity(.32),
+            borderColor: accent.withValues(alpha: .32),
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1186,7 +1243,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     Icon(Icons.build_circle_rounded, color: accent, size: 22),
                     const SizedBox(width: 9),
                     Expanded(
-                      child: Text(
+                      child: StyledLessonText(
                         p.title.resolve(hindi, style: widget.controller.learningStyle),
                         style: AppText.titleMedium,
                       ),
@@ -1206,10 +1263,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text(
+                StyledLessonText(
                   p.objective.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.bodyMuted.copyWith(
                     color: AppColors.textSecondary,
+                    fontSize: 12.5 * c.fontScale,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1236,10 +1294,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               ),
                             ),
                             Expanded(
-                              child: Text(
+                              child: StyledLessonText(
                                 e.value.resolve(hindi, style: widget.controller.learningStyle),
-                                style: const TextStyle(
-                                  fontSize: 13,
+                                style: TextStyle(
+                                  fontSize: 13 * c.fontScale,
                                   height: 1.45,
                                 ),
                               ),
@@ -1253,17 +1311,17 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.success.withOpacity(.12),
+                    color: AppColors.success.withValues(alpha: .12),
                     borderRadius: BorderRadius.circular(13),
                     border: Border.all(
-                      color: AppColors.success.withOpacity(.3),
+                      color: AppColors.success.withValues(alpha: .3),
                     ),
                   ),
-                  child: Text(
+                  child: StyledLessonText(
                     '${c.tr('अपेक्षित परिणाम', 'Expected Output')}: ${p.expectedOutput.resolve(hindi, style: widget.controller.learningStyle)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.success,
-                      fontSize: 12,
+                      fontSize: 12 * c.fontScale,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1302,7 +1360,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
           return LiquidGlassCard(
             margin: const EdgeInsets.only(bottom: 14),
             radius: 22,
-            borderColor: accent.withOpacity(.32),
+            borderColor: accent.withValues(alpha: .32),
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1335,10 +1393,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text(
+                StyledLessonText(
                   pr.summary.resolve(hindi, style: widget.controller.learningStyle),
                   style: AppText.bodyMuted.copyWith(
                     color: AppColors.textSecondary,
+                    fontSize: 12.5 * c.fontScale,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1354,9 +1413,9 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ...pr.deliverables.map(
                   (d) => Padding(
                     padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
+                    child: StyledLessonText(
                       '• ${d.resolve(hindi, style: widget.controller.learningStyle)}',
-                      style: const TextStyle(fontSize: 12.5, height: 1.4),
+                      style: TextStyle(fontSize: 12.5 * c.fontScale, height: 1.4),
                     ),
                   ),
                 ),
@@ -1373,10 +1432,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 ...pr.steps.asMap().entries.map(
                       (e) => Padding(
                         padding: const EdgeInsets.only(bottom: 5),
-                        child: Text(
+                        child: StyledLessonText(
                           '${e.key + 1}. ${e.value.resolve(hindi, style: widget.controller.learningStyle)}',
-                          style: const TextStyle(
-                            fontSize: 12.5,
+                          style: TextStyle(
+                            fontSize: 12.5 * c.fontScale,
                             color: AppColors.textSecondary,
                             height: 1.4,
                           ),
@@ -1427,7 +1486,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   margin: const EdgeInsets.only(bottom: 10),
                   radius: 17,
                   blur: 12,
-                  borderColor: AppColors.info.withOpacity(.28),
+                  borderColor: AppColors.info.withValues(alpha: .28),
                   child: Theme(
                     data: Theme.of(context)
                         .copyWith(dividerColor: Colors.transparent),
@@ -1451,11 +1510,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                       children: [
                         Align(
                           alignment: Alignment.centerLeft,
-                          child: Text(
+                          child: StyledLessonText(
                             entry.value.answer.resolve(hindi, style: widget.controller.learningStyle),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textSecondary,
-                              fontSize: 12.8,
+                              fontSize: 12.8 * c.fontScale,
                               height: 1.5,
                             ),
                           ),
@@ -1514,11 +1573,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     children: [
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(
+                        child: StyledLessonText(
                           entry.value.answer.resolve(hindi, style: widget.controller.learningStyle),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 13,
+                            fontSize: 13 * c.fontScale,
                             height: 1.52,
                           ),
                         ),
@@ -1542,7 +1601,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 radius: 17,
                 blur: 12,
-                borderColor: AppColors.goldLight.withOpacity(.28),
+                borderColor: AppColors.goldLight.withValues(alpha: .28),
                 child: Theme(
                   data: Theme.of(context)
                       .copyWith(dividerColor: Colors.transparent),
@@ -1566,11 +1625,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     children: [
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(
+                        child: StyledLessonText(
                           entry.value.outlineAnswer.resolve(hindi, style: widget.controller.learningStyle),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textSecondary,
-                            fontSize: 13,
+                            fontSize: 13 * c.fontScale,
                             height: 1.55,
                           ),
                         ),
@@ -1652,8 +1711,8 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
               radius: 19,
               blur: 14,
               borderColor: c.isWrongQuestion(q.id)
-                  ? AppColors.danger.withOpacity(.36)
-                  : Colors.white.withOpacity(.14),
+                  ? AppColors.danger.withValues(alpha: .36)
+                  : Colors.white.withValues(alpha: .14),
               padding: const EdgeInsets.all(15),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1670,10 +1729,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 9),
-                  Text(
+                  StyledLessonText(
                     'Q${entry.key + 1}. ${q.prompt.resolve(hindi, style: widget.controller.learningStyle)}',
-                    style: const TextStyle(
-                      fontSize: 13.8,
+                    style: TextStyle(
+                      fontSize: 13.8 * c.fontScale,
                       fontWeight: FontWeight.w700,
                       height: 1.42,
                     ),
@@ -1683,15 +1742,15 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     ...q.options.asMap().entries.map((opt) {
                       final isSelected = picked == opt.key;
                       final isAnswer = opt.key == q.correctOptionIndex;
-                      Color borderColor = Colors.white.withOpacity(.12);
-                      Color bg = Colors.white.withOpacity(.04);
+                      Color borderColor = Colors.white.withValues(alpha: .12);
+                      Color bg = Colors.white.withValues(alpha: .04);
                       if (picked != null) {
                         if (isAnswer) {
                           borderColor = AppColors.success;
-                          bg = AppColors.success.withOpacity(.16);
+                          bg = AppColors.success.withValues(alpha: .16);
                         } else if (isSelected) {
                           borderColor = AppColors.danger;
-                          bg = AppColors.danger.withOpacity(.16);
+                          bg = AppColors.danger.withValues(alpha: .16);
                         }
                       }
                       return Padding(
@@ -1713,10 +1772,10 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                               borderRadius: BorderRadius.circular(13),
                               border: Border.all(color: borderColor),
                             ),
-                            child: Text(
+                            child: StyledLessonText(
                               opt.value.resolve(hindi, style: widget.controller.learningStyle),
-                              style: const TextStyle(
-                                fontSize: 13,
+                              style: TextStyle(
+                                fontSize: 13 * c.fontScale,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -1747,7 +1806,7 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(11),
                         decoration: BoxDecoration(
-                          color: AppColors.gold.withOpacity(.12),
+                          color: AppColors.gold.withValues(alpha: .12),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -1763,11 +1822,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                   ],
                   if (picked != null || blankShown) ...[
                     const SizedBox(height: 6),
-                    Text(
+                    StyledLessonText(
                       q.explanation.resolve(hindi, style: widget.controller.learningStyle),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textSecondary,
-                        fontSize: 12,
+                        fontSize: 12 * c.fontScale,
                         height: 1.45,
                       ),
                     ),
@@ -1798,11 +1857,11 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
                     colors: [AppColors.goldShimmer, AppColors.gold],
                   )
                 : null,
-            color: active ? null : Colors.white.withOpacity(.06),
+            color: active ? null : Colors.white.withValues(alpha: .06),
             border: Border.all(
               color: active
                   ? AppColors.goldShimmer
-                  : Colors.white.withOpacity(.14),
+                  : Colors.white.withValues(alpha: .14),
             ),
           ),
           child: Text(
@@ -1819,58 +1878,93 @@ class _ChapterDetailScreenState extends State<ChapterDetailScreen> {
   }
 
   void _showAddNoteDialog(BuildContext context) {
-    final titleCtrl = TextEditingController();
-    final bodyCtrl = TextEditingController();
     final c = widget.controller;
-
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xF0151310),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+      builder: (_) => _AddNoteDialog(
+        controller: c,
+        onSave: (title, body) => c.addCustomNote(
+          courseId: widget.course.id,
+          chapterId: widget.chapter.id,
+          title: title,
+          body: body,
         ),
-        title: Text(c.tr('नया नोट जोड़ें', 'Add Teacher Note')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleCtrl,
-              decoration: InputDecoration(labelText: c.tr('शीर्षक', 'Title')),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: bodyCtrl,
-              maxLines: 3,
-              decoration: InputDecoration(
-                labelText: c.tr('विवरण', 'Note content'),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(c.tr('रद्द करें', 'Cancel')),
+      ),
+    );
+  }
+}
+
+class _AddNoteDialog extends StatefulWidget {
+  final AppController controller;
+  final void Function(String title, String body) onSave;
+
+  const _AddNoteDialog({required this.controller, required this.onSave});
+
+  @override
+  State<_AddNoteDialog> createState() => _AddNoteDialogState();
+}
+
+class _AddNoteDialogState extends State<_AddNoteDialog> {
+  late final TextEditingController _titleCtrl;
+  late final TextEditingController _bodyCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleCtrl = TextEditingController();
+    _bodyCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _titleCtrl.dispose();
+    _bodyCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return AlertDialog(
+      backgroundColor: const Color(0xF0151310),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
+      ),
+      title: Text(c.tr('नया नोट जोड़ें', 'Add Teacher Note')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _titleCtrl,
+            decoration: InputDecoration(labelText: c.tr('शीर्षक', 'Title')),
           ),
-          FilledButton(
-            onPressed: () {
-              if (titleCtrl.text.trim().isNotEmpty &&
-                  bodyCtrl.text.trim().isNotEmpty) {
-                c.addCustomNote(
-                  courseId: widget.course.id,
-                  chapterId: widget.chapter.id,
-                  title: titleCtrl.text,
-                  body: bodyCtrl.text,
-                );
-              }
-              Navigator.pop(ctx);
-            },
-            child: Text(c.tr('सेव करें', 'Save')),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _bodyCtrl,
+            maxLines: 3,
+            decoration: InputDecoration(
+              labelText: c.tr('विवरण', 'Note content'),
+            ),
           ),
         ],
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(c.tr('रद्द करें', 'Cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (_titleCtrl.text.trim().isNotEmpty &&
+                _bodyCtrl.text.trim().isNotEmpty) {
+              widget.onSave(_titleCtrl.text, _bodyCtrl.text);
+            }
+            Navigator.pop(context);
+          },
+          child: Text(c.tr('सेव करें', 'Save')),
+        ),
+      ],
     );
   }
 }

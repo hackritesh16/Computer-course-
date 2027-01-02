@@ -224,9 +224,11 @@ class ExamQuestion {
       return answer is int && answer == correctOptionIndex;
     }
     if (answer is! String) return false;
-    final normalized = answer.trim().toLowerCase();
+    String normalize(String s) =>
+        s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+    final normalized = normalize(answer);
     if (normalized.isEmpty) return false;
-    return acceptedAnswers.any((a) => a.trim().toLowerCase() == normalized);
+    return acceptedAnswers.any((a) => normalize(a) == normalized);
   }
 
   String formattedCorrectAnswer(
@@ -403,6 +405,10 @@ class ExamAnswerDetail {
   final String promptEn;
   final String userAnswer;
   final String correctAnswer;
+  final String userAnswerHi;
+  final String userAnswerEn;
+  final String correctAnswerHi;
+  final String correctAnswerEn;
   final String explanationHi;
   final String explanationEn;
   final bool correct;
@@ -416,6 +422,10 @@ class ExamAnswerDetail {
     required this.promptEn,
     required this.userAnswer,
     required this.correctAnswer,
+    this.userAnswerHi = '',
+    this.userAnswerEn = '',
+    this.correctAnswerHi = '',
+    this.correctAnswerEn = '',
     required this.explanationHi,
     required this.explanationEn,
     required this.correct,
@@ -424,12 +434,26 @@ class ExamAnswerDetail {
     required this.maxMarks,
   });
 
+  String resolveUserAnswer(bool hindi) {
+    final localized = hindi ? userAnswerHi : userAnswerEn;
+    return localized.isNotEmpty ? localized : userAnswer;
+  }
+
+  String resolveCorrectAnswer(bool hindi) {
+    final localized = hindi ? correctAnswerHi : correctAnswerEn;
+    return localized.isNotEmpty ? localized : correctAnswer;
+  }
+
   Map<String, dynamic> toJson() => {
         'questionId': questionId,
         'promptHi': promptHi,
         'promptEn': promptEn,
         'userAnswer': userAnswer,
         'correctAnswer': correctAnswer,
+        if (userAnswerHi.isNotEmpty) 'userAnswerHi': userAnswerHi,
+        if (userAnswerEn.isNotEmpty) 'userAnswerEn': userAnswerEn,
+        if (correctAnswerHi.isNotEmpty) 'correctAnswerHi': correctAnswerHi,
+        if (correctAnswerEn.isNotEmpty) 'correctAnswerEn': correctAnswerEn,
         'explanationHi': explanationHi,
         'explanationEn': explanationEn,
         'correct': correct,
@@ -445,6 +469,10 @@ class ExamAnswerDetail {
         promptEn: json['promptEn'] as String? ?? '',
         userAnswer: json['userAnswer'] as String? ?? '',
         correctAnswer: json['correctAnswer'] as String? ?? '',
+        userAnswerHi: json['userAnswerHi'] as String? ?? '',
+        userAnswerEn: json['userAnswerEn'] as String? ?? '',
+        correctAnswerHi: json['correctAnswerHi'] as String? ?? '',
+        correctAnswerEn: json['correctAnswerEn'] as String? ?? '',
         explanationHi: json['explanationHi'] as String? ?? '',
         explanationEn: json['explanationEn'] as String? ?? '',
         correct: json['correct'] as bool? ?? false,

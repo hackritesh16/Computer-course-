@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -61,8 +62,8 @@ class _AmbientOrbsPainter extends CustomPainter {
     final goldPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          AppColors.gold.withOpacity(.24),
-          AppColors.goldDark.withOpacity(.11),
+          AppColors.gold.withValues(alpha: .24),
+          AppColors.goldDark.withValues(alpha: .11),
           Colors.transparent,
         ],
         stops: const [0.0, 0.42, 1.0],
@@ -75,8 +76,8 @@ class _AmbientOrbsPainter extends CustomPainter {
     final lowerPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          const Color(0xFF5D4316).withOpacity(.26),
-          const Color(0xFF1F1608).withOpacity(.12),
+          const Color(0xFF5D4316).withValues(alpha: .26),
+          const Color(0xFF1F1608).withValues(alpha: .12),
           Colors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
@@ -89,7 +90,7 @@ class _AmbientOrbsPainter extends CustomPainter {
     final coolPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          const Color(0xFF1A293A).withOpacity(.18),
+          const Color(0xFF1A293A).withValues(alpha: .18),
           Colors.transparent,
         ],
       ).createShader(Rect.fromCircle(center: coolCenter, radius: coolRadius));
@@ -137,8 +138,8 @@ class LiquidGlassCard extends StatelessWidget {
     final borderRadius = BorderRadius.circular(radius);
     final baseTint = tintColor ??
         (goldHighlight
-            ? const Color(0xFF281E0E).withOpacity(.82)
-            : const Color(0xFF141419).withOpacity(.78));
+            ? const Color(0xFF281E0E).withValues(alpha: .82)
+            : const Color(0xFF141419).withValues(alpha: .78));
 
     final innerContent = Container(
       padding: padding,
@@ -149,21 +150,21 @@ class LiquidGlassCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: goldHighlight
               ? [
-                  const Color(0xFF3E2E14).withOpacity(.88),
+                  const Color(0xFF3E2E14).withValues(alpha: .88),
                   baseTint,
-                  const Color(0xFF0E0D0B).withOpacity(.90),
+                  const Color(0xFF0E0D0B).withValues(alpha: .90),
                 ]
               : [
-                  Colors.white.withOpacity(.105),
+                  Colors.white.withValues(alpha: .105),
                   baseTint,
-                  Colors.white.withOpacity(.035),
+                  Colors.white.withValues(alpha: .035),
                 ],
         ),
         border: Border.all(
           color: borderColor ??
               (goldHighlight
-                  ? AppColors.goldLight.withOpacity(.38)
-                  : Colors.white.withOpacity(.15)),
+                  ? AppColors.goldLight.withValues(alpha: .38)
+                  : Colors.white.withValues(alpha: .15)),
           width: borderWidth,
         ),
       ),
@@ -191,8 +192,8 @@ class LiquidGlassCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: goldHighlight
-                ? AppColors.gold.withOpacity(.10)
-                : Colors.black.withOpacity(.28),
+                ? AppColors.gold.withValues(alpha: .10)
+                : Colors.black.withValues(alpha: .28),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -278,6 +279,7 @@ class _GlassEntranceState extends State<GlassEntrance>
   late final AnimationController _ctrl;
   late final Animation<double> _opacity;
   late final Animation<Offset> _slide;
+  Timer? _delayTimer;
   bool _started = false;
 
   @override
@@ -304,7 +306,7 @@ class _GlassEntranceState extends State<GlassEntrance>
     } else if (widget.delayMs == 0) {
       _ctrl.forward();
     } else {
-      Future.delayed(Duration(milliseconds: widget.delayMs), () {
+      _delayTimer = Timer(Duration(milliseconds: widget.delayMs), () {
         if (mounted) _ctrl.forward();
       });
     }
@@ -312,6 +314,7 @@ class _GlassEntranceState extends State<GlassEntrance>
 
   @override
   void dispose() {
+    _delayTimer?.cancel();
     _ctrl.dispose();
     super.dispose();
   }
@@ -346,7 +349,7 @@ class LiquidProgressBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadii.pill),
       child: Container(
         height: height,
-        color: Colors.white.withOpacity(.10),
+        color: Colors.white.withValues(alpha: .10),
         alignment: Alignment.centerLeft,
         child: TweenAnimationBuilder<double>(
           tween: Tween<double>(begin: 0, end: clamped),
@@ -359,13 +362,13 @@ class LiquidProgressBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadii.pill),
                 gradient: LinearGradient(
                   colors: [
-                    color.withOpacity(.82),
-                    AppColors.goldShimmer.withOpacity(.92),
+                    color.withValues(alpha: .82),
+                    AppColors.goldShimmer.withValues(alpha: .92),
                   ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: color.withOpacity(.45),
+                    color: color.withValues(alpha: .45),
                     blurRadius: 8,
                   ),
                 ],
@@ -416,13 +419,13 @@ class LiquidGoldButton extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: (accentColor ?? AppColors.gold).withOpacity(.32),
+              color: (accentColor ?? AppColors.gold).withValues(alpha: .32),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
           ],
           border: Border.all(
-            color: Colors.white.withOpacity(.42),
+            color: Colors.white.withValues(alpha: .42),
             width: 0.8,
           ),
         ),
@@ -472,9 +475,9 @@ class LiquidPillBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(.14),
+        color: color.withValues(alpha: .14),
         borderRadius: BorderRadius.circular(AppRadii.pill),
-        border: Border.all(color: color.withOpacity(.30), width: 0.8),
+        border: Border.all(color: color.withValues(alpha: .30), width: 0.8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -536,18 +539,18 @@ class LiquidIconButton extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: active
                     ? [
-                        AppColors.goldLight.withOpacity(.30),
-                        AppColors.gold.withOpacity(.18),
+                        AppColors.goldLight.withValues(alpha: .30),
+                        AppColors.gold.withValues(alpha: .18),
                       ]
                     : [
-                        Colors.white.withOpacity(.13),
-                        Colors.white.withOpacity(.05),
+                        Colors.white.withValues(alpha: .13),
+                        Colors.white.withValues(alpha: .05),
                       ],
               ),
               border: Border.all(
                 color: active
-                    ? AppColors.goldLight.withOpacity(.55)
-                    : Colors.white.withOpacity(.18),
+                    ? AppColors.goldLight.withValues(alpha: .55)
+                    : Colors.white.withValues(alpha: .18),
                 width: 0.9,
               ),
             ),
@@ -607,22 +610,22 @@ class LiquidGlassBottomBar extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.white.withOpacity(.13),
-                  const Color(0xFF14110D).withOpacity(.72),
+                  Colors.white.withValues(alpha: .13),
+                  const Color(0xFF14110D).withValues(alpha: .72),
                 ],
               ),
               border: Border.all(
-                color: AppColors.goldLight.withOpacity(.28),
+                color: AppColors.goldLight.withValues(alpha: .28),
                 width: 1.0,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(.55),
+                  color: Colors.black.withValues(alpha: .55),
                   blurRadius: 28,
                   offset: const Offset(0, 12),
                 ),
                 BoxShadow(
-                  color: AppColors.gold.withOpacity(.08),
+                  color: AppColors.gold.withValues(alpha: .08),
                   blurRadius: 20,
                   spreadRadius: -2,
                 ),
@@ -648,12 +651,12 @@ class LiquidGlassBottomBar extends StatelessWidget {
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              AppColors.goldLight.withOpacity(.28),
-                              AppColors.gold.withOpacity(.14),
+                              AppColors.goldLight.withValues(alpha: .28),
+                              AppColors.gold.withValues(alpha: .14),
                             ],
                           ),
                           border: Border.all(
-                            color: AppColors.goldLight.withOpacity(.45),
+                            color: AppColors.goldLight.withValues(alpha: .45),
                             width: 0.9,
                           ),
                         ),
@@ -762,7 +765,7 @@ PreferredSizeWidget liquidAppBar({
           child: Container(
             decoration: BoxDecoration(
               border: Border(
-                bottom: BorderSide(color: Colors.white.withOpacity(.08)),
+                bottom: BorderSide(color: Colors.white.withValues(alpha: .08)),
               ),
             ),
           ),
