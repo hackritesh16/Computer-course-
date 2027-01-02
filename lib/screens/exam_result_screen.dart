@@ -6,6 +6,7 @@ import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_glass.dart';
+import '../widgets/styled_lesson_text.dart';
 
 class ExamResultScreen extends StatelessWidget {
   final AppController controller;
@@ -43,7 +44,7 @@ class ExamResultScreen extends StatelessWidget {
                   final text = [
                     'COMPUTER COURSE — RESULT CARD',
                     'Student: ${result.studentName}',
-                    'Exam: ${result.title}',
+                    'Exam: ${StyledLessonText.stripMarkdown(result.title)}',
                     'Marks: ${result.marksObtained}/${result.totalMarks} (${result.percentage}%)',
                     'Grade: ${result.grade}',
                     'Status: ${result.passed ? "PASS" : "FAIL"}',
@@ -83,7 +84,7 @@ class ExamResultScreen extends StatelessWidget {
                 radius: AppRadii.xl,
                 goldHighlight: true,
                 blur: 24,
-                borderColor: gColor.withOpacity(.55),
+                borderColor: gColor.withValues(alpha: .55),
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
@@ -112,14 +113,14 @@ class ExamResultScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              gColor.withOpacity(.30),
-                              gColor.withOpacity(.06),
+                              gColor.withValues(alpha: .30),
+                              gColor.withValues(alpha: .06),
                             ],
                           ),
                           border: Border.all(color: gColor, width: 2.4),
                           boxShadow: [
                             BoxShadow(
-                              color: gColor.withOpacity(.32),
+                              color: gColor.withValues(alpha: .32),
                               blurRadius: 24,
                             ),
                           ],
@@ -225,7 +226,7 @@ class ExamResultScreen extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 10),
                   radius: 18,
                   blur: 12,
-                  borderColor: statusColor.withOpacity(.36),
+                  borderColor: statusColor.withValues(alpha: .36),
                   padding: const EdgeInsets.all(15),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,11 +237,12 @@ class ExamResultScreen extends StatelessWidget {
                           Icon(statusIcon, color: statusColor, size: 20),
                           const SizedBox(width: 9),
                           Expanded(
-                            child: Text(
+                            child: StyledLessonText(
                               'Q${entry.key + 1}. ${hindi ? d.promptHi : d.promptEn}',
                               style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
                               ),
                             ),
                           ),
@@ -255,8 +257,8 @@ class ExamResultScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        '${c.tr('आपका उत्तर', 'Your answer')}: ${d.skipped ? c.tr('(छोड़ा गया)', '(Skipped)') : d.userAnswer}',
+                      StyledLessonText(
+                        '${c.tr('आपका उत्तर', 'Your answer')}: ${d.skipped ? c.tr('(छोड़ा गया)', '(Skipped)') : d.resolveUserAnswer(hindi)}',
                         style: TextStyle(
                           color: statusColor,
                           fontSize: 12.5,
@@ -265,8 +267,8 @@ class ExamResultScreen extends StatelessWidget {
                       ),
                       if (!d.correct) ...[
                         const SizedBox(height: 3),
-                        Text(
-                          '${c.tr('सही उत्तर', 'Correct answer')}: ${d.correctAnswer}',
+                        StyledLessonText(
+                          '${c.tr('सही उत्तर', 'Correct answer')}: ${d.resolveCorrectAnswer(hindi)}',
                           style: const TextStyle(
                             color: AppColors.success,
                             fontSize: 12.5,
@@ -275,7 +277,7 @@ class ExamResultScreen extends StatelessWidget {
                         ),
                       ],
                       const SizedBox(height: 5),
-                      Text(
+                      StyledLessonText(
                         hindi ? d.explanationHi : d.explanationEn,
                         style: const TextStyle(
                           color: AppColors.textSecondary,
@@ -304,9 +306,9 @@ class ExamResultScreen extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
-            color: color.withOpacity(.14),
+            color: color.withValues(alpha: .14),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: color.withOpacity(.30), width: 0.8),
+            border: Border.all(color: color.withValues(alpha: .30), width: 0.8),
           ),
           child: Column(
             children: [

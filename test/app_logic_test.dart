@@ -2,6 +2,7 @@ import 'package:computer_course/data/course_catalog.dart';
 import 'package:computer_course/models/course_models.dart';
 import 'package:computer_course/services/app_controller.dart';
 import 'package:computer_course/services/exam_engine.dart';
+import 'package:computer_course/widgets/styled_lesson_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -158,6 +159,168 @@ void main() {
       for (final check in checks) {
         expect(check.passed, isTrue, reason: '${check.label}: ${check.detail}');
       }
+    });
+
+    test('4-option custom teacher MCQ passes diagnostics and chapter lookup', () {
+      final controller = AppController();
+      controller.addCustomQuestion(
+        ExamQuestion(
+          id: AppController.generateId('custom'),
+          courseId: 'dca',
+          chapterId: 'dca_5',
+          prompt: const BilingualText(hi: 'Test Q', en: 'Test Q'),
+          options: const [
+            BilingualText(hi: 'A', en: 'A'),
+            BilingualText(hi: 'B', en: 'B'),
+            BilingualText(hi: 'C', en: 'C'),
+            BilingualText(hi: 'D', en: 'D'),
+          ],
+          correctOptionIndex: 2,
+          explanation: const BilingualText(hi: 'Exp', en: 'Exp'),
+          isCustom: true,
+        ),
+      );
+      final checks = controller.runOfflineDiagnostics();
+      for (final check in checks) {
+        expect(check.passed, isTrue, reason: '${check.label}: ${check.detail}');
+      }
+      final ch5 = CourseCatalog.chapterById('dca_5')!;
+      expect(
+        controller.questionsForChapter(ch5).any((q) => q.isCustom),
+        isTrue,
+      );
+    });
+
+    test('atomic backup restore rejects invalid schema and leaves state intact on error', () {
+      final controller = AppController();
+      controller.updateProfile(name: 'SafeUser', roll: 'S-1', courseId: 'dca');
+      controller.setFontScale(1.2);
+      controller.toggleChapterCompleted('basic_1');
+
+      expect(controller.restoreFromBackupJson('{"schemaVersion": 0}'), isNotNull);
+      expect(controller.restoreFromBackupJson('{"schemaVersion": -2}'), isNotNull);
+      expect(controller.studentName, 'SafeUser');
+
+      // Corrupt entry in customNotes must NOT overwrite earlier fields
+      final corrupt = '{"schemaVersion": 2, "studentName": "Corrupted", "customNotes": ["not-a-map"]}';
+      expect(controller.restoreFromBackupJson(corrupt), isNotNull);
+      expect(controller.studentName, 'SafeUser');
+      expect(controller.activeCourseId, 'dca');
+      expect(controller.fontScale, 1.2);
+      expect(controller.isChapterCompleted('basic_1'), isTrue);
+    });
+
+    test('progress bounds ignore stale IDs and fontScale persists and clamps', () {
+      final controller = AppController();
+      for (final course in CourseCatalog.courses) {
+        for (final ch in course.chapters) {
+          controller.completedChapterIds.add(ch.id);
+        }
+      }
+      controller.completedChapterIds.add('obsolete_chapter_99');
+      expect(controller.validCompletedChaptersCount, 36);
+      expect(controller.overallProgress, 1.0);
+
+      controller.setFontScale(9.0);
+      expect(controller.fontScale, AppController.maxFontScale);
+      controller.setFontScale(0.1);
+      expect(controller.fontScale, AppController.minFontScale);
+
+      final backup = controller.createBackupJson();
+      final restored = AppController();
+      expect(restored.restoreFromBackupJson(backup), isNull);
+      expect(restored.fontScale, AppController.minFontScale);
+    });
+
+    test('bookmarkedTopics and wrongQuestions resolve valid entries', () {
+      final controller = AppController();
+      final ch = CourseCatalog.byId('basic')!.chapters.first;
+      final firstTopicKey = ch.notes.first.id ?? '${ch.id}_t1';
+      controller.toggleTopicBookmark(firstTopicKey);
+      expect(controller.bookmarkedTopics.length, 1);
+      expect(controller.bookmarkedTopics.first.chapter.id, ch.id);
+
+      final firstQ = ch.mcqQuestions.first;
+      controller.wrongQuestionIds.add(firstQ.id);
+      expect(controller.wrongQuestions.map((q) => q.id), contains(firstQ.id));
+    });
+
+    test('ExamResult preserves bilingual answers across language switches', () {
+      final ch = CourseCatalog.byId('basic')!.chapters.first;
+      final q = ch.trueFalseQuestions.first;
+      final wrongIdx = q.correctOptionIndex == 0 ? 1 : 0;
+
+      final result = ExamEngine.evaluate(
+        courseId: 'basic',
+        title: 'Bilingual Test',
+        studentName: 'Tester',
+        durationSeconds: 30,
+        questions: [q],
+        answers: {q.id: wrongIdx},
+        hindi: true,
+      );
+
+      final detail = result.details.first;
+      expect(detail.resolveCorrectAnswer(false), isNot(equals(detail.resolveCorrectAnswer(true))));
+      expect(detail.resolveUserAnswer(false), isNot(equals(detail.resolveUserAnswer(true))));
+
+      // Round-trip through JSON
+      final restored = ExamResult.fromJson(result.toJson());
+      expect(restored.details.first.resolveCorrectAnswer(false), detail.resolveCorrectAnswer(false));
+      expect(restored.details.first.resolveUserAnswer(true), detail.resolveUserAnswer(true));
+    });
+
+    test('ExamQuestion collapses extra spaces for fill-in-the-blank and ExamEngine generates unique IDs', () {
+      const q = ExamQuestion(
+        id: 'ws_test',
+        courseId: 'basic',
+        chapterId: 'basic_1',
+        type: QuestionType.fillBlank,
+        prompt: BilingualText(hi: 'Q', en: 'Q'),
+        acceptedAnswers: ['Central Processing Unit'],
+        explanation: BilingualText(hi: 'E', en: 'E'),
+      );
+      expect(q.isCorrect('  central   processing\tunit  '), isTrue);
+      expect(q.isCorrect('wrong'), isFalse);
+
+      final r1 = ExamEngine.evaluate(
+        courseId: 'basic',
+        title: 'T1',
+        studentName: 'A',
+        durationSeconds: 1,
+        questions: [q],
+        answers: {},
+        hindi: false,
+      );
+      final r2 = ExamEngine.evaluate(
+        courseId: 'basic',
+        title: 'T2',
+        studentName: 'A',
+        durationSeconds: 1,
+        questions: [q],
+        answers: {},
+        hindi: false,
+      );
+      expect(r1.id, isNot(equals(r2.id)));
+    });
+  });
+
+  group('StyledLessonText Markdown Parser', () {
+    test('parses bold, inline code, and Devanagari text accurately', () {
+      final segs = StyledLessonText.parseSegments(
+        'Use **28 ग्रुप्स** and `<!DOCTYPE html>` properly.',
+      );
+      expect(segs.any((s) => s.kind == LessonSpanKind.bold && s.text == '28 ग्रुप्स'), isTrue);
+      expect(segs.any((s) => s.kind == LessonSpanKind.code && s.text == '<!DOCTYPE html>'), isTrue);
+      expect(
+        StyledLessonText.stripMarkdown('Hello **World** via `CMD`!'),
+        'Hello World via CMD!',
+      );
+    });
+
+    test('preserves unmatched delimiters safely without crashing', () {
+      const raw = 'Broken **bold and `code without close';
+      expect(StyledLessonText.stripMarkdown(raw), raw);
     });
   });
 }

@@ -70,6 +70,83 @@ class _ExamsScreenState extends State<ExamsScreen> {
           ],
         ),
         const SizedBox(height: 18),
+        if (c.wrongQuestions.isNotEmpty) ...[
+          LiquidGlassCard(
+            radius: 20,
+            borderColor: AppColors.danger.withValues(alpha: .36),
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+            onTap: () {
+              final pool = c.wrongQuestions;
+              final selected = ExamEngine.selectQuestions(
+                pool: pool,
+                maxCount: pool.length > 25 ? 25 : pool.length,
+              );
+              Navigator.push(
+                context,
+                liquidRoute(
+                  ExamSessionScreen(
+                    controller: c,
+                    courseId: 'all',
+                    title: c.tr(
+                      'गलत प्रश्नों का रिवीज़न',
+                      'Wrong Answers Revision',
+                    ),
+                    questions: selected,
+                    timeLimitMinutes:
+                        selected.length < 5 ? 5 : selected.length,
+                  ),
+                ),
+              );
+            },
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 21,
+                  backgroundColor: AppColors.danger.withValues(alpha: .18),
+                  child: const Icon(
+                    Icons.replay_rounded,
+                    color: AppColors.danger,
+                    size: 21,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        c.tr(
+                          'गलत प्रश्नों का रिवीज़न टेस्ट',
+                          'Revise Wrong Answers',
+                        ),
+                        style: const TextStyle(
+                          fontSize: 13.8,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        c.tr(
+                          '${c.wrongQuestions.length} छूटे/गलत प्रश्नों का अभ्यास करें',
+                          'Practice all ${c.wrongQuestions.length} missed questions',
+                        ),
+                        style: AppText.numeric.copyWith(
+                          color: AppColors.muted,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                LiquidPillBadge(
+                  label: c.tr('शुरू', 'Revise'),
+                  color: AppColors.danger,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
         GlassEntrance(
           child: LiquidGlassCard(
             radius: AppRadii.xl,
@@ -176,7 +253,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
             margin: const EdgeInsets.only(bottom: 10),
             radius: 19,
             blur: 14,
-            borderColor: accent.withOpacity(.24),
+            borderColor: accent.withValues(alpha: .24),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             onTap: () {
               final selected = ExamEngine.selectQuestions(
@@ -200,7 +277,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
               children: [
                 CircleAvatar(
                   radius: 21,
-                  backgroundColor: accent.withOpacity(.18),
+                  backgroundColor: accent.withValues(alpha: .18),
                   child: Icon(course.icon, color: accent, size: 20),
                 ),
                 const SizedBox(width: 12),
@@ -289,7 +366,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
               margin: const EdgeInsets.only(bottom: 9),
               radius: 18,
               blur: 12,
-              borderColor: gColor.withOpacity(.28),
+              borderColor: gColor.withValues(alpha: .28),
               padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
               onTap: () => Navigator.push(
                 context,
@@ -301,7 +378,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                 children: [
                   CircleAvatar(
                     radius: 21,
-                    backgroundColor: gColor.withOpacity(.18),
+                    backgroundColor: gColor.withValues(alpha: .18),
                     child: Text(
                       r.grade,
                       style: TextStyle(
@@ -407,11 +484,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
                   colors: [AppColors.goldShimmer, AppColors.gold],
                 )
               : null,
-          color: active ? null : Colors.white.withOpacity(.06),
+          color: active ? null : Colors.white.withValues(alpha: .06),
           border: Border.all(
             color: active
                 ? AppColors.goldShimmer
-                : Colors.white.withOpacity(.14),
+                : Colors.white.withValues(alpha: .14),
           ),
         ),
         child: Text(
@@ -464,9 +541,9 @@ class _GradeBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withOpacity(.14),
+        color: color.withValues(alpha: .14),
         borderRadius: BorderRadius.circular(AppRadii.pill),
-        border: Border.all(color: color.withOpacity(.42), width: 0.8),
+        border: Border.all(color: color.withValues(alpha: .42), width: 0.8),
       ),
       child: Text(
         '$grade: $range',

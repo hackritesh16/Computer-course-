@@ -8,6 +8,7 @@ import '../services/app_controller.dart';
 import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_glass.dart';
+import '../widgets/styled_lesson_text.dart';
 import 'exam_result_screen.dart';
 
 class ExamSessionScreen extends StatefulWidget {
@@ -58,6 +59,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted || _submitted) return;
       if (_remainingSeconds <= 1) {
+        _elapsedSeconds++;
         _submitExam(autoSubmit: true);
       } else {
         setState(() {
@@ -123,7 +125,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmExit();
       },
       child: LiquidAmbientBackground(
@@ -142,8 +144,8 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                     const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                 decoration: BoxDecoration(
                   color: urgent
-                      ? AppColors.danger.withOpacity(.22)
-                      : AppColors.gold.withOpacity(.16),
+                      ? AppColors.danger.withValues(alpha: .22)
+                      : AppColors.gold.withValues(alpha: .16),
                   borderRadius: BorderRadius.circular(AppRadii.pill),
                   border: Border.all(
                     color: urgent ? AppColors.danger : AppColors.goldLight,
@@ -278,7 +280,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                               ],
                             ),
                             const SizedBox(height: 14),
-                            Text(
+                            StyledLessonText(
                               q.prompt.resolve(hindi, style: c.learningStyle),
                               style: const TextStyle(
                                 fontSize: 17,
@@ -317,18 +319,18 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                                   gradient: selected
                                       ? LinearGradient(
                                           colors: [
-                                            AppColors.goldLight.withOpacity(.28),
-                                            AppColors.gold.withOpacity(.14),
+                                            AppColors.goldLight.withValues(alpha: .28),
+                                            AppColors.gold.withValues(alpha: .14),
                                           ],
                                         )
                                       : null,
                                   color: selected
                                       ? null
-                                      : Colors.white.withOpacity(.055),
+                                      : Colors.white.withValues(alpha: .055),
                                   border: Border.all(
                                     color: selected
                                         ? AppColors.goldLight
-                                        : Colors.white.withOpacity(.14),
+                                        : Colors.white.withValues(alpha: .14),
                                     width: selected ? 1.4 : 0.9,
                                   ),
                                 ),
@@ -338,7 +340,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                                       radius: 16,
                                       backgroundColor: selected
                                           ? AppColors.goldLight
-                                          : Colors.white.withOpacity(.10),
+                                          : Colors.white.withValues(alpha: .10),
                                       child: Text(
                                         letter,
                                         style: TextStyle(
@@ -352,11 +354,12 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                                     ),
                                     const SizedBox(width: 12),
                                     Expanded(
-                                      child: Text(
+                                      child: StyledLessonText(
                                         opt.value.resolve(hindi, style: c.learningStyle),
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
+                                          color: AppColors.textPrimary,
                                         ),
                                       ),
                                     ),
@@ -405,9 +408,9 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(26),
-                          color: const Color(0xFF14110D).withOpacity(.76),
+                          color: const Color(0xFF14110D).withValues(alpha: .76),
                           border: Border.all(
-                            color: AppColors.goldLight.withOpacity(.28),
+                            color: AppColors.goldLight.withValues(alpha: .28),
                           ),
                         ),
                         child: Row(
@@ -441,7 +444,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                               const SizedBox(width: 4),
                               TextButton(
                                 onPressed: _confirmSubmit,
-                                child: Text(c.tr('Finish', 'Finish')),
+                                child: Text(c.tr('समाप्त', 'Finish')),
                               ),
                             ],
                           ],
@@ -474,7 +477,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(28)),
               border: Border(
-                top: BorderSide(color: AppColors.goldLight.withOpacity(.3)),
+                top: BorderSide(color: AppColors.goldLight.withValues(alpha: .3)),
               ),
             ),
             child: Column(
@@ -509,13 +512,13 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
                     final answered = ans != null &&
                         (ans is! String || ans.trim().isNotEmpty);
                     final flagged = _flagged.contains(q.id);
-                    Color bg = Colors.white.withOpacity(.08);
+                    Color bg = Colors.white.withValues(alpha: .08);
                     Color fg = AppColors.muted;
                     if (flagged) {
-                      bg = AppColors.warning.withOpacity(.24);
+                      bg = AppColors.warning.withValues(alpha: .24);
                       fg = AppColors.warning;
                     } else if (answered) {
-                      bg = AppColors.success.withOpacity(.24);
+                      bg = AppColors.success.withValues(alpha: .24);
                       fg = AppColors.success;
                     }
                     return SpringPressable(
@@ -566,7 +569,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
         backgroundColor: const Color(0xF0151310),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
         ),
         title: Text(c.tr('परीक्षा छोड़ें?', 'Exit Exam?')),
         content: Text(
@@ -602,7 +605,7 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
         backgroundColor: const Color(0xF0151310),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: AppColors.goldLight.withOpacity(.28)),
+          side: BorderSide(color: AppColors.goldLight.withValues(alpha: .28)),
         ),
         title: Text(c.tr('परीक्षा जमा करें?', 'Submit Exam?')),
         content: Text(
@@ -647,6 +650,13 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
     );
     c.saveExamResult(result);
 
+    if (!mounted) return;
+    final navigator = Navigator.of(context);
+    final sessionRoute = ModalRoute.of(context);
+    if (sessionRoute != null) {
+      navigator.popUntil((route) => route == sessionRoute || route.isFirst);
+    }
+
     if (autoSubmit && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -660,8 +670,8 @@ class _ExamSessionScreenState extends State<ExamSessionScreen> {
       );
     }
 
-    Navigator.pushReplacement(
-      context,
+    if (!mounted) return;
+    navigator.pushReplacement(
       liquidRoute(
         ExamResultScreen(controller: c, result: result),
       ),

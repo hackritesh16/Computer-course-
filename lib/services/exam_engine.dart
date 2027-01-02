@@ -3,6 +3,11 @@ import 'dart:math';
 import '../models/course_models.dart';
 
 class ExamEngine {
+  static int _idSeq = 0;
+
+  static String _nextExamId() =>
+      'exam_${DateTime.now().microsecondsSinceEpoch}_${++_idSeq}';
+
   static String calculateGrade(double percentage) {
     if (percentage >= 90) return 'A+';
     if (percentage >= 80) return 'A';
@@ -93,17 +98,27 @@ class ExamEngine {
       final bool isSkipped = rawAnswer == null ||
           (rawAnswer is String && rawAnswer.trim().isEmpty);
 
-      String userAnswerText;
+      String userAnswerHi;
+      String userAnswerEn;
       if (isSkipped) {
-        userAnswerText = '';
+        userAnswerHi = '';
+        userAnswerEn = '';
       } else if (q.isChoiceQuestion && rawAnswer is int) {
-        userAnswerText =
-            (rawAnswer >= 0 && rawAnswer < q.options.length)
-                ? q.options[rawAnswer].resolve(hindi, style: style)
-                : '';
+        if (rawAnswer >= 0 && rawAnswer < q.options.length) {
+          userAnswerHi = q.options[rawAnswer].resolve(true, style: style);
+          userAnswerEn = q.options[rawAnswer].resolve(false, style: style);
+        } else {
+          userAnswerHi = '';
+          userAnswerEn = '';
+        }
       } else {
-        userAnswerText = rawAnswer.toString().trim();
+        final typed = rawAnswer.toString().trim();
+        userAnswerHi = typed;
+        userAnswerEn = typed;
       }
+
+      final correctAnswerHi = q.formattedCorrectAnswer(true, style: style);
+      final correctAnswerEn = q.formattedCorrectAnswer(false, style: style);
 
       final bool correct = !isSkipped && q.isCorrect(rawAnswer);
       final int awarded = correct ? q.marks : 0;
@@ -122,8 +137,12 @@ class ExamEngine {
           questionId: q.id,
           promptHi: q.prompt.resolve(true, style: style),
           promptEn: q.prompt.resolve(false, style: style),
-          userAnswer: userAnswerText,
-          correctAnswer: q.formattedCorrectAnswer(hindi, style: style),
+          userAnswer: hindi ? userAnswerHi : userAnswerEn,
+          correctAnswer: hindi ? correctAnswerHi : correctAnswerEn,
+          userAnswerHi: userAnswerHi,
+          userAnswerEn: userAnswerEn,
+          correctAnswerHi: correctAnswerHi,
+          correctAnswerEn: correctAnswerEn,
           explanationHi: q.explanation.resolve(true, style: style),
           explanationEn: q.explanation.resolve(false, style: style),
           correct: correct,
@@ -140,7 +159,7 @@ class ExamEngine {
     final bool passed = isPassing(percentage);
 
     return ExamResult(
-      id: 'exam_${DateTime.now().millisecondsSinceEpoch}',
+      id: _nextExamId(),
       courseId: courseId,
       chapterId: chapterId,
       title: title,

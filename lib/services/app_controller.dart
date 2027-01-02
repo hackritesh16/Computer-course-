@@ -6,12 +6,80 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/course_catalog.dart';
 import '../models/course_models.dart';
 
+class SavedTopicEntry {
+  final Course course;
+  final Chapter chapter;
+  final NoteSection section;
+  final String topicKey;
+  final int index;
+
+  const SavedTopicEntry({
+    required this.course,
+    required this.chapter,
+    required this.section,
+    required this.topicKey,
+    required this.index,
+  });
+}
+
+class _ParsedAppState {
+  final bool hindi;
+  final LearningStyle learningStyle;
+  final double fontScale;
+  final bool teacherMode;
+  final String studentName;
+  final String rollNumber;
+  final String activeCourseId;
+  final String? lastOpenedChapterId;
+  final Set<String> completedChapterIds;
+  final Set<String> bookmarkedChapterIds;
+  final Set<String> bookmarkedTopicIds;
+  final Set<String> wrongQuestionIds;
+  final Set<String> completedPracticalIds;
+  final Set<String> completedProjectIds;
+  final List<ExamResult> examResults;
+  final List<StudentRecord> students;
+  final List<CustomNote> customNotes;
+  final List<ExamQuestion> customQuestions;
+  final DateTime? lastBackupAt;
+
+  const _ParsedAppState({
+    required this.hindi,
+    required this.learningStyle,
+    required this.fontScale,
+    required this.teacherMode,
+    required this.studentName,
+    required this.rollNumber,
+    required this.activeCourseId,
+    required this.lastOpenedChapterId,
+    required this.completedChapterIds,
+    required this.bookmarkedChapterIds,
+    required this.bookmarkedTopicIds,
+    required this.wrongQuestionIds,
+    required this.completedPracticalIds,
+    required this.completedProjectIds,
+    required this.examResults,
+    required this.students,
+    required this.customNotes,
+    required this.customQuestions,
+    required this.lastBackupAt,
+  });
+}
+
 class AppController extends ChangeNotifier {
   static const _storageKey = 'computer_course_state_v2';
   static const int backupSchemaVersion = 2;
+  static const double minFontScale = 0.85;
+  static const double maxFontScale = 1.35;
+
+  static int _idSeq = 0;
+  static String generateId(String prefix) =>
+      '${prefix}_${DateTime.now().microsecondsSinceEpoch}_${++_idSeq}';
+  static String _nextId(String prefix) => generateId(prefix);
 
   bool hindi = true;
   LearningStyle learningStyle = LearningStyle.simple;
+  double fontScale = 1.0;
   bool teacherMode = false;
   int selectedTab = 0;
 
@@ -36,6 +104,7 @@ class AppController extends ChangeNotifier {
   bool loaded = false;
   int lastLoadDurationMs = 0;
   int lastStorageBytes = 0;
+  Future<void> _persistChain = Future.value();
 
   String tr(String hi, String en) => hindi ? hi : en;
 
@@ -91,15 +160,18 @@ class AppController extends ChangeNotifier {
     ];
   }
 
-  Future<void> _persist() async {
-    try {
-      final encoded = jsonEncode(exportStateMap());
-      lastStorageBytes = utf8.encode(encoded).length;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_storageKey, encoded);
-    } catch (_) {
-      // Keeps running smoothly in memory if storage is unavailable (e.g., tests).
-    }
+  Future<void> _persist() {
+    final encoded = jsonEncode(exportStateMap());
+    lastStorageBytes = utf8.encode(encoded).length;
+    _persistChain = _persistChain.then((_) async {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_storageKey, encoded);
+      } catch (_) {
+        // Keeps running smoothly in memory if storage is unavailable (e.g., tests).
+      }
+    });
+    return _persistChain;
   }
 
   void setTab(int index) {
@@ -134,6 +206,14 @@ class AppController extends ChangeNotifier {
   String textOf(BilingualText text) =>
       text.resolve(hindi, style: learningStyle);
 
+  void setFontScale(double value) {
+    final clamped = value.clamp(minFontScale, maxFontScale);
+    if ((fontScale - clamped).abs() < 0.001) return;
+    fontScale = double.parse(clamped.toStringAsFixed(2));
+    notifyListeners();
+    _persist();
+  }
+
   void toggleRole() {
     teacherMode = !teacherMode;
     notifyListeners();
@@ -147,13 +227,15 @@ class AppController extends ChangeNotifier {
   }) {
     studentName = name.trim().isEmpty ? 'Student' : name.trim();
     rollNumber = roll.trim().isEmpty ? 'CC-101' : roll.trim();
-    activeCourseId = courseId;
+    activeCourseId =
+        CourseCatalog.byId(courseId) != null ? courseId : 'basic';
     notifyListeners();
     _persist();
   }
 
   void markChapterOpened(String courseId, String chapterId) {
-    activeCourseId = courseId;
+    activeCourseId =
+        CourseCatalog.byId(courseId) != null ? courseId : activeCourseId;
     lastOpenedChapterId = chapterId;
     notifyListeners();
     _persist();
@@ -226,10 +308,52 @@ class AppController extends ChangeNotifier {
   int get totalChaptersCount =>
       CourseCatalog.courses.fold(0, (sum, c) => sum + c.chapters.length);
 
-  double get overallProgress =>
-      totalChaptersCount == 0
-          ? 0
-          : completedChapterIds.length / totalChaptersCount;
+  int get validCompletedChaptersCount {
+    int count = 0;
+    for (final course in CourseCatalog.courses) {
+      for (final chapter in course.chapters) {
+        if (completedChapterIds.contains(chapter.id)) count++;
+      }
+    }
+    return count;
+  }
+
+  double get overallProgress {
+    final total = totalChaptersCount;
+    if (total == 0) return 0;
+    return (validCompletedChaptersCount / total).clamp(0.0, 1.0);
+  }
+
+  List<SavedTopicEntry> get bookmarkedTopics {
+    final results = <SavedTopicEntry>[];
+    for (final course in CourseCatalog.courses) {
+      for (final chapter in course.chapters) {
+        for (int i = 0; i < chapter.notes.length; i++) {
+          final section = chapter.notes[i];
+          final topicKey = section.id ?? '${chapter.id}_t${i + 1}';
+          if (bookmarkedTopicIds.contains(topicKey)) {
+            results.add(
+              SavedTopicEntry(
+                course: course,
+                chapter: chapter,
+                section: section,
+                topicKey: topicKey,
+                index: i,
+              ),
+            );
+          }
+        }
+      }
+    }
+    return results;
+  }
+
+  List<ExamQuestion> get wrongQuestions {
+    if (wrongQuestionIds.isEmpty) return const [];
+    return allQuestions
+        .where((q) => wrongQuestionIds.contains(q.id))
+        .toList();
+  }
 
   double get averageExamScore {
     if (examResults.isEmpty) return 0;
@@ -270,10 +394,10 @@ class AppController extends ChangeNotifier {
   }) {
     students.add(
       StudentRecord(
-        id: 'stu_${DateTime.now().millisecondsSinceEpoch}',
+        id: _nextId('stu'),
         name: name.trim(),
         rollNumber: rollNumber.trim(),
-        courseId: courseId,
+        courseId: CourseCatalog.byId(courseId) != null ? courseId : 'basic',
       ),
     );
     notifyListeners();
@@ -307,7 +431,7 @@ class AppController extends ChangeNotifier {
     customNotes.insert(
       0,
       CustomNote(
-        id: 'note_${DateTime.now().millisecondsSinceEpoch}',
+        id: _nextId('note'),
         courseId: courseId,
         chapterId: chapterId,
         title: title.trim(),
@@ -362,6 +486,7 @@ class AppController extends ChangeNotifier {
         'exportedAt': DateTime.now().toIso8601String(),
         'hindi': hindi,
         'learningStyle': learningStyle.name,
+        'fontScale': fontScale,
         'teacherMode': teacherMode,
         'studentName': studentName,
         'rollNumber': rollNumber,
@@ -399,13 +524,14 @@ class AppController extends ChangeNotifier {
         );
       }
       final version = (decoded['schemaVersion'] as num?)?.toInt();
-      if (version == null || version > backupSchemaVersion) {
+      if (version == null || version < 1 || version > backupSchemaVersion) {
         return tr(
           'असमर्थित बैकअप वर्ज़न।',
           'Unsupported backup schema version.',
         );
       }
-      _applyMap(decoded);
+      final parsed = _parseMap(decoded);
+      _commitState(parsed);
       lastBackupAt = DateTime.now();
       notifyListeners();
       _persist();
@@ -418,61 +544,95 @@ class AppController extends ChangeNotifier {
     }
   }
 
-  void _applyMap(Map<String, dynamic> map) {
-    hindi = map['hindi'] as bool? ?? true;
+  _ParsedAppState _parseMap(Map<String, dynamic> map) {
     final styleName = map['learningStyle'] as String?;
-    learningStyle = styleName == 'textbook'
-        ? LearningStyle.textbook
-        : LearningStyle.simple;
-    teacherMode = map['teacherMode'] as bool? ?? false;
-    studentName = map['studentName'] as String? ?? 'Student';
-    rollNumber = map['rollNumber'] as String? ?? 'CC-101';
-    activeCourseId = map['activeCourseId'] as String? ?? 'basic';
-    lastOpenedChapterId = map['lastOpenedChapterId'] as String?;
+    final rawCourseId = map['activeCourseId'] as String? ?? 'basic';
+    final rawFontScale = (map['fontScale'] as num?)?.toDouble() ?? 1.0;
 
-    completedChapterIds =
-        ((map['completedChapterIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
-    bookmarkedChapterIds =
-        ((map['bookmarkedChapterIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
-    bookmarkedTopicIds =
-        ((map['bookmarkedTopicIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
-    wrongQuestionIds =
-        ((map['wrongQuestionIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
-    completedPracticalIds =
-        ((map['completedPracticalIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
-    completedProjectIds =
-        ((map['completedProjectIds'] as List<dynamic>?) ?? [])
-            .map((e) => e.toString())
-            .toSet();
+    return _ParsedAppState(
+      hindi: map['hindi'] as bool? ?? true,
+      learningStyle: styleName == 'textbook'
+          ? LearningStyle.textbook
+          : LearningStyle.simple,
+      fontScale: double.parse(
+        rawFontScale.clamp(minFontScale, maxFontScale).toStringAsFixed(2),
+      ),
+      teacherMode: map['teacherMode'] as bool? ?? false,
+      studentName: map['studentName'] as String? ?? 'Student',
+      rollNumber: map['rollNumber'] as String? ?? 'CC-101',
+      activeCourseId:
+          CourseCatalog.byId(rawCourseId) != null ? rawCourseId : 'basic',
+      lastOpenedChapterId: map['lastOpenedChapterId'] as String?,
+      completedChapterIds:
+          ((map['completedChapterIds'] as List<dynamic>?) ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      bookmarkedChapterIds:
+          ((map['bookmarkedChapterIds'] as List<dynamic>?) ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      bookmarkedTopicIds:
+          ((map['bookmarkedTopicIds'] as List<dynamic>?) ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      wrongQuestionIds: ((map['wrongQuestionIds'] as List<dynamic>?) ?? [])
+          .map((e) => e.toString())
+          .toSet(),
+      completedPracticalIds:
+          ((map['completedPracticalIds'] as List<dynamic>?) ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      completedProjectIds:
+          ((map['completedProjectIds'] as List<dynamic>?) ?? [])
+              .map((e) => e.toString())
+              .toSet(),
+      examResults: ((map['examResults'] as List<dynamic>?) ?? [])
+          .map((e) => ExamResult.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList(),
+      students: ((map['students'] as List<dynamic>?) ?? [])
+          .map(
+            (e) => StudentRecord.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
+          .toList(),
+      customNotes: ((map['customNotes'] as List<dynamic>?) ?? [])
+          .map((e) => CustomNote.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList(),
+      customQuestions: ((map['customQuestions'] as List<dynamic>?) ?? [])
+          .map(
+            (e) => ExamQuestion.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
+          .toList(),
+      lastBackupAt: DateTime.tryParse(map['lastBackupAt'] as String? ?? ''),
+    );
+  }
 
-    examResults = ((map['examResults'] as List<dynamic>?) ?? [])
-        .map((e) => ExamResult.fromJson(Map<String, dynamic>.from(e as Map)))
-        .toList();
-    students = ((map['students'] as List<dynamic>?) ?? [])
-        .map((e) => StudentRecord.fromJson(Map<String, dynamic>.from(e as Map)))
-        .toList();
-    customNotes = ((map['customNotes'] as List<dynamic>?) ?? [])
-        .map((e) => CustomNote.fromJson(Map<String, dynamic>.from(e as Map)))
-        .toList();
-    customQuestions = ((map['customQuestions'] as List<dynamic>?) ?? [])
-        .map((e) => ExamQuestion.fromJson(Map<String, dynamic>.from(e as Map)))
-        .toList();
-
-    lastBackupAt =
-        DateTime.tryParse(map['lastBackupAt'] as String? ?? '');
+  void _commitState(_ParsedAppState parsed) {
+    hindi = parsed.hindi;
+    learningStyle = parsed.learningStyle;
+    fontScale = parsed.fontScale;
+    teacherMode = parsed.teacherMode;
+    studentName = parsed.studentName;
+    rollNumber = parsed.rollNumber;
+    activeCourseId = parsed.activeCourseId;
+    lastOpenedChapterId = parsed.lastOpenedChapterId;
+    completedChapterIds = parsed.completedChapterIds;
+    bookmarkedChapterIds = parsed.bookmarkedChapterIds;
+    bookmarkedTopicIds = parsed.bookmarkedTopicIds;
+    wrongQuestionIds = parsed.wrongQuestionIds;
+    completedPracticalIds = parsed.completedPracticalIds;
+    completedProjectIds = parsed.completedProjectIds;
+    examResults = parsed.examResults;
+    students = parsed.students;
+    customNotes = parsed.customNotes;
+    customQuestions = parsed.customQuestions;
+    lastBackupAt = parsed.lastBackupAt;
     if (students.isEmpty) {
       _seedDefaultStudents();
     }
+  }
+
+  void _applyMap(Map<String, dynamic> map) {
+    _commitState(_parseMap(map));
   }
 
   Future<void> resetAllProgress() async {
@@ -608,9 +768,12 @@ class AppController extends ChangeNotifier {
     );
 
     bool backupRoundtripOk = false;
+    int encodedBytes = lastStorageBytes;
     try {
       final raw = jsonEncode(exportStateMap());
+      encodedBytes = utf8.encode(raw).length;
       final parsed = jsonDecode(raw) as Map<String, dynamic>;
+      _parseMap(parsed);
       backupRoundtripOk = parsed['schemaVersion'] == backupSchemaVersion;
     } catch (_) {
       backupRoundtripOk = false;
@@ -619,7 +782,16 @@ class AppController extends ChangeNotifier {
       DiagnosticCheck(
         label: tr('JSON Backup सीरियलाइज़ेशन', 'JSON Backup serialization'),
         passed: backupRoundtripOk,
-        detail: '${(lastStorageBytes / 1024).toStringAsFixed(2)} KB',
+        detail: '${(encodedBytes / 1024).toStringAsFixed(2)} KB',
+      ),
+    );
+
+    final progressOk = overallProgress >= 0.0 && overallProgress <= 1.0;
+    checks.add(
+      DiagnosticCheck(
+        label: tr('प्रगति सीमा वैधता (0–100%)', 'Progress bounds check'),
+        passed: progressOk,
+        detail: '${(overallProgress * 100).round()}%',
       ),
     );
 

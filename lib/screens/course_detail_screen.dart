@@ -61,7 +61,7 @@ class CourseDetailScreen extends StatelessWidget {
                   child: LiquidGlassCard(
                     radius: AppRadii.xl,
                     goldHighlight: true,
-                    borderColor: accent.withOpacity(.42),
+                    borderColor: accent.withValues(alpha: .42),
                     blur: 22,
                     padding: const EdgeInsets.all(20),
                     child: Column(
@@ -78,12 +78,12 @@ class CourseDetailScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(16),
                                   gradient: LinearGradient(
                                     colors: [
-                                      accent.withOpacity(.34),
-                                      accent.withOpacity(.08),
+                                      accent.withValues(alpha: .34),
+                                      accent.withValues(alpha: .08),
                                     ],
                                   ),
                                   border: Border.all(
-                                    color: accent.withOpacity(.45),
+                                    color: accent.withValues(alpha: .45),
                                   ),
                                 ),
                                 child: Icon(
@@ -227,8 +227,8 @@ class CourseDetailScreen extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 10),
                       radius: 19,
                       borderColor: done
-                          ? AppColors.success.withOpacity(.44)
-                          : accent.withOpacity(.20),
+                          ? AppColors.success.withValues(alpha: .44)
+                          : accent.withValues(alpha: .20),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 12,
@@ -248,8 +248,8 @@ class CourseDetailScreen extends StatelessWidget {
                           CircleAvatar(
                             radius: 20,
                             backgroundColor: done
-                                ? AppColors.success.withOpacity(.18)
-                                : accent.withOpacity(.16),
+                                ? AppColors.success.withValues(alpha: .18)
+                                : accent.withValues(alpha: .16),
                             child: done
                                 ? const Icon(
                                     Icons.check_rounded,

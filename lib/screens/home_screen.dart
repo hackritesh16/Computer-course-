@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../data/course_catalog.dart';
 import '../models/course_models.dart';
 import '../services/app_controller.dart';
+import '../services/exam_engine.dart';
 import '../theme/app_theme.dart';
 import '../widgets/liquid_glass.dart';
 import 'chapter_detail_screen.dart';
 import 'course_detail_screen.dart';
+import 'exam_session_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final AppController controller;
@@ -22,6 +24,7 @@ class HomeScreen extends StatelessWidget {
         : null;
     final lastCourse =
         lastChapter != null ? CourseCatalog.byId(lastChapter.courseId) : null;
+    final wrongQuestions = controller.wrongQuestions;
 
     return ListView(
       cacheExtent: 650,
@@ -47,7 +50,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.gold.withOpacity(.28),
+                      color: AppColors.gold.withValues(alpha: .28),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -120,8 +123,8 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     LiquidPillBadge(
                       label: teacherMode
-                          ? 'TEACHER MODE'
-                          : 'OFFLINE LIQUID GLASS',
+                          ? controller.tr('टीचर मोड', 'TEACHER MODE')
+                          : controller.tr('ऑफलाइन लर्निंग', 'OFFLINE LEARNING'),
                       icon: teacherMode
                           ? Icons.school_rounded
                           : Icons.offline_pin_rounded,
@@ -170,8 +173,8 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Text(
                       controller.tr(
-                        'कुल प्रगति: ${controller.completedChapterIds.length}/${controller.totalChaptersCount} अध्याय',
-                        'Progress: ${controller.completedChapterIds.length}/${controller.totalChaptersCount} chapters',
+                        'कुल प्रगति: ${controller.validCompletedChaptersCount}/${controller.totalChaptersCount} अध्याय',
+                        'Progress: ${controller.validCompletedChaptersCount}/${controller.totalChaptersCount} chapters',
                       ),
                       style: AppText.numeric.copyWith(
                         color: AppColors.goldLight,
@@ -222,7 +225,7 @@ class HomeScreen extends StatelessWidget {
             child: LiquidGlassCard(
               radius: 20,
               blur: 16,
-              borderColor: AppColors.goldLight.withOpacity(.32),
+              borderColor: AppColors.goldLight.withValues(alpha: .32),
               padding: const EdgeInsets.all(14),
               onTap: () => Navigator.push(
                 context,
@@ -243,8 +246,8 @@ class HomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                       gradient: LinearGradient(
                         colors: [
-                          AppColors.goldLight.withOpacity(.28),
-                          AppColors.gold.withOpacity(.10),
+                          AppColors.goldLight.withValues(alpha: .28),
+                          AppColors.gold.withValues(alpha: .10),
                         ],
                       ),
                     ),
@@ -282,6 +285,95 @@ class HomeScreen extends StatelessWidget {
                   const Icon(
                     Icons.chevron_right_rounded,
                     color: AppColors.goldLight,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+        if (wrongQuestions.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          GlassEntrance(
+            delayMs: 140,
+            child: LiquidGlassCard(
+              radius: 20,
+              borderColor: AppColors.danger.withValues(alpha: .36),
+              padding: const EdgeInsets.all(14),
+              onTap: () {
+                final selected = ExamEngine.selectQuestions(
+                  pool: wrongQuestions,
+                  maxCount: wrongQuestions.length > 25
+                      ? 25
+                      : wrongQuestions.length,
+                );
+                Navigator.push(
+                  context,
+                  liquidRoute(
+                    ExamSessionScreen(
+                      controller: controller,
+                      courseId: 'all',
+                      title: controller.tr(
+                        'गलत प्रश्नों का रिवीज़न',
+                        'Mistake Revision Quiz',
+                      ),
+                      questions: selected,
+                      timeLimitMinutes:
+                          selected.length < 5 ? 5 : selected.length,
+                    ),
+                  ),
+                );
+              },
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      color: AppColors.danger.withValues(alpha: .18),
+                      border: Border.all(
+                        color: AppColors.danger.withValues(alpha: .40),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.replay_rounded,
+                      color: AppColors.danger,
+                      size: 23,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          controller.tr(
+                            'गलत प्रश्नों को दोहराएँ',
+                            'Revise Wrong Answers',
+                          ),
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          controller.tr(
+                            '${wrongQuestions.length} प्रश्न अभ्यास के लिए तैयार हैं',
+                            '${wrongQuestions.length} questions queued for revision',
+                          ),
+                          style: AppText.numeric.copyWith(
+                            color: AppColors.muted,
+                            fontSize: 11.2,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.danger,
                   ),
                 ],
               ),
@@ -347,10 +439,10 @@ class HomeScreen extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(.34),
+            color: Colors.black.withValues(alpha: .34),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: Colors.white.withOpacity(.10),
+              color: Colors.white.withValues(alpha: .10),
               width: 0.8,
             ),
           ),
@@ -386,17 +478,17 @@ class HomeScreen extends StatelessWidget {
     final completed = controller.completedCountForCourse(course);
     final accent = courseAccentColor(course.id);
 
-    final badgeText = course.id == 'basic'
-        ? controller.tr('Notes + Q&A', 'Notes + Q&A')
-        : course.id == 'dca'
-            ? '${course.totalPracticals} Practicals'
-            : '${course.totalProjects} Projects';
+    final badgeText = course.totalProjects > 0
+        ? '${course.totalProjects} ${controller.tr('प्रोजेक्ट्स', 'Projects')}'
+        : course.totalPracticals > 0
+            ? '${course.totalPracticals} ${controller.tr('प्रैक्टिकल्स', 'Practicals')}'
+            : controller.tr('नोट्स + प्रश्न', 'Notes + Q&A');
 
     return LiquidGlassCard(
       margin: const EdgeInsets.only(bottom: 12),
       radius: 22,
       blur: 18,
-      borderColor: accent.withOpacity(.28),
+      borderColor: accent.withValues(alpha: .28),
       padding: const EdgeInsets.all(16),
       onTap: () => Navigator.push(
         context,
@@ -411,20 +503,20 @@ class HomeScreen extends StatelessWidget {
               Hero(
                 tag: 'course_icon_${course.id}',
                 child: Container(
-                  width: 54,
-                  height: 60,
+                  width: 52,
+                  height: 52,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(17),
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        accent.withOpacity(.34),
-                        accent.withOpacity(.08),
+                        accent.withValues(alpha: .34),
+                        accent.withValues(alpha: .08),
                       ],
                     ),
                     border: Border.all(
-                      color: accent.withOpacity(.42),
+                      color: accent.withValues(alpha: .42),
                       width: 0.9,
                     ),
                   ),
@@ -486,7 +578,7 @@ class HomeScreen extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 18,
-                    color: accent.withOpacity(.9),
+                    color: accent.withValues(alpha: .9),
                   ),
                 ],
               ),
@@ -528,12 +620,12 @@ class HomeScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   colors: [
-                    AppColors.goldLight.withOpacity(.22),
-                    AppColors.gold.withOpacity(.06),
+                    AppColors.goldLight.withValues(alpha: .22),
+                    AppColors.gold.withValues(alpha: .06),
                   ],
                 ),
                 border: Border.all(
-                  color: AppColors.goldLight.withOpacity(.42),
+                  color: AppColors.goldLight.withValues(alpha: .42),
                   width: 0.9,
                 ),
               ),
